@@ -129,9 +129,9 @@ Agent 設定用於管理語音轉錄、輸入與輸出防護、指令優化、�
 
 控制 Agent 在對話中自己呼叫工具時的執行方式。只套用在真人對話，工作流程與排程不受影響；「上下文壓縮」與「工具步驟歷史」另外也會套用在帶 session 的 Agent API 呼叫。
 
-<figure><img src="../.gitbook/assets/config-agentic-loop-1.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-agentic-loop-1.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/config-agentic-loop-2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-agentic-loop-2.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>工具迴圈防護</td><td>避免 Agent 一直重複呼叫工具，或執行太久而失敗</td></tr><tr><td>2</td><td>上下文壓縮</td><td>對話太長時先整理較早的工具結果，讓 Agent 能繼續執行</td></tr><tr><td>3</td><td>執行中補充</td><td>讓使用者在 Agent 回覆期間先送出下一則訊息</td></tr><tr><td>4</td><td>工具步驟歷史</td><td>讓 Agent 記得先前對話用過哪些工具、得到什麼結果</td></tr></tbody></table>
 
@@ -271,7 +271,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 設定每位使用者的風險分數怎麼計算，分數會顯示在[風險處置](../fen-xi-zhi-nan/feng-xian-chu-zhi.md)的當事人排行。
 
-<figure><img src="../.gitbook/assets/config-risk-score.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-risk-score.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>風險計分</td><td>高風險、中風險、低風險與無風險各算幾分，以及「計分期間」要累計最近幾天的紀錄</td></tr><tr><td>2</td><td>通知門檻</td><td>分數達到多少時標示「達通知門檻」。開啟「達門檻時通知當事人」後，會以站內通知與 Email 通知當事人本人；Agent 與 API 金鑰則通知建立者</td></tr><tr><td>3</td><td>例外名單</td><td>顯示目前有幾個對象不計分，點擊「管理」可以調整，詳見下方「例外名單」</td></tr><tr><td>4</td><td>立即重算</td><td>規則變更後，分數在隔天 04:20 更新。想馬上更新時，先儲存變更，再點擊「立即重算」，並在確認視窗查看會影響哪些對象</td></tr></tbody></table>
 
@@ -285,7 +285,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 把不需要計分的對象加入例外名單，例如每天執行資料外洩測試題的 QA 測試帳號。
 
-<figure><img src="../.gitbook/assets/config-exemption-list.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-exemption-list.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>新增</td><td>新增一個例外對象</td></tr><tr><td>2</td><td>搜尋</td><td>搜尋對象或理由</td></tr><tr><td>3</td><td>名單</td><td>顯示狀態、對象、理由與到期日。將滑鼠移到該列可以編輯或刪除</td></tr></tbody></table>
 
@@ -304,7 +304,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 控制 Agent 呼叫工具前是否要檢查規則。規則的建立方式與核准流程，詳見[風險控管](feng-xian-kong-guan.md)。
 
-<figure><img src="../.gitbook/assets/config-risk-rule-check.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-risk-rule-check.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用風險控管</td><td>總開關。關閉時，規則與 AI 判斷都會停止，規則也不能新增或修改；既有的規則與紀錄會保留。開啟後，下方才會出現三個分頁</td></tr><tr><td>2</td><td>分頁</td><td>切換「規則檢查」「AI 判斷」「紀錄與核准」。前兩個分頁的名稱旁會顯示目前是「開」或「關」</td></tr><tr><td>3</td><td>規則檢查</td><td>開啟後，Agent 呼叫工具前會先比對風險控管的規則</td></tr><tr><td>4</td><td>比對名單</td><td>給規則條件引用的名單，例如公司網域、允許連線的主機。這裡顯示目前有幾份名單、共幾項，點擊「管理」可以調整，詳見下方「比對名單」</td></tr><tr><td>5</td><td>管控規則</td><td>顯示目前的規則數與生效中的數量，點擊「前往設定規則」會開啟「風險控管」頁</td></tr></tbody></table>
 
@@ -312,7 +312,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 在「規則檢查」分頁的「比對名單」點擊 **管理**，可以維護給規則條件引用的名單。例如把公司的所有網域放進一份名單，多條規則就能一起使用，之後網域有變動也只要改一個地方。
 
-<figure><img src="../.gitbook/assets/config-risk-compare-lists.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-risk-match-lists.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>重新整理與篩選</td><td>重新載入名單，或依條件篩選</td></tr><tr><td>2</td><td>搜尋</td><td>輸入名單名稱或項目搜尋</td></tr><tr><td>3</td><td>新增</td><td>輸入名單名稱，再逐一加入項目。名稱只能用英文字母、數字、底線、連字號與句點，最多 64 字</td></tr><tr><td>4</td><td>名單</td><td>顯示名單名稱與項目數。將滑鼠移到該列可以編輯或刪除；標示「內建」的名單可以編輯項目，但不能改名或刪除</td></tr></tbody></table>
 
@@ -325,7 +325,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 沒有規則符合時，由 AI 判斷這次呼叫的風險，並視結果自動建立規則，詳見[風險控管 - AI 判斷](feng-xian-kong-guan.md#ai-pan-duan)。
 
-<figure><img src="../.gitbook/assets/config-risk-ai-judge.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-risk-ai-judge.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>AI 判斷</td><td>預設關閉，要先選擇判斷模型才能開啟。關閉後，已經建立的 AI 規則照常生效</td></tr><tr><td>2</td><td>判斷模型</td><td>用來判斷風險的模型，只能選擇判斷模型，建立方式詳見<a href="mo-xing.md#pan-duan-mo-xing">ModelHub - 判斷模型</a></td></tr></tbody></table>
 
@@ -447,7 +447,7 @@ Agent 搜尋知識庫且沒有指定資料集時，先用判斷模型挑出這�
 
 Skill 產出多個檔案時，決定逐一提供下載連結，或打包成一個 zip。例如一次產出十幾份各廠區報表時，打包後使用者只要下載一次。
 
-<figure><img src="../.gitbook/assets/config-sandbox-output-packaging.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-sandbox-output.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="190">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>把輸出檔打包成 zip</td><td>預設關閉，每個輸出檔各有一個下載連結。開啟後，單次執行的輸出檔總數達到「打包門檻」時，會打包成一個 zip</td></tr><tr><td>2</td><td>打包門檻（檔案數）</td><td>開啟打包時，輸出檔達到這個數量才打包，預設 3</td></tr><tr><td>3</td><td>一律個別上傳的副檔名</td><td>這些類型的檔案不放進 zip，各自提供連結。預設為 png、jpg、jpeg、gif、webp、svg。輸入時不分大小寫，也不用加點；清空代表不排除任何副檔名</td></tr><tr><td>4</td><td>個別上傳檔案數上限</td><td>預設 30。輸出檔超過這個數量時，不論是否開啟打包、不論副檔名，都會打包成一個 zip</td></tr></tbody></table>
 
