@@ -78,9 +78,9 @@ Claude 的畫面可能改版，最新步驟請參照官方說明：[Compliance A
 3. 填寫名稱並選擇到期時間。
 4. 權限選擇 **Custom**，再把以下項目設為讀取（Read）。不要選擇 **All**，那會開放全部的管理權限。
    * **對話內容（Conversation messages）**：必要。
-   * **稽核紀錄（audit log）**：建議。系統靠它得知員工在 ChatGPT 刪除了哪些對話，之後就不再匯入那些對話的新內容。
+   * **稽核紀錄（audit log）類別**：建議，畫面上的名稱可能略有不同。系統靠它得知員工在 ChatGPT 刪除了哪些對話，之後就不再匯入那些對話的新內容。
 5. 點擊 **Submit**，複製金鑰。金鑰只會顯示一次。
-6. 在 ChatGPT 點擊個人圖示，到 **Workspace settings → General** 複製 Workspace ID。Workspace ID 是 UUID 格式（例如 `123e4567-e89b-12d3-a456-426614174000`）；`org-` 開頭的是組織識別碼，不能使用。
+6. 在 ChatGPT 點擊個人圖示，到 **Workspace settings → General** 複製 Workspace ID。點擊 **Workspace settings** 後如果直接跳到 admin.openai.com，一樣在 **General** 頁複製。Workspace ID 是 UUID 格式（例如 `123e4567-e89b-12d3-a456-426614174000`）；`org-` 開頭的是組織識別碼，不能使用。
 
 > 注意：
 >
