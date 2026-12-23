@@ -70,6 +70,8 @@ AI Studio 的 A2A 分為兩個方向：
 
 將滑鼠移到清單任一列，右側會出現操作按鈕：
 
+<figure><img src="../.gitbook/assets/v210-a2a-row-actions.jpg" alt=""><figcaption></figcaption></figure>
+
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>使用中的 Agent</td><td>查看有哪些 Agent 在「協作」中加入了這個外部 Agent，詳見下方「查看使用中的 Agent」</td></tr><tr><td>2</td><td>重新連線</td><td>立即再試連一次，更新上線／離線狀態</td></tr><tr><td>3</td><td>Agent Card</td><td>查看對方名片的內容，包含能做哪些事、範例提問與連線資訊，詳見下方「查看 Agent Card」</td></tr><tr><td>4</td><td>⋮ 更多</td><td>收合「編輯」與「刪除」。「編輯」可修改設定，或關閉「啟用」；刪除後，Agent 就不能再委派給它</td></tr><tr><td>5</td><td>名稱</td><td>點擊名稱可進入詳情頁，管理這筆外部 Agent 的權限</td></tr></tbody></table>
 
 看得到哪些按鈕，依你對這筆外部 Agent 的權限而定：「使用中的 Agent」需要編輯或刪除權限，「重新連線」與「編輯」需要編輯權限，「刪除」需要刪除權限，「Agent Card」每個人都看得到。

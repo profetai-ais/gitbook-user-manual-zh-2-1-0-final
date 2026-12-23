@@ -225,9 +225,7 @@ Schedule 可讓使用者建立排程任務，讓指定的 Agent 依照設定的�
 
 點擊「通知」欄的結果，右側會開啟「推送結果」，逐一列出每個目的地的結果、失敗原因與時間。
 
-{% hint style="warning" %}
-**待補圖**：排程詳細頁 → 日誌，點擊「通知」欄的「部分失敗」，開啟右側「推送結果」，標註 1「通知欄」、2「送達數量」、3「目的地與結果」、4「失敗原因」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-schedule-delivery-results.jpg" alt=""><figcaption></figcaption></figure>
 
 > 注意：Bot 通知送達失敗不會影響排程的執行狀態，執行成功的排程仍會顯示「已完成」。
 
