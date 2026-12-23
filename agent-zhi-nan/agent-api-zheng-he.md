@@ -685,7 +685,7 @@ data: [DONE]
 | `stream=false` | 600 秒  | 600～1500 秒 | 回傳 504 `timeout`        |
 | `stream=true`  | 1800 秒 | 60～1800 秒  | 以 `stream_timeout` 結束串流 |
 
-上限由系統管理員在 **系統設定 → 配置** 的「Assistant API 併發與逾時」調整。
+上限由系統管理員在 **系統設定 → 配置** 的「Agent API 併發與逾時」調整。
 
 > 注意：`stream=false` 逾時後，Agent 仍會在背景繼續執行。此時重試會讓同一件事再執行一次；預期執行時間較長的 Agent，建議改用 `stream=true`。
 
