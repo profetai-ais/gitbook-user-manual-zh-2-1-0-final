@@ -37,7 +37,7 @@ description: 「配置」頁面用於管理全域、工作區、Agent、知識�
 
 全域設定會套用至整個 AI Studio，包含翻譯、記憶、GenBI、Canvas 及內容摘要等功能。
 
-![配置－全域分頁](../.gitbook/assets/configuration-global.png)
+![配置－全域分頁](../.gitbook/assets/v210-config-global.jpg)
 
 ### 支援語言與翻譯
 
@@ -89,7 +89,7 @@ Canvas 相關設定包含：
 
 工作區設定用於管理對話夾帶檔案、工具媒體，以及工作區內的標題與相關問題生成方式。
 
-![配置－工作區分頁](../.gitbook/assets/configuration-workspace.png)
+![配置－工作區分頁](../.gitbook/assets/v210-config-workspace.jpg)
 
 ### 對話夾帶檔案
 
@@ -102,6 +102,8 @@ Canvas 相關設定包含：
 限制工具在單次回答中提供給模型的圖片、音訊及 PDF 數量與總容量。
 
 超過限制時，系統會優先移除較早的媒體，並通知模型省略的項目數量。聊天紀錄、稽核紀錄及工具結果卡仍會保留原始完整內容。
+
+**知識庫頁面需要時再看圖**：開啟後，知識庫搜到的文件頁面會先只提供文字，能看圖的模型需要時再取得該頁圖片；幾乎沒有文字的頁面與圖片檔仍會自動附圖。關閉時，每一頁都會自動附圖。
 
 ### 相關問題
 
@@ -121,7 +123,7 @@ Canvas 相關設定包含：
 
 Agent 設定用於管理語音轉錄、輸入與輸出防護、指令優化、對話風險管理，以及風險控管等功能。
 
-![配置－Agent 分頁](../.gitbook/assets/configuration-agent.png)
+![配置－Agent 分頁](../.gitbook/assets/v210-config-agent.jpg)
 
 ### Agentic Loop
 
@@ -210,7 +212,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 可分別在「輸入」及「輸出」分頁設定規則，並使用「測試」確認規則是否符合預期。
 
-模型 API 也會套用這份規則：只套用在打開輸入護欄的金鑰，詳見[ModelHub - 整合：讓開發工具使用模型](mo-xing.md#zheng-he-rang-kai-fa-gong-ju-shi-yong-mo-xing)。
+模型 API 也會套用這份規則：對話模型的金鑰一律套用，詳見[ModelHub - 整合：讓開發工具使用模型](mo-xing.md#zheng-he-rang-kai-fa-gong-ju-shi-yong-mo-xing)。
 
 **LLM 評估模型**
 
@@ -257,7 +259,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 #### 對話風險檢查
 
-<figure><img src="../.gitbook/assets/config-risk-management.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-config-risk-check.jpg" alt=""><figcaption></figcaption></figure>
 
 先開啟「啟用風險檢查」，下方才會出現其他設定。
 
@@ -342,7 +344,7 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 
 知識庫設定用於管理檔案上傳、檢索參考數量、重排序模型、資料集描述、查詢擴展，以及用判斷模型挑資料集與判斷查詢類型。
 
-![配置－知識庫分頁](../.gitbook/assets/configuration-knowledge-base.png)
+![配置－知識庫分頁](../.gitbook/assets/v210-config-knowledge-base.jpg)
 
 ### 知識庫上傳限制
 
@@ -415,7 +417,7 @@ Agent 搜尋知識庫且沒有指定資料集時，先用判斷模型挑出這�
 
 能力設定用於管理技能的掃描、啟用、上傳限制、Sandbox 檔案工具、沙盒輸出打包、沙盒 Python 套件、Skill Builder、Workflow Builder 與 Report Agent Builder 使用的模型、Skill Builder 草稿保留期，以及 A2A 的對外網址、允許連線的主機與 Agent Card 建議。
 
-![配置－能力分頁](../.gitbook/assets/configuration-capability.png)
+![配置－能力分頁](../.gitbook/assets/v210-config-capability.jpg)
 
 ### 掃描後自動啟用技能
 
@@ -512,9 +514,9 @@ Skill 產出多個檔案時，決定逐一提供下載連結，或打包成一�
 
 ## 系統設定
 
-系統設定用於管理預設模型、文件解析、API 併發與逾時、平台分析查詢上限、臨時資源、執行限制、紀錄與資料保留、評測、使用者操作軌跡、檔案公開分享、AI 對話健診及模型閘道。
+系統設定用於管理預設模型、文件解析、API 併發與逾時、平台分析查詢上限、臨時資源、執行限制、紀錄與資料保留、評測、使用者操作軌跡、檔案公開分享、AI 對話健診及模型 API。
 
-![配置－系統設定分頁](../.gitbook/assets/configuration-system-setting.png)
+![配置－系統設定分頁](../.gitbook/assets/v210-config-system-setting.jpg)
 
 ### 預設模型
 
@@ -644,22 +646,24 @@ Agent 綁定的 MCP 工具數達門檻時，改送精簡的工具目錄，需要
 
 設定「會話日誌」的「健診」分頁分析單則對話時使用的模型（設定名稱「健診模型」）。留空時使用預設聊天模型。健診的操作方式詳見[會話日誌 - AI 對話健診](../agent-zhi-nan/dui-hua-ri-zhi.md)。
 
-### 模型閘道 <a href="#mo-xing-zha-dao" id="mo-xing-zha-dao"></a>
+### 模型 API <a href="#mo-xing-zha-dao" id="mo-xing-zha-dao"></a>
 
 管理模型 API 的全站設定。模型 API 讓 Claude Code、Codex 等開發工具用金鑰呼叫 AI Studio 上的模型，金鑰在各模型的「整合」分頁建立，詳見[ModelHub - 整合：讓開發工具使用模型](mo-xing.md#zheng-he-rang-kai-fa-gong-ju-shi-yong-mo-xing)。
 
-![模型閘道設定](../.gitbook/assets/01-config-model-gateway.png)
+![模型 API 設定](../.gitbook/assets/v210-config-model-api.jpg)
 
-| 設定名稱   | 說明                                                                                                       |
-| ------ | -------------------------------------------------------------------------------------------------------- |
-| 啟用模型閘道 | 預設開啟。關閉後，所有模型的金鑰都無法呼叫；金鑰與各模型的設定會保留                                                                       |
-| 未上報處理  | 開發工具沒有用標頭 `X-AIS-User` 帶上使用者時的預設處理：「放行並標為未知使用者」（預設，用量算在金鑰建立者）或「要求上報」（拒絕請求）。只對用量歸屬為「依使用者」的金鑰有效，每支金鑰可以另外設定 |
-| 保存模式   | 原始請求與回應的保存方式：「只存失敗」（預設，只保存狀態不是成功、護欄有動作或上游中斷的呼叫）、「全量保存」（資料量大，建議只在除錯時使用）或「關閉」                              |
-| 內容保存天數 | 預設 14 天，可設 7～30 天，超過天數的內容會自動清除                                                                           |
-| 保存圖片   | 預設關閉。關閉時，圖片只留格式、大小與雜湊的佔位                                                                                 |
-| 臨時全量保存 | 除錯時暫時保存所有呼叫的原始內容，期限到後自動關回。儲存後開始計時，畫面會顯示剩餘時間                                                              |
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="190">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用模型 API</td><td>預設開啟。關閉後，所有模型的金鑰都無法呼叫；金鑰與設定會保留</td></tr><tr><td>2</td><td>未上報身分的呼叫</td><td>開發工具沒有用標頭 <code>X-AIS-User</code> 帶上使用者時的預設處理：<br>• 放行（預設）：用量算在金鑰建立者，紀錄標為未知使用者<br>• 拒絕：回傳 401，並附上報身分的方式<br>只套用到用量歸屬為「依使用者」的金鑰，每支金鑰可以另外設定</td></tr><tr><td>3</td><td>原始請求與回應</td><td>設定要保存哪些呼叫的原始內容，以及保存多久，欄位見下表</td></tr></tbody></table>
+
+「原始請求與回應」的欄位：
+
+| 設定名稱     | 說明                                                               |
+| -------- | ---------------------------------------------------------------- |
+| 保存範圍     | 「只存失敗的呼叫」（預設，保存狀態不是成功、護欄介入或上游中斷的呼叫）、「全部呼叫」（資料量大，建議只在除錯時使用）或「不保存」 |
+| 保存天數     | 預設 14 天，可設 7～30 天，到期自動清除                                         |
+| 保存圖片     | 預設關閉。關閉時只記錄圖片的格式、大小與雜湊                                           |
+| 暫時保存全部呼叫 | 除錯時暫時保存所有呼叫的原始內容，24 小時後自動關閉。儲存後開始計時，畫面會顯示剩餘時間                    |
 
 > 注意：
 >
 > * 原始請求與回應是短期除錯用的資料，模型的管理員可以在「整合 → 紀錄」查看，每次查看或下載都會寫入稽核紀錄。
-> * 「保存模式」設為「關閉」時，模型 API 的呼叫不會寫進[對話監控](../fen-xi-zhi-nan/dui-hua-jian-kong.md)。
+> * 「保存範圍」設為「不保存」時，模型 API 的呼叫不會寫進[對話監控](../fen-xi-zhi-nan/dui-hua-jian-kong.md)。

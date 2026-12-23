@@ -67,7 +67,7 @@ description: 對話監控集中列出所有 Agent 的對話訊息，協助管理
 > 注意：
 >
 > * Claude Code 的呼叫一律會寫入對話監控；Codex 與其他開發工具是否寫入，依環境設定而定。
-> * 「配置 → 系統設定 → 模型閘道」的「保存模式」設為「關閉」時，模型 API 的呼叫不會寫入對話監控。
+> * 「配置 → 系統設定 → 模型 API」的「保存範圍」設為「不保存」時，模型 API 的呼叫不會寫入對話監控。
 
 ### 雲端匯入的對話 <a href="#yun-duan-hui-ru-de-dui-hua" id="yun-duan-hui-ru-de-dui-hua"></a>
 
