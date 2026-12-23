@@ -10,7 +10,7 @@ ModelHub 頁面用於新增及管理 AI Studio 可使用的模型，包含模型
 
 進入路徑：**系統設定 > ModelHub**
 
-## 模型清單
+## 模型清單 <a href="#mo-xing-qing-dan" id="mo-xing-qing-dan"></a>
 
 模型清單包含下列欄位：
 
@@ -24,7 +24,7 @@ ModelHub 頁面用於新增及管理 AI Studio 可使用的模型，包含模型
 
 每筆模型資料右側提供「編輯」及「刪除」操作。
 
-### 共用操作
+### 共用操作 <a href="#gong-yong-cao-zuo" id="gong-yong-cao-zuo"></a>
 
 * **搜尋**：依模型名稱查找資料。
 * **建立**：點擊後可選擇「模型」或「Routing」。「模型」用來新增模型及連線資訊，「Routing」詳見下方「[Routing：依難易度自動挑選模型](mo-xing.md#routing)」。
@@ -47,7 +47,7 @@ Portal 管理員可以把重要的模型標記為系統模型，避免被其他�
 > * 對其他管理員來說，系統模型那一列會淡化，無法勾選、編輯、刪除或進入詳細設定，但仍可以查看「使用中的 Agent」。
 > * 標記不影響使用，有使用權限的人仍可以在 Agent 等地方選用這個模型。
 
-## 建立模型
+## 建立模型 <a href="#jian-li-mo-xing" id="jian-li-mo-xing"></a>
 
 <figure><img src="../.gitbook/assets/image (381).png" alt=""><figcaption></figcaption></figure>
 
@@ -73,7 +73,7 @@ Portal 管理員可以把重要的模型標記為系統模型，避免被其他�
 API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操作截圖、公開文件或提供給不相關的使用者。
 {% endhint %}
 
-## 模型供應商
+## 模型供應商 <a href="#mo-xing-gong-ying-shang" id="mo-xing-gong-ying-shang"></a>
 
 目前可選擇的模型供應商包含：
 
@@ -97,7 +97,7 @@ API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操
 
 選擇不同模型供應商後，系統會顯示對應的憑證與連線欄位。
 
-### 常見欄位
+### 常見欄位 <a href="#chang-jian-lan-wei" id="chang-jian-lan-wei"></a>
 
 | 欄位       | 說明                                       |
 | -------- | ---------------------------------------- |
@@ -117,7 +117,7 @@ API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操
 
 > 注意：欄位名稱旁有說明按鈕（ⓘ 圖示）時，將滑鼠移上去可以查看填寫說明。gpt-6 等模型在「呼叫協定」需選擇 Responses；選成 Chat Completions 時，欄位下方會出現警告，Agent 使用工具時會失敗。
 
-### 模型供應商圖示
+### 模型供應商圖示 <a href="#mo-xing-gong-ying-shang-tu-shi" id="mo-xing-gong-ying-shang-tu-shi"></a>
 
 模型清單中的圖示會依建立或編輯模型時選擇的模型供應商顯示。
 
@@ -125,7 +125,7 @@ API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操
 
 若圖示與實際串接來源不同，請進入模型詳細設定，確認模型供應商是否選擇正確。模型實際呼叫仍會依 API 基礎網址、API 金鑰及相關連線參數執行。
 
-## 模型標籤
+## 模型標籤 <a href="#mo-xing-biao-qian" id="mo-xing-biao-qian"></a>
 
 模型標籤用於表示模型可以執行的工作類型。同一模型可設定多個標籤。
 
@@ -158,7 +158,7 @@ API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操
 * 知識庫的「重新排序模型」，以及「配置」的「預設重排序模型」，詳見[知識庫參數說明](../zhi-shi-ku-zhi-nan/zhi-shi-ku-can-shu-shuo-ming.md)。
 * Routing 的「判斷模型」，用來判斷問題的難易度，詳見下方「[Routing：依難易度自動挑選模型](mo-xing.md#routing)」。
 
-### 建立判斷模型
+### 建立判斷模型 <a href="#jian-li-pan-duan-mo-xing" id="jian-li-pan-duan-mo-xing"></a>
 
 ![建立判斷模型：模式與決策 API](../.gitbook/assets/27-model-decision-api.png)
 
@@ -183,7 +183,7 @@ API 金鑰、AWS 憑證及服務帳戶憑證均屬敏感資訊，請勿放入操
 
 Routing 把多個模型組成一個選項。使用者送出問題後，系統先判斷難易度，再交給對應等級的模型回答。例如「幫我把這句話翻成英文」用便宜、回應快的模型就夠，「比較三份合約的賠償條款」則交給能力較強的模型，在品質與費用之間取得平衡，使用者不必自己換模型。
 
-### 建立 Routing
+### 建立 Routing <a href="#jian-li-routing" id="jian-li-routing"></a>
 
 <figure><img src="../.gitbook/assets/create-routing.jpg" alt=""><figcaption></figcaption></figure>
 
@@ -203,7 +203,7 @@ Routing 把多個模型組成一個選項。使用者送出問題後，系統先
 > * 「難易度提示詞」留空時，使用系統預設的判斷標準；填寫後只套用這個 Routing。
 > * Routing 沒有連線測試，也不能設為備援模型。
 
-### 在 Agent 使用 Routing
+### 在 Agent 使用 Routing <a href="#zai-agent-shi-yong-routing" id="zai-agent-shi-yong-routing"></a>
 
 在聊天 Agent 的對話模型選單中選擇 Routing 即可，詳見[聊天 Agent](../agent-zhi-nan/liao-tian-agent.md)。選用後，回答模型與參數都由 Routing 決定，不用在 Agent 調整。
 
@@ -213,7 +213,7 @@ Routing 把多個模型組成一個選項。使用者送出問題後，系統先
 * **費用**：判斷難易度也會產生用量，與回答一樣計入對話者的配額。
 * **圖片與語音**：回答的模型讀得懂附件時直接給原檔，讀不懂時先轉成文字再讀取。
 
-### 模型無法使用時
+### 模型無法使用時 <a href="#mo-xing-wu-fa-shi-yong-shi" id="mo-xing-wu-fa-shi-yong-shi"></a>
 
 判斷或分級模型出問題時，系統會自動改用其他等級，對話不會因此中斷：
 
@@ -225,7 +225,7 @@ Routing 把多個模型組成一個選項。使用者送出問題後，系統先
 
 ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將滑鼠移上去可以看到是哪一級的模型已停用或不存在，請進入 Routing 改選其他模型。顯示「無法確認等級狀態」時，代表暫時查不到，重新載入即可。
 
-## 進階設定
+## 進階設定 <a href="#jin-jie-she-ding" id="jin-jie-she-ding"></a>
 
 ### 自訂費用與限制 <a href="#zi-ding-fei-yong-yu-xian-zhi" id="zi-ding-fei-yong-yu-xian-zhi"></a>
 
@@ -242,7 +242,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 > 注意：音訊轉錄模型的模型資訊只有 Token 單價、又沒有自訂每分鐘費用時，仍可以轉錄，但不會計費，也不會扣配額。想管控轉錄費用時，請填寫每分鐘費用。
 
-### 可用功能
+### 可用功能 <a href="#ke-yong-gong-neng" id="ke-yong-gong-neng"></a>
 
 啟用「可用功能」後，可指定模型是否支援特定能力，例如：
 
@@ -258,7 +258,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 > 注意：這個設定不影響使用者能不能上傳文件，只影響模型怎麼讀取。
 
-### 思考程度
+### 思考程度 <a href="#si-kao-cheng-du" id="si-kao-cheng-du"></a>
 
 思考程度（Reasoning Effort）用於設定模型可提供的思考等級。是否顯示此設定，以及可用的思考程度，皆會依所選的「基礎模型」而不同；若基礎模型本身不支援思考程度，進階設定中便不會顯示相關選項。
 
@@ -283,7 +283,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 2. 雲端模型若已有完整的模型資訊，通常可沿用系統預設值；只有在自架模型、特殊報價或模型資訊不完整時，才需要自行覆寫。
 {% endhint %}
 
-## 編輯模型
+## 編輯模型 <a href="#bian-ji-mo-xing" id="bian-ji-mo-xing"></a>
 
 <figure><img src="../.gitbook/assets/image (778).png" alt=""><figcaption></figcaption></figure>
 
@@ -309,7 +309,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 若模型已被 Agent、知識庫、配置設定或其他功能使用，修改模型供應商、基礎模型或標籤可能影響既有功能。修改後請執行連線測試，並確認相關功能仍可正常運作。
 {% endhint %}
 
-## 連線測試
+## 連線測試 <a href="#lian-xian-ce-shi" id="lian-xian-ce-shi"></a>
 
 <figure><img src="../.gitbook/assets/image (779).png" alt=""><figcaption></figcaption></figure>
 
@@ -328,20 +328,20 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 對話模型可以開放給 Claude Code、Codex 等開發工具使用。管理員在模型的「整合」分頁建立模型 API 金鑰，開發工具拿這支金鑰呼叫 AI Studio 上的模型，AI Studio 會驗證金鑰，並記錄每次呼叫的用量與費用。例如讓研發部門的 Claude Code 統一使用公司在 AI Studio 上架的模型，不必每個人各自申請原廠的金鑰，管理員也能在同一個地方看用量、設定費用上限。
 
-畫面提供 Claude Code 與 Codex 的設定方式；環境有開放時，另提供 Qwen Code。
+畫面提供 Claude Code 與 Codex 的設定方式，也可以用 curl 或 Python 直接呼叫；環境有開放時，另提供 Qwen Code。各工具的設定片段列在下方「[接入方法](mo-xing.md#jie-ru-fang-fa)」。
 
 {% hint style="info" %}
-* 只有對話模型才有「整合」分頁，而且只有這個模型的管理員看得到。
+* 對話模型才有「整合」分頁；環境有開放時，向量嵌入模型也會有。只有這個模型的管理員看得到。
 * 系統管理員需先在 **系統設定 → 配置 → 系統設定** 的「模型閘道」開啟「啟用模型閘道」（預設開啟），詳見[配置 - 模型閘道](pei-zhi.md#mo-xing-zha-dao)。
 {% endhint %}
 
 「整合」分頁有「模型 API」「用量」「紀錄」三個子分頁。
 
-### 模型 API
+### 模型 API <a href="#mo-xing-api" id="mo-xing-api"></a>
 
 <figure><img src="../.gitbook/assets/model-api.png" alt="模型 API 金鑰管理"><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>端點</td><td>開發工具要連線的網址，可直接複製</td></tr><tr><td>2</td><td>接入方法</td><td>依開發工具顯示設定步驟與可複製的片段，詳見下方「接入方法」。還沒有金鑰時無法點擊</td></tr><tr><td>3</td><td>建立</td><td>建立新的模型 API 金鑰，詳見下方「建立模型 API 金鑰」</td></tr><tr><td>4</td><td>金鑰清單</td><td>列出這個模型的金鑰，包含啟用狀態、名稱、描述、遮罩後的金鑰、用量歸屬、護欄、本期已用 / 上限與最後使用時間。「護欄」欄分「輸入」「輸出」兩行，各顯示「關閉」「生效」或「未生效」。RPM、到期時間、下次重置三欄預設隱藏，可在欄位設定中開啟</td></tr><tr><td>5</td><td>批次啟用／停用</td><td>勾選多支金鑰後，可在工具列一次啟用或停用。勾選的金鑰中有已撤銷的，會先提示「將處理 N 筆，略過 M 筆已撤銷的金鑰」</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>端點</td><td>開發工具要連線的網址，可直接複製</td></tr><tr><td>2</td><td>接入方法</td><td>顯示端點、模型別名，以及各開發工具可複製的設定片段，詳見下方「接入方法」。還沒有金鑰時無法點擊</td></tr><tr><td>3</td><td>建立</td><td>建立新的模型 API 金鑰，詳見下方「建立模型 API 金鑰」</td></tr><tr><td>4</td><td>金鑰清單</td><td>列出這個模型的金鑰，包含啟用狀態、名稱、描述、遮罩後的金鑰、用量歸屬、護欄、本期已用 / 上限與最後使用時間。「護欄」欄分「輸入」「輸出」兩行，各顯示「關閉」「生效」或「未生效」。RPM、到期時間、下次重置三欄預設隱藏，可在欄位設定中開啟</td></tr><tr><td>5</td><td>批次啟用／停用</td><td>勾選多支金鑰後，可在工具列一次啟用或停用。勾選的金鑰中有已撤銷的，會先提示「將處理 N 筆，略過 M 筆已撤銷的金鑰」</td></tr></tbody></table>
 
 將滑鼠移到金鑰列上，可以使用以下操作；已撤銷的金鑰只剩「用量」：
 
@@ -356,7 +356,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 > 注意：顯示「未生效」時，即使金鑰開啟了護欄，內容也不會經過檢查。請系統管理員到 **系統設定 → 配置 → Agent** 的「系統護欄」調整規則。
 
-### 建立模型 API 金鑰
+### 建立模型 API 金鑰 <a href="#jian-li-mo-xing-api-jin-yue" id="jian-li-mo-xing-api-jin-yue"></a>
 
 <figure><img src="../.gitbook/assets/create-model-api-key.png" alt="建立模型 API 金鑰設定"><figcaption></figcaption></figure>
 
@@ -388,64 +388,296 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 > 注意：建立者沒有這個模型的使用權限時，視窗會提示這支金鑰呼叫時會回 403，設定方式見下方常見問題「要在哪裡設定模型的使用權限？」。建立者沒有配額方案時，請求也可能被拒絕。
 
-### 接入方法
+### 接入方法 <a href="#jie-ru-fang-fa" id="jie-ru-fang-fa"></a>
 
 「接入方法」視窗告訴使用者怎麼把開發工具接到這個模型：
 
-1. 上方顯示「端點與模型別名」。
-2. 在「開發工具」選擇 Claude Code、Codex（環境有開放時另有 Qwen Code）。
-3. 在程式碼區塊標題列的分頁選擇「macOS／Linux」或「Windows」。用 Windows 的電腦開啟時預設顯示「Windows」，片段會是 PowerShell 的寫法，可以直接貼進 PowerShell。切換任一個區塊的分頁，視窗裡其他區塊會一起切換。
-4. 照「使用方式」的步驟操作，例如複製下方片段寫入設定檔，或在終端機、PowerShell 執行。程式碼區塊右上角可以複製。
+1. 上方的「端點與模型別名」顯示連線網址與模型別名，都可以複製。
+2. 在「接入方式」選擇要用的工具。選單分成「開發工具」（Claude Code、Codex）與「直接呼叫 API」（curl、Python）兩組；環境有開放 Chat Completions 時，另有 Qwen Code、curl 的 Chat Completions 與 Python 的 OpenAI SDK。
+3. 需要依作業系統區分的片段，在程式碼區塊上方選擇「macOS / Linux (Bash)」或「Windows (PowerShell)」。用 Windows 的電腦開啟時，預設顯示「Windows (PowerShell)」。
+4. 複製片段使用。片段開頭 `#` 的英文註解寫了要在哪裡執行、存到哪個檔案，或要先安裝什麼。
 
 * 從金鑰清單開啟時，片段裡的金鑰會顯示成「<你的金鑰>」，請換成建立或重置時保存的金鑰；從建立後的金鑰視窗開啟時，會直接帶入這支金鑰。
-* 用量歸屬為「依使用者」的金鑰，視窗下方另有「身分上報」說明。
-
-> 注意：
->
-> * 在終端機或 PowerShell 設定的環境變數，只對目前的視窗有效，關閉視窗後要重新設定。
-> * 角括號 `< >` 要連同裡面的文字一起換掉，雙引號要保留。
+* 用量歸屬為「依使用者」的金鑰，還要照視窗下方的「身分上報」設定，詳見下方「[身分上報](mo-xing.md#shen-fen-shang-bao)」。
 
 {% hint style="info" %}
 第一次接入前，建議先看過下方常見問題的「要在哪裡設定模型的使用權限？」與「開發工具連線時出現憑證無法驗證的錯誤」，可以避開大部分的連線錯誤。
 {% endhint %}
 
-#### 在 Windows 使用 Claude Code
+#### 端點與模型別名在哪裡看 <a href="#duan-dian-yu-mo-xing-bie-ming" id="duan-dian-yu-mo-xing-bie-ming"></a>
 
-在「接入方法」視窗的程式碼區塊切到「Windows」分頁（用 Windows 電腦開啟時預設就是這個分頁），片段會直接顯示成 PowerShell 的寫法（`$env:名稱 = "值"`），檔名為 `claude-code.ps1`，不需要自己改寫。「使用方式」的步驟也會換成 Windows 的寫法：
+模型別名是開發工具呼叫時要填的模型名稱，不一定和 ModelHub 清單上的名稱相同，請以畫面上顯示的為準。可以在這兩個地方複製：
 
-1. 複製下方片段，或存成 `claude-code.ps1`。
-2. 在 PowerShell 貼上執行，或執行 `. .\claude-code.ps1`。
-3. 在同一個 PowerShell 視窗執行 `claude`（互動），或 `claude -p "…"`（非互動）。
+* **接入方法視窗**：在「整合 → 模型 API」點擊「接入方法」，最上方的「端點與模型別名」。隨時都可以查看。
+* **建立金鑰後的視窗**：和金鑰一起顯示，關閉後可改到「接入方法」視窗查看。
 
-> 注意：
->
-> * 這樣設定只對目前的 PowerShell 視窗有效，關閉視窗後要重新設定。
-> * 從金鑰清單開啟時，片段裡的 `<你的金鑰>` 要連同角括號一起換成自己的金鑰，雙引號要保留。
-> * 「依使用者」的金鑰，視窗下方「身分上報」的範例也會跟著切成 PowerShell 寫法：`$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你的 AIS 帳號>"`。
+沒有這個模型管理權限的人看不到「整合」分頁，請管理員把端點、模型別名與金鑰一起提供給使用者。
 
-#### 在 Windows 使用 Codex
+下面列出各工具的片段，方便直接照著設定。使用前，請把這三個地方連同角括號 `< >` 一起換掉，雙引號要保留：
 
-Codex 的片段是設定檔（`config.toml`），「macOS／Linux」與「Windows」兩個分頁的內容相同；切到「Windows」分頁後，「使用方式」會改成 Windows 的路徑與 PowerShell 的寫法：
+| 片段中的文字   | 換成                 |
+| -------- | ------------------ |
+| `<端點>`   | 「端點與模型別名」的端點       |
+| `<模型別名>` | 「端點與模型別名」的模型別名     |
+| `<你的金鑰>` | 建立或重置時保存的模型 API 金鑰 |
 
-1. 把下方片段寫入 `%USERPROFILE%\.codex\config.toml`，也就是 `C:\Users\<你的 Windows 帳號>\.codex\config.toml`（可以用記事本開啟或新建）。
-2. 設定金鑰：在 PowerShell 執行 `$env:AIS_MODEL_GATEWAY_API_KEY = "<你的金鑰>"`。
-3. 在同一個 PowerShell 視窗執行 `codex`（互動），或 `codex exec "…"`（非互動）。
+> 注意：在終端機或 PowerShell 設定的環境變數，只對目前的視窗有效，關閉視窗後要重新設定。
 
-> 注意：
->
-> * 金鑰只對目前的 PowerShell 視窗有效，關閉視窗後要重新設定；`config.toml` 存檔後會一直保留，不用每次重貼。
-> * 角括號 `< >` 要連同裡面的文字一起換掉，雙引號要保留。
+#### Claude Code <a href="#jie-ru-claude-code" id="jie-ru-claude-code"></a>
 
-#### 在 Windows 使用 Qwen Code
+在終端機貼上執行，再到同一個視窗執行 `claude`（互動），或 `claude -p "…"`（非互動）。
 
-環境有開放 Qwen Code 時，切到「Windows」分頁，片段同樣會直接顯示成 PowerShell 的寫法，檔名為 `qwen-code.ps1`：
+macOS / Linux (Bash)：
 
-1. 複製下方片段，在 PowerShell 執行。
-2. 在同一個 PowerShell 視窗執行 `qwen`。
+```bash
+export ANTHROPIC_BASE_URL="<端點>"
+export ANTHROPIC_AUTH_TOKEN="<你的金鑰>"
+export ANTHROPIC_MODEL="<模型別名>"
+export ANTHROPIC_DEFAULT_FABLE_MODEL="<模型別名>"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="<模型別名>"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="<模型別名>"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="<模型別名>"
+export CLAUDE_CODE_SUBAGENT_MODEL="<模型別名>"
+export CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1
+export CLAUDE_CODE_GATEWAY_HINT_HEADERS=1
+```
 
-> 注意：這樣設定只對目前的 PowerShell 視窗有效，關閉視窗後要重新設定。
+Windows (PowerShell)：
 
-### 身分上報
+```powershell
+$env:ANTHROPIC_BASE_URL = "<端點>"
+$env:ANTHROPIC_AUTH_TOKEN = "<你的金鑰>"
+$env:ANTHROPIC_MODEL = "<模型別名>"
+$env:ANTHROPIC_DEFAULT_FABLE_MODEL = "<模型別名>"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL = "<模型別名>"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL = "<模型別名>"
+$env:ANTHROPIC_DEFAULT_HAIKU_MODEL = "<模型別名>"
+$env:CLAUDE_CODE_SUBAGENT_MODEL = "<模型別名>"
+$env:CLAUDE_CODE_SUBAGENT_MODEL_FORCE = "1"
+$env:CLAUDE_CODE_GATEWAY_HINT_HEADERS = "1"
+```
+
+#### Codex <a href="#jie-ru-codex" id="jie-ru-codex"></a>
+
+1. 把下方內容存成設定檔。macOS / Linux 存到 `~/.codex/config.toml`；Windows 存到 `%USERPROFILE%\.codex\config.toml`，也就是 `C:\Users\<你的 Windows 帳號>\.codex\config.toml`（可以用記事本開啟或新建）。
+
+```toml
+model = "<模型別名>"
+model_provider = "ais_modelhub"
+
+[model_providers.ais_modelhub]
+name = "AIS ModelHub"
+base_url = "<端點>/v1"
+wire_api = "responses"
+env_key = "AIS_MODEL_GATEWAY_API_KEY"
+
+[agents]
+default_subagent_model = "<模型別名>"
+```
+
+2. 設定金鑰。macOS / Linux 執行 `export AIS_MODEL_GATEWAY_API_KEY="<你的金鑰>"`；Windows 在 PowerShell 執行 `$env:AIS_MODEL_GATEWAY_API_KEY = "<你的金鑰>"`。
+3. 在同一個視窗執行 `codex`（互動），或 `codex exec "…"`（非互動）。
+
+> 注意：設定檔存檔後會一直保留，不用每次重貼；金鑰只對目前的視窗有效，關閉視窗後要重新設定。
+
+#### Qwen Code <a href="#jie-ru-qwen-code" id="jie-ru-qwen-code"></a>
+
+環境有開放 Chat Completions 時才能使用。在終端機貼上執行，再到同一個視窗執行 `qwen`。
+
+macOS / Linux (Bash)：
+
+```bash
+export OPENAI_BASE_URL="<端點>/v1"
+export OPENAI_API_KEY="<你的金鑰>"
+export OPENAI_MODEL="<模型別名>"
+```
+
+Windows (PowerShell)：
+
+```powershell
+$env:OPENAI_BASE_URL = "<端點>/v1"
+$env:OPENAI_API_KEY = "<你的金鑰>"
+$env:OPENAI_MODEL = "<模型別名>"
+```
+
+#### 直接呼叫 API <a href="#zhi-jie-hu-jiao-api" id="zhi-jie-hu-jiao-api"></a>
+
+想先確認金鑰能不能用，或要在自己的程式裡呼叫模型時，可以直接呼叫 API。範例會請模型用一句話介紹自己，收到回答就代表接入成功。
+
+<details>
+
+<summary>HTTP (curl) · Messages</summary>
+
+macOS / Linux (Bash)：
+
+```bash
+export AIS_BASE_URL="<端點>"
+export AIS_API_KEY="<你的金鑰>"
+
+curl "$AIS_BASE_URL/v1/messages" \
+  -H "Authorization: Bearer $AIS_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<模型別名>", "max_tokens": 1024, "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]}'
+```
+
+Windows (PowerShell)：
+
+```powershell
+$env:AIS_BASE_URL = "<端點>"
+$env:AIS_API_KEY = "<你的金鑰>"
+
+$body = @{
+  model = "<模型別名>"
+  max_tokens = 1024
+  messages = @(@{ role = "user"; content = "Introduce yourself in one sentence." })
+} | ConvertTo-Json -Depth 5
+$response = $null
+$response = Invoke-RestMethod -Method Post -Uri "$env:AIS_BASE_URL/v1/messages" `
+  -Headers @{ Authorization = "Bearer $env:AIS_API_KEY"; "anthropic-version" = "2023-06-01" } `
+  -ContentType "application/json; charset=utf-8" -Body $body
+($response.content | Where-Object { $_.type -eq "text" }).text
+```
+
+</details>
+
+<details>
+
+<summary>HTTP (curl) · Chat Completions</summary>
+
+環境有開放 Chat Completions 時才能使用。
+
+macOS / Linux (Bash)：
+
+```bash
+export AIS_BASE_URL="<端點>"
+export AIS_API_KEY="<你的金鑰>"
+
+curl "$AIS_BASE_URL/v1/chat/completions" \
+  -H "Authorization: Bearer $AIS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "<模型別名>", "messages": [{"role": "user", "content": "Introduce yourself in one sentence."}]}'
+```
+
+Windows (PowerShell)：
+
+```powershell
+$env:AIS_BASE_URL = "<端點>"
+$env:AIS_API_KEY = "<你的金鑰>"
+
+$body = @{
+  model = "<模型別名>"
+  messages = @(@{ role = "user"; content = "Introduce yourself in one sentence." })
+} | ConvertTo-Json -Depth 5
+$response = $null
+$response = Invoke-RestMethod -Method Post -Uri "$env:AIS_BASE_URL/v1/chat/completions" `
+  -Headers @{ Authorization = "Bearer $env:AIS_API_KEY" } `
+  -ContentType "application/json; charset=utf-8" -Body $body
+$response.choices.message.content
+```
+
+</details>
+
+<details>
+
+<summary>Python · Anthropic SDK</summary>
+
+先執行 `pip install anthropic` 安裝套件。
+
+```python
+from anthropic import Anthropic
+
+client = Anthropic(
+    base_url="<端點>",
+    auth_token="<你的金鑰>",
+)
+
+message = client.messages.create(
+    model="<模型別名>",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print("".join(block.text for block in message.content if block.type == "text"))
+```
+
+</details>
+
+<details>
+
+<summary>Python · OpenAI SDK</summary>
+
+環境有開放 Chat Completions 時才能使用。先執行 `pip install openai` 安裝套件。
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="<端點>/v1",
+    api_key="<你的金鑰>",
+)
+
+response = client.chat.completions.create(
+    model="<模型別名>",
+    messages=[{"role": "user", "content": "Introduce yourself in one sentence."}],
+)
+print(response.choices[0].message.content)
+```
+
+</details>
+
+<details>
+
+<summary>向量嵌入模型：HTTP (curl) 與 OpenAI SDK (Python)</summary>
+
+環境有開放向量嵌入模型時才能使用。向量嵌入模型的「接入方式」只有這兩種，金鑰也沒有護欄設定。
+
+HTTP (curl)，macOS / Linux (Bash)：
+
+```bash
+export OPENAI_BASE_URL="<端點>/v1"
+export OPENAI_API_KEY="<你的金鑰>"
+export OPENAI_EMBEDDING_MODEL="<模型別名>"
+
+curl "$OPENAI_BASE_URL/embeddings" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d "{\"model\": \"$OPENAI_EMBEDDING_MODEL\", \"input\": [\"Hello, world\"], \"encoding_format\": \"float\"}"
+```
+
+HTTP (curl)，Windows (PowerShell)：
+
+```powershell
+$env:OPENAI_BASE_URL = "<端點>/v1"
+$env:OPENAI_API_KEY = "<你的金鑰>"
+$env:OPENAI_EMBEDDING_MODEL = "<模型別名>"
+
+$body = @{ model = $env:OPENAI_EMBEDDING_MODEL; input = @("Hello, world"); encoding_format = "float" } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$env:OPENAI_BASE_URL/embeddings" `
+  -Headers @{ Authorization = "Bearer $env:OPENAI_API_KEY" } `
+  -ContentType "application/json" -Body $body
+```
+
+OpenAI SDK (Python)，先執行 `pip install openai` 安裝套件：
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="<端點>/v1",
+    api_key="<你的金鑰>",
+)
+
+response = client.embeddings.create(
+    model="<模型別名>",
+    input=["Hello, world"],
+    encoding_format="float",
+)
+print(len(response.data[0].embedding))
+```
+
+</details>
+
+### 身分上報 <a href="#shen-fen-shang-bao" id="shen-fen-shang-bao"></a>
 
 用量歸屬為「依使用者」的金鑰，適合一支金鑰給多人使用、但用量要算在各自名下的情況。開發工具要在請求標頭 `X-AIS-User` 帶上使用者自己的 AIS 帳號。Claude Code 在環境變數加上：
 
@@ -453,7 +685,7 @@ Codex 的片段是設定檔（`config.toml`），「macOS／Linux」與「Window
 export ANTHROPIC_CUSTOM_HEADERS="X-AIS-User: <你的 AIS 帳號>"
 ```
 
-Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你的 AIS 帳號>"`，也可以在「接入方法」視窗切到「Windows」分頁複製。
+Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你的 AIS 帳號>"`，也可以在「接入方法」視窗切到「Windows (PowerShell)」分頁複製。
 
 * 帶上的帳號必須存在、已啟用，並有這個模型的使用權限，否則請求會被拒絕。
 * 沒有帶上帳號時，依「未上報處理」的設定放行或拒絕；放行時用量算在金鑰建立者，紀錄標為「未知使用者」。
@@ -464,7 +696,7 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 > * AI Studio 不會驗證上報的帳號是不是本人。知道金鑰的人可以填別人的帳號，用量與預算會算在被填的使用者身上，建議搭配費用上限限制單支金鑰的花費。
 > * 上報身分後，管理員可以在[對話監控](../fen-xi-zhi-nan/dui-hua-jian-kong.md)看到該使用者的對話。
 
-### 費用上限
+### 費用上限 <a href="#fei-yong-shang-xian" id="fei-yong-shang-xian"></a>
 
 在金鑰視窗的「進階設定」打開「設定費用上限」，填寫「費用上限（USD）」與「重置週期」，可以避免單支金鑰花費過多。
 
@@ -475,7 +707,7 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 
 > 注意：模型查不到單價時，呼叫費用會以 $0 計算，上限可能不會生效。儲存時畫面會提示。
 
-### 用量
+### 用量 <a href="#yong-liang" id="yong-liang"></a>
 
 「用量」子分頁顯示整個模型透過模型 API 的用量。從左上角的區間選單選擇「最近 7 天」、「最近 30 天」、「本月」（預設）或「自訂」；「自訂」可以選到分鐘，起日不可晚於迄日。點擊「更新」可重新載入。
 
@@ -485,7 +717,7 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 
 費用依各模型公開單價估算，可能與實際帳單略有差異。
 
-### 紀錄
+### 紀錄 <a href="#ji-lu" id="ji-lu"></a>
 
 「紀錄」子分頁列出每一次呼叫，新的在前。可依請求時間、金鑰、歸屬對象、狀態、護欄結果、護欄方向（輸入或輸出）或請求編號篩選。請求被擋下或發生錯誤時，錯誤訊息會附上請求編號，貼進「請求編號」篩選即可找到那一筆。
 
@@ -507,7 +739,7 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 
 > 注意：原始請求與回應是短期除錯用的資料，依系統設定預設只保存失敗的呼叫、圖片不保存，超過保存天數會自動清除，詳見[配置 - 模型閘道](pei-zhi.md#mo-xing-zha-dao)。沒有保存或已清除時，「內容」分頁會說明原因。
 
-### 護欄
+### 護欄 <a href="#hu-lan" id="hu-lan"></a>
 
 模型 API 的護欄在各支金鑰設定（「輸入護欄」「輸出護欄」），規則沿用「配置」的系統護欄，詳見[配置 - 系統護欄](pei-zhi.md#xi-tong-hu-lan)。每支金鑰的護欄狀態顯示在金鑰清單的「護欄」欄。
 
@@ -518,7 +750,7 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 
 > 注意：護欄用來擋住一般使用者不小心送出的內容。刻意改造請求的開發工具仍可能繞過檢查，不能當成強制性的政策攔截。
 
-### 常見問題
+### 常見問題 <a href="#chang-jian-wen-ti" id="chang-jian-wen-ti"></a>
 
 <details>
 
@@ -583,13 +815,13 @@ Windows 的 PowerShell 寫成 `$env:ANTHROPIC_CUSTOM_HEADERS = "X-AIS-User: <你
 
 </details>
 
-## 各功能的模型建議
+## 各功能的模型建議 <a href="#ge-gong-neng-de-mo-xing-jian-yi" id="ge-gong-neng-de-mo-xing-jian-yi"></a>
 
 AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型、知識庫的嵌入模型、重新排序模型與語音轉錄。不同模型支援的能力不同，採購模型 API 或規劃地端部署前，可先參考本頁確認模型是否符合使用情境，避免購買後才發現無法用在某些功能。
 
 > 表格內依建議順序排列。實際可選用的模型依系統管理員的設定而定。
 
-### 對話模型
+### 對話模型 <a href="#dui-hua-mo-xing" id="dui-hua-mo-xing"></a>
 
 | 模型               | 部署 | 建議定位      | 工具使用 | 看圖／PDF | 語音轉錄 | 備註                      |
 | ---------------- | -- | --------- | ---- | ------ | ---- | ----------------------- |
@@ -604,7 +836,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 | GLM-5 系列         | 地端 | 主力        | ✓    | 依版本    | ✗    | GLM-5.3 起無法關閉思考         |
 | DeepSeek-V4      | 地端 | 主力        | ✓    | 依版本    | ✗    | 思考長度可調                  |
 
-### 嵌入與重新排序專用模型
+### 嵌入與重新排序專用模型 <a href="#qian-ru-yu-chong-xin-pai-xu-zhuan-yong-mo-xing" id="qian-ru-yu-chong-xin-pai-xu-zhuan-yong-mo-xing"></a>
 
 | 模型                     | 部署 | 文字嵌入 | 多模態嵌入 | 重新排序 | 備註             |
 | ---------------------- | -- | ---- | ----- | ---- | -------------- |
@@ -615,7 +847,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 | bge-m3                 | 地端 | ✓    | ✗     | ✗    | 硬體需求較低         |
 | Qwen3-Reranker-8B      | 地端 | ✗    | ✗     | ✓    | 內部已部署驗證        |
 
-#### 注意事項
+#### 注意事項 <a href="#zhu-yi-shi-xiang" id="zhu-yi-shi-xiang"></a>
 
 1. **所有對話模型都可以兼任一般對話與重新排序**；重新排序也可以改用專用的重新排序模型。
 2. **Agent 綁定知識庫時，模型必須支援工具使用。**
@@ -623,7 +855,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 4. **更換知識庫的嵌入模型需要重建向量資料**，重建期間使用此知識庫的 Agent 將無法從中檢索內容。建立知識庫前請先確認要使用的嵌入模型。
 5. **多模態知識庫需同時具備**：多模態嵌入模型（雲端建議 gemini-embedding-2；地端目前沒有建議版本），以及支援看圖的對話模型。詳見 [以圖搜圖](../zhi-shi-ku-zhi-nan/yi-tu-sou-tu.md)。
 
-### 名詞說明
+### 名詞說明 <a href="#ming-ci-shuo-ming" id="ming-ci-shuo-ming"></a>
 
 採購時可對照模型原廠文件的寫法，確認模型是否具備所需能力。
 
@@ -637,7 +869,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 | 多模態    | 可同時處理文字與圖片等多種資料          | Multimodal                |
 | 重新排序   | 依與問題的相關程度重新排序知識庫搜尋結果     | Rerank                    |
 
-## 查看使用中的 Agent
+## 查看使用中的 Agent <a href="#cha-kan-shi-yong-zhong-de-agent" id="cha-kan-shi-yong-zhong-de-agent"></a>
 
 將滑鼠移到模型清單的任一列，點擊「使用中的 Agent」按鈕，可查看目前有哪些 Agent 使用這個模型，包含 Agent 的推論模型、重新排序模型，以及工作流程節點使用的模型。視窗會列出每個 Agent 的發布狀態、名稱、建立者與使用的模型。
 
@@ -647,7 +879,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 
 > 注意：「使用中的 Agent」按鈕只有模型管理員看得到。
 
-### 停用或修改前的提醒
+### 停用或修改前的提醒 <a href="#ting-yong-huo-xiu-gai-qian-de-ti-xing" id="ting-yong-huo-xiu-gai-qian-de-ti-xing"></a>
 
 模型正被 Agent 或 Routing 使用時，進行下列動作前，系統會先列出受影響的項目，確認後才會繼續：
 
@@ -660,7 +892,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 
 沒有 Agent 或 Routing 使用時，停用會直接完成，不會再跳出確認。若系統暫時查不到是否有 Agent 使用（例如連線逾時），停用前仍會提醒「可能有 Agent 使用」，確認後才停用。刪除模型的流程詳見下方「刪除模型」。
 
-## 刪除模型
+## 刪除模型 <a href="#shan-chu-mo-xing" id="shan-chu-mo-xing"></a>
 
 在模型資料列右側按下「刪除」。系統會先確認這個模型的使用狀況（視窗顯示「正在確認這個模型的使用狀況…」），再依結果顯示不同的視窗：
 
@@ -674,7 +906,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 
 模型沒有批次刪除，請在每一列分別按「刪除」。
 
-### 替換並刪除模型
+### 替換並刪除模型 <a href="#ti-huan-bing-shan-chu-mo-xing" id="ti-huan-bing-shan-chu-mo-xing"></a>
 
 ![替換並刪除模型：受影響項目](../.gitbook/assets/29-model-replace-delete-1.png)
 
@@ -693,13 +925,13 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 刪除前，請先確認該模型是否仍被配置設定、Agent、知識庫或其他功能使用，以免相關功能無法正常執行。
 {% endhint %}
 
-## 權限
+## 權限 <a href="#quan-xian" id="quan-xian"></a>
 
 {% hint style="info" %}
 ModelHub 只開放給 AI Studio 管理員使用，因此沒有模組清單權限設定。
 {% endhint %}
 
-### 模型權限
+### 模型權限 <a href="#mo-xing-quan-xian" id="mo-xing-quan-xian"></a>
 
 角色權限說明請參照 [模組權限角色介紹- 模型權限](../ru-men-zhi-nan/quan-xian-gong-neng-jie-shao.md#mo-xing)。
 
