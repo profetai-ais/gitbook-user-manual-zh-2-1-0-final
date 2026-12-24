@@ -423,9 +423,7 @@ Artifact 頁面是 Agent 依你的問題一次寫完的整頁分析。頁面上�
 
 ### 如何產生 <a href="#ru-he-chan-sheng" id="ru-he-chan-sheng"></a>
 
-{% hint style="warning" %}
-**待補圖**：儀表板內頁（Artifact 頁面）→「⋮」→ 如何產生，切到「提醒」頁籤，標註 1「工具呼叫紀錄」、2「出處」、3「提醒」頁籤
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-genbi-how-made.jpg" alt=""><figcaption></figcaption></figure>
 
 「如何產生」可以查看這一頁的製作過程與資料出處，確認數字是怎麼來的。
 
@@ -455,11 +453,9 @@ Artifact 頁面是 Agent 依你的問題一次寫完的整頁分析。頁面上�
 
 資料來源面板說明頁面上的數字是怎麼算出來的：用了哪個資料來源、哪段查詢，以及有哪些資料參與計算。例如對「本月營收」有疑問時，可以直接打開面板，看到加總進去的每一筆訂單。
 
-{% hint style="warning" %}
-**待補圖**（取代下方舊圖）：儀表板內頁點擊圖表的「資料來源」後開啟的面板，標註 1「更換計算方式」、2「資料源」、3「查詢 SQL」、4「進階設定」、5「匯出 CSV／匯出 XLSX」、6「全部資料」、7 表格下方的整體結果
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-genbi-source-1.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/clipboard (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-genbi-source-2.jpg" alt=""><figcaption></figcaption></figure>
 
 在儀表板內頁，綁定資料來源的內容可以從下列位置開啟面板（需管理權限）：
 
@@ -489,9 +485,7 @@ Artifact 頁面是 Agent 依你的問題一次寫完的整頁分析。頁面上�
 
 不用請 Agent 重做，就能把數字換成別的算法，例如把「營收加總」換成「平均每筆營收」，或換成公司已經定義好的指標。更換後會先試看，只有你看得到，確認後再儲存成新版本（需管理權限）。
 
-{% hint style="warning" %}
-**待補圖**：儀表板內頁 → 開啟資料來源面板並更換一個計算方式（試看中），標註 1「更換計算方式」下拉選單、2「請 AI 產生指標」輸入框、3 儀表板上方的試看列、4「全部還原」、5「儲存成新版本」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-genbi-measure-trial.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在數字卡、圖表或表格點擊「資料來源」，開啟資料來源面板。
 2. 在「更換計算方式」找到要換的欄位，從下拉選單選擇：
@@ -597,9 +591,7 @@ Artifact 頁面可以從三個地方重新整理，結果會先以提議呈現�
 
 為數字卡設定目標，就能直接看到目前有沒有達標、還差多少（需管理權限）。例如設定「月營收高於或等於 100 萬」，或「不良率低於或等於 2%」。
 
-{% hint style="warning" %}
-**待補圖**（可拆兩張）：①儀表板內頁 →「⋮」→ 設定目標值，標註 1「KPI」選單、2「達標條件」、3「目標值」；②設定完成後，儀表板上顯示「已達標」與「未達標」的位置（框起來，不編號）
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-genbi-kpi-target.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 開啟「KPI 目標值」視窗：儀表板只有一格 Artifact 頁面時，從頁首「⋮」選擇「設定目標值」；有多格內容或是標準格子的數字卡時，從該格的「⋮」選擇。
 2. 頁面上有多張數字卡時，先選擇要設定的 KPI。
@@ -607,6 +599,8 @@ Artifact 頁面可以從三個地方重新整理，結果會先以提議呈現�
 4. 輸入「目標值」，欄位下方會顯示目前數值供參考，再點擊「儲存」。
 
 設定後會顯示「已達標」或「未達標」，以及目標與目前的數值；未達標時還會顯示差距。資料更新後，會自動用新的數字比較。要移除目標時，開啟同一個視窗，點擊「清除目標」。
+
+<figure><img src="../.gitbook/assets/v210-genbi-kpi-status.jpg" alt=""><figcaption></figcaption></figure>
 
 > 注意：
 >
