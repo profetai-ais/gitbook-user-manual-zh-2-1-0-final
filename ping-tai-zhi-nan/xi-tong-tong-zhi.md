@@ -49,7 +49,7 @@
 
 每則通知可能包含以下資訊：
 
-<table data-search="false"><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>來源產品</td><td>顯示通知由哪一個產品或服務傳送，例如 AI Studio、Portal 或 MCPHub。</td></tr><tr><td>通知時間</td><td>顯示通知產生或傳送的日期與時間。</td></tr><tr><td>標題</td><td>說明通知的主要事件或需要處理的事項。</td></tr><tr><td>訊息來源</td><td>顯示訊息由哪一個 Agent、排程或功能產生。</td></tr><tr><td>狀態</td><td>顯示通知目前是否需要處理，例如「待處理」、「已過期」。</td></tr><tr><td>詳細內容</td><td>顯示執行結果、訊息內容或可選擇的回覆項目。內容支援格式化顯示（HTML），例如標題、清單、表格與連結。</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th>項目</th><th>說明</th></tr></thead><tbody><tr><td>來源產品</td><td>顯示通知由哪一個產品或服務傳送，例如 AI Studio、Portal 或 MCPHub。</td></tr><tr><td>通知時間</td><td>顯示通知產生或傳送的日期與時間，以你在「偏好設定」選擇的時區顯示。</td></tr><tr><td>標題</td><td>說明通知的主要事件或需要處理的事項。</td></tr><tr><td>訊息來源</td><td>顯示訊息由哪一個 Agent、排程或功能產生。</td></tr><tr><td>狀態</td><td>顯示通知目前是否需要處理，例如「待處理」、「已過期」。</td></tr><tr><td>詳細內容</td><td>顯示執行結果、訊息內容或可選擇的回覆項目。內容支援格式化顯示（HTML），例如標題、清單、表格與連結。</td></tr></tbody></table>
 
 ## 彈出提醒
 

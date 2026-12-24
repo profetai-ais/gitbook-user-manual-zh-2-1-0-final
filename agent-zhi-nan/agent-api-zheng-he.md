@@ -67,7 +67,7 @@ Authorization: Bearer <api_key_plain>
 
 ### 支援的 API
 
-<table data-search="false"><thead><tr><th>功能</th><th>Method</th><th>Endpoint</th></tr></thead><tbody><tr><td>檢查 Agent 使用權限</td><td>GET</td><td><code>/api/public/assistant/permissions/check</code></td></tr><tr><td>呼叫 Agent</td><td>POST</td><td><code>/v1/chat/completions</code></td></tr><tr><td>查詢對話清單</td><td>GET</td><td><code>/v1/threads</code></td></tr><tr><td>查詢對話訊息</td><td>GET</td><td><code>/v1/threads/{thread_id}/messages</code></td></tr><tr><td>刪除對話</td><td>DELETE</td><td><code>/v1/threads/{thread_id}</code></td></tr><tr><td>上傳檔案</td><td>POST</td><td><code>/v1/files</code></td></tr><tr><td>查詢檔案清單</td><td>GET</td><td><code>/v1/files</code></td></tr><tr><td>查詢單一檔案</td><td>GET</td><td><code>/v1/files/{file_id}</code></td></tr><tr><td>刪除檔案</td><td>DELETE</td><td><code>/v1/files/{file_id}</code></td></tr></tbody></table>
+<table data-search="false"><thead><tr><th>功能</th><th>Method</th><th>Endpoint</th></tr></thead><tbody><tr><td>檢查 Agent 使用權限</td><td>GET</td><td><code>/api/public/assistant/permissions/check</code></td></tr><tr><td>檢查 Agent 的設定</td><td>GET</td><td><code>/v1/models/{model}/health</code></td></tr><tr><td>呼叫 Agent</td><td>POST</td><td><code>/v1/chat/completions</code></td></tr><tr><td>查詢對話清單</td><td>GET</td><td><code>/v1/threads</code></td></tr><tr><td>查詢對話訊息</td><td>GET</td><td><code>/v1/threads/{thread_id}/messages</code></td></tr><tr><td>刪除對話</td><td>DELETE</td><td><code>/v1/threads/{thread_id}</code></td></tr><tr><td>上傳檔案</td><td>POST</td><td><code>/v1/files</code></td></tr><tr><td>查詢檔案清單</td><td>GET</td><td><code>/v1/files</code></td></tr><tr><td>查詢單一檔案</td><td>GET</td><td><code>/v1/files/{file_id}</code></td></tr><tr><td>刪除檔案</td><td>DELETE</td><td><code>/v1/files/{file_id}</code></td></tr></tbody></table>
 
 ## 快速開始：完成第一次 Agent 對話
 
@@ -689,6 +689,71 @@ data: [DONE]
 
 > 注意：`stream=false` 逾時後，Agent 仍會在背景繼續執行。此時重試會讓同一件事再執行一次；預期執行時間較長的 Agent，建議改用 `stream=true`。
 
+## Agent 健康檢查
+
+呼叫 Agent 前，可以先確認它的設定有沒有問題，並一次拿到全部原因，不用等對話失敗才發現。例如外部系統定期檢查，Agent 使用的模型被停用時，就能先通知管理員處理。
+
+```http
+GET /v1/models/{model}/health
+```
+
+`{model}` 填入 Agent ID，和呼叫 Agent 時的 `model` 相同。請使用這個 Agent 的 API Key 呼叫，不需要帶其他參數：
+
+```bash
+curl -X GET "https://{host}/openai/v1/models/xxx/health" \
+  -H "Authorization: Bearer ask_xxx"
+```
+
+有問題時的回應範例如下。沒有問題時，`healthy` 會是 `true`，`reasons` 是空陣列：
+
+```json
+{
+  "object": "agent.health",
+  "model": "xxx",
+  "healthy": false,
+  "reasons": [
+    {
+      "code": "model_disabled",
+      "message": "The model 'gpt-4.1' used by workflow node 'LLM-1' is disabled.",
+      "target": "workflow_node",
+      "node_id": "llm-xxx",
+      "node_name": "LLM-1",
+      "model_name": "gpt-4.1"
+    }
+  ],
+  "checked_at": 1798156800
+}
+```
+
+| 欄位                                        | 說明                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `healthy`                                 | 沒有找到問題時是 `true`                                                                                                    |
+| `reasons[].code`                          | 原因代碼，請用這個欄位判斷，見下表                                                                                                  |
+| `reasons[].message`                       | 給人看的英文說明，內容可能調整，請不要用來判斷                                                                                            |
+| `reasons[].target`                        | 問題的位置：`agent`（Agent 本身或對話模型）、`workflow_node`（工作流程節點）、`rerank`（知識庫重排序）、`query_expansion`（知識庫查詢擴展）或 `guardrails`（護欄） |
+| `reasons[].node_id`、`reasons[].node_name` | 有問題的工作流程節點                                                                                                         |
+| `reasons[].model_name`                    | 有問題的模型                                                                                                             |
+| `checked_at`                              | 檢查時間，Unix 時間戳（秒）                                                                                                   |
+
+| `code`                         | 原因                     | 建議處理方式                  |
+| ------------------------------ | ---------------------- | ----------------------- |
+| `assistant_disabled`           | Agent 已停用或不存在          | 請 Agent 管理者啟用           |
+| `model_disabled`               | 模型已停用                  | 啟用模型，或讓 Agent 改用其他模型    |
+| `model_not_found`              | 模型已被刪除                 | 讓 Agent 改用其他模型          |
+| `model_type_mismatch`          | 模型的類型不能用在這個位置          | 讓 Agent 改用其他模型          |
+| `model_not_set`                | 必須選擇模型的地方沒有選           | 選擇模型                    |
+| `model_not_ready`              | 模型還沒同步完成               | 稍後再查；一直沒有恢復時，請管理員檢查模型設定 |
+| `default_model_unavailable`    | 沒有選模型，系統也沒有可用的預設模型     | 請管理員設定系統預設模型            |
+| `workflow_unavailable`         | 工作流程無法執行，例如沒有開始節點      | 請 Agent 管理者修正工作流程       |
+| `assistant_type_not_supported` | 這個類型的 Agent 不能用 API 呼叫 | 改用其他 Agent              |
+
+* `healthy` 是 `true` 只代表設定沒有問題，不保證模型一定會回答。模型供應商中斷、供應商金鑰錯誤或額度用完，要實際呼叫才會知道。
+* 檢查時不會執行 Agent，也不會呼叫模型，不會產生對話與 Token 用量。
+* 不會檢查知識庫內容、MCP 與其他工具、子 Agent，以及使用者的權限。
+* 呼叫次數有每分鐘上限，超過時會回傳 429。同一個 Agent 的結果建議保留約 1 分鐘，不要每次呼叫 Agent 前都查。
+* API Key 不屬於這個 Agent 時，會回傳 401 `invalid_api_key`。請先修正 API Key 或 Agent ID，不要重試。
+* 之後可能會增加新的 `code`。收到不認得的值時，請當成 Agent 無法使用。
+
 ## Rate Limit 與重試處理
 
 ### 查看剩餘呼叫額度
@@ -818,6 +883,7 @@ Agent 執行失敗時，會回傳 500 `workflow_failed`。錯誤內容中的 `re
 * 已取得正確的主機位址、API Key 與 Agent ID
 * 已確認 API Key 可正常通過 Bearer Token 認證
 * 若代指定使用者執行，已確認 API Key 的「權限歸屬」與「Token 用量歸屬」設定，並完成 Agent 權限檢查
+* 已用 Agent 健康檢查確認 Agent 的設定沒有問題
 * 已成功完成一筆 `stream=false` 的最小 Chat 請求
 * 已正確讀取 `choices[0].message.content`
 * 已保存 API 回傳的 `thread_id`
