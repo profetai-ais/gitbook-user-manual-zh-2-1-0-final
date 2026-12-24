@@ -32,70 +32,95 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 ## 開啟 Bot 分頁
 
-<figure><img src="../.gitbook/assets/bot-list.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-list-v2.jpg" alt=""><figcaption></figcaption></figure>
 
 在 Agent 設定頁點擊左側的「整合」，再選擇「Bot」分頁。
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>建立</td><td>替這個 Agent 建立一個 Bot 連線</td></tr><tr><td>2</td><td>狀態</td><td>滑鼠移到圖示上，可查看未連線、啟用、停用或錯誤</td></tr><tr><td>3</td><td>名稱</td><td>點擊名稱可開啟「連線設定」</td></tr><tr><td>4</td><td>最後錯誤</td><td>最近一次出錯的原因與處理方式，滑鼠移上去可查看錯誤碼</td></tr><tr><td>5</td><td>列操作</td><td>將滑鼠移到該列上，可使用連線設定、檢查連線、編輯與刪除。還沒連線的 Bot 沒有「檢查連線」</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>建立</td><td>替這個 Agent 建立一個 Bot</td></tr><tr><td>2</td><td>啟用</td><td>滑鼠移到圖示上，可查看啟用或停用。還沒完成連線設定的 Bot 會顯示「停用：尚未完成連線設定」</td></tr><tr><td>3</td><td>名稱</td><td>點擊名稱可開啟「連線設定」</td></tr><tr><td>4</td><td>最後錯誤</td><td>最近一次出錯的原因與處理方式，滑鼠移上去可查看完整說明與錯誤碼</td></tr><tr><td>5</td><td>列操作</td><td>將滑鼠移到該列上，可使用連線設定、編輯與刪除</td></tr></tbody></table>
 
-清單也會顯示平台、接收方式、工作空間／帳號與最後事件的時間。勾選多個 Bot 後，可以一次啟用或停用；還沒填入憑證的 Bot 不能啟用。
+清單也會顯示平台、建立者、最後活動與修改日期。「最後活動」是 Bot 最後一次收到平台訊息的時間，可以用來確認 Bot 有沒有收到訊息。
 
 ## 建立 Bot
 
-建立 Bot 分成兩個階段：先在 AI Studio 建立連線，再到平台完成設定，並把平台提供的憑證填回 AI Studio。
+建立 Bot 分成兩個階段：先在 AI Studio 建立 Bot，再依「連線設定」視窗的步驟到平台完成設定，並把平台提供的憑證填回 AI Studio。
 
-<figure><img src="../.gitbook/assets/bot-create.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-create-v3.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在「Bot」分頁點擊右上角的「建立」。
 2. 輸入名稱。這個名稱也會當成平台上 App 的預設名稱，太長時可能會被截短。
-3. 選擇平台。選擇 Slack 時，下方會列出 Bot 需要的權限，可展開查看每個權限的用途。
+3. 選擇平台。
 4. 點擊「建立」，系統會接著開啟「連線設定」視窗。請依選擇的平台，參照下方的說明完成設定。
 
-> 注意：平台與接收方式建立後無法修改。選錯平台時，請刪除後重新建立。
+> 注意：平台建立後無法修改。選錯平台時，請刪除後重新建立。
+
+### 使用連線設定視窗
+
+<figure><img src="../.gitbook/assets/bot-setup-wizard-v2.jpg" alt=""><figcaption></figcaption></figure>
+
+「連線設定」視窗一次顯示一個步驟，各平台的步驟不同，操作方式相同。上圖以 Slack 為例。
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>步驟</td><td>顯示目前在哪一步，點擊步驟名稱可以直接切換</td></tr><tr><td>2</td><td>操作說明</td><td>這一步要在平台上做的事，以及開啟平台或複製設定的按鈕</td></tr><tr><td>3</td><td>平台截圖</td><td>平台畫面的參考圖</td></tr><tr><td>4</td><td>下一步</td><td>前往下一個步驟</td></tr></tbody></table>
+
+中途關閉視窗後，在清單點擊 Bot 名稱即可繼續。
+
+> 注意：
+>
+> * 輸入憑證後還沒儲存就關閉視窗，剛才輸入的內容不會保留，下次要重新貼上。
+> * 憑證貼錯時，視窗會標出需要確認的欄位，請重新複製後再貼上。
 
 ### 連接 Slack
 
-<figure><img src="../.gitbook/assets/bot-slack.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-slack-credentials-v2.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Manifest 與 Slack API</td><td>複製或下載 Manifest，並開啟 Slack API 網站。Bot 需要的權限與事件都已經寫在 Manifest 裡，不需要逐項設定</td></tr><tr><td>2</td><td>事件網址</td><td>Slack 把訊息送到 AI Studio 的網址，已包含在 Manifest 裡</td></tr><tr><td>3</td><td>憑證</td><td>填入 Bot User OAuth Token 與 Signing Secret</td></tr><tr><td>4</td><td>儲存</td><td>儲存時會向 Slack 驗證憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>憑證</td><td>填入 Bot User OAuth Token 與 Signing Secret</td></tr><tr><td>2</td><td>儲存</td><td>儲存時會向 Slack 驗證憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
-1. 在「連線設定」視窗複製 Manifest，再點擊「開啟 Slack API」。
-2. 在 Slack API 網站點擊 **Create New App**，選擇 **From a manifest**。
-3. 選擇要安裝的 Workspace，貼上 Manifest，建立 App 並安裝到 Workspace。
+1. 在「選擇 Workspace」步驟點擊「在 Slack 建立 App」。Bot 需要的權限與事件都已經自動填好，不需要逐項設定。
+2. 在 Slack 的頁面選擇要安裝的 Workspace，點擊 **Next**。
+3. 確認摘要，點擊 **Create and Install**，再於授權頁點擊「允許」。
 4. 在 Slack App 的 **OAuth & Permissions** 複製 Bot User OAuth Token（以 `xoxb-` 開頭），在 **Basic Information** 的 **App Credentials** 複製 Signing Secret。
-5. 回到 AI Studio，把兩個憑證填入「連線設定」視窗，點擊「儲存」。
-6. 在 Slack 私訊 Bot，或在頻道輸入 `/invite @Bot 名稱` 把 Bot 加進頻道，再 @Bot 發問，確認會收到回覆。
+5. 回到 AI Studio 的「填入憑證」步驟，填入兩個憑證，點擊「儲存」。
+6. 在 Slack 私訊 Bot，或在頻道輸入 `/invite @Bot 名稱` 把 Bot 加進頻道，再 @Bot 發問，確認會收到回覆。沒有回覆時，請檢查 Signing Secret 是否貼錯。
+
+「在 Slack 建立 App」無法自動帶入設定時，可以點擊「複製 Manifest」，到 Slack API 網站選擇 **Create New App → From a manifest**，貼上後建立 App。
 
 ### 連接 Microsoft Teams
 
-<figure><img src="../.gitbook/assets/bot-teams.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-teams-credentials-v2.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Azure Portal 與訊息端點</td><td>開啟 Azure Portal，並複製要填到 Azure Bot 的訊息端點</td></tr><tr><td>2</td><td>憑證</td><td>填入應用程式（用戶端）ID、用戶端密碼與目錄（租用戶）ID</td></tr><tr><td>3</td><td>儲存</td><td>儲存時會驗證憑證，成功後 Bot 就會啟用</td></tr><tr><td>4</td><td>安裝 App</td><td>憑證驗證成功後，下載 App 套件，再上傳到 Teams</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>憑證</td><td>填入應用程式（用戶端）ID、用戶端密碼與目錄（租用戶）ID</td></tr><tr><td>2</td><td>儲存</td><td>儲存時會驗證憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
-1. 在「連線設定」視窗點擊「開啟 Azure Portal」，建立一個 Azure Bot，類型選擇單一租用戶。
-2. 在 Azure Bot 的「設定」，把訊息端點改成「連線設定」視窗中的網址，並記下 Microsoft App ID 與目錄（租用戶）ID。
-3. 到 **Entra ID → 應用程式註冊**，開啟這個應用程式，在「憑證與祕密」建立用戶端密碼。請複製密碼的「值」，不是「祕密識別碼」。
-4. 在 Azure Bot 的「頻道」加入 Microsoft Teams。
-5. 回到 AI Studio，填入三個憑證，點擊「儲存」。
-6. 點擊「下載 App 套件」。
-7. 在 Teams 依序點擊 **應用程式 → 管理您的應用程式 → 上傳應用程式 → 上傳自訂應用程式**，選擇剛才下載的檔案，再把 Bot 加入聊天或團隊。
-8. 在 Teams 私訊 Bot，或在頻道 @Bot 發問，確認會收到回覆。
+1. 在「建立 Azure Bot」步驟點擊「開啟 Azure Portal」，建立一個 Azure Bot。**Type of App** 選擇 Single Tenant，**Creation type** 選擇 Create new Microsoft App ID。
+2. 切換到「設定端點與頻道」步驟，複製訊息端點。在 Azure Bot 的「組態」貼到「訊息端點」，點擊「套用」。
+3. 在 Azure Bot 的「頻道」加入 Microsoft Teams。
+4. 切換到「填入憑證」步驟，依下表填入三個憑證，點擊「儲存」。
+5. 切換到「安裝 App」步驟，點擊「下載 App 套件」。憑證儲存後才能下載。
+6. 點擊「開啟 Teams Developer Portal」，在 **Apps → Import app** 上傳剛才下載的套件。
+7. 在 Teams 開啟 App，傳一則訊息給 Bot，確認會收到回覆。
+
+| 憑證          | 到哪裡複製                                             |
+| ----------- | ------------------------------------------------- |
+| 應用程式（用戶端）ID | Azure Bot 的「組態」，Microsoft App ID                  |
+| 用戶端密碼       | Microsoft App ID 旁的「管理密碼」，新增用戶端密碼後複製「值」，不是「祕密識別碼」 |
+| 目錄（租用戶）ID   | Azure Bot 的「組態」，應用程式租用戶識別碼                        |
+
+> 注意：用戶端密碼的「值」只會出現一次，離開 Azure 頁面前，請先貼到 AI Studio。
 
 ### 連接 LINE
 
-<figure><img src="../.gitbook/assets/bot-line.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-line-credentials-v2.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>LINE Developers 與訊息端點</td><td>開啟 LINE Developers，並複製要填到 Webhook URL 的訊息端點</td></tr><tr><td>2</td><td>憑證</td><td>填入 Channel secret 與 Channel access token</td></tr><tr><td>3</td><td>儲存</td><td>儲存時會驗證憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>憑證</td><td>填入 Channel secret 與 Channel access token</td></tr><tr><td>2</td><td>儲存</td><td>儲存時會驗證憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
-1. 在 LINE Official Account Manager 建立官方帳號，並啟用 Messaging API。
-2. 在 AI Studio 的「連線設定」視窗點擊「開啟 LINE Developers」，進入這個帳號的 **Messaging API** 頁籤。
-3. 把 Webhook URL 設為視窗中的訊息端點，並開啟 **Use webhook**。
-4. 要在群組使用時，開啟 **Allow bot to join group chats**。
-5. 關閉「自動回應訊息」。沒有關閉時，使用者會同時收到 LINE 的罐頭回覆。
-6. 在 **Basic settings** 複製 Channel secret，在 **Messaging API** 產生並複製 Channel access token（long-lived）。
-7. 回到 AI Studio，填入兩個憑證，點擊「儲存」。
-8. 儲存成功後，再回到 LINE Developers 點擊 Webhook URL 的 **Verify**。
-9. 用 LINE 傳訊息給官方帳號，確認會收到回覆。
+1. 在「啟用 Messaging API」步驟點擊「開啟 LINE 官方帳號後台」。還沒有 LINE 官方帳號時，請先建立一個。
+2. 在官方帳號後台的 **設定 → Messaging API** 啟用 Messaging API，選擇服務提供者，點擊「同意」。
+3. 切換到「填入憑證」步驟，填入 Channel secret 與 Channel access token，點擊「儲存」。
+   * Channel secret：在官方帳號後台的 **設定 → Messaging API** 複製。
+   * Channel access token：在 LINE Developers 的 **Messaging API** 頁籤，於 Channel access token (long-lived) 點擊 **Issue** 後複製。
+4. 切換到「設定 Webhook」步驟，複製訊息端點，再點擊「開啟 LINE Developers」，貼到 **Webhook URL**，點擊 **Update**。
+5. 開啟 **Use webhook**，再點擊 **Verify**。憑證儲存後，Verify 才會成功。
+6. 要在群組使用時，開啟 **Allow bot to join group chats**。
+7. 切換到「關閉自動訊息」步驟，在官方帳號後台的「回應設定」關閉「自動回應訊息」與「加入好友的歡迎訊息」。沒有關閉時，使用者會同時收到 LINE 的罐頭回覆。
+8. 在 LINE 傳一則訊息給 Bot，確認會收到回覆。
 
 > 注意：Agent 超過約一分鐘才回覆時，LINE 會改用推播傳送，並消耗官方帳號每月的訊息額度。
 
@@ -103,34 +128,22 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 ### 更換憑證
 
-點擊 Bot 名稱或該列的「連線設定」，填入新的憑證後儲存。沒有要更換的欄位留空，會沿用原本的憑證。已停用的 Bot 更換憑證後，仍然維持停用。
+點擊 Bot 名稱或該列的「連線設定」，在「填入憑證」步驟填入新的憑證後儲存。沒有要更換的欄位留空，會沿用原本的憑證。已停用的 Bot 更換憑證後，仍然維持停用。
 
 > 注意：只有 Bot 的建立者或 Agent 管理員，可以更換憑證與修改通知目的地。
-
-### 檢查連線
-
-點擊該列的「檢查連線」，系統會向平台確認憑證是否還能使用。開啟「連線設定」或「編輯」視窗時，系統也會自動檢查。
-
-| 顯示的結果                | 說明                  |
-| -------------------- | ------------------- |
-| 連線正常                 | 憑證可以使用              |
-| 連線正常，最後錯誤會在下次送出成功後清除 | 憑證可以使用，清單上的錯誤是之前留下的 |
-| 憑證已失效                | 請到「連線設定」重新填入憑證      |
-| 無法連到平台，原本的錯誤保留，請稍後再試 | AI Studio 暫時連不到平台   |
-| 剛檢查過，請稍後再試           | 同一個 Bot 30 秒內只能檢查一次 |
 
 ### 設定通知目的地 <a href="#she-ding-tong-zhi-mu-di-di" id="she-ding-tong-zhi-mu-di-di"></a>
 
 通知目的地是 Bot 可以主動推送訊息的頻道或私訊。設定好之後，排程就能把執行結果傳到這些地方，例如每天早上把良率摘要傳到「生產會報」頻道。每個 Bot 最多可以設定 20 個。
 
 {% hint style="warning" %}
-**待補圖**：Agent 設定頁 → 整合 → Bot，在已連線並啟用的 Slack Bot 點擊「編輯」，捲到通知目的地，標註 1「從 Slack 選擇頻道或私訊」、2「加入所選頻道」、3「目的地名稱」、4「傳送測試訊息」
+**待補圖**：Agent 設定頁 → 整合 → Bot，在已連線並啟用的 Slack Bot 點擊「編輯」，捲到通知目的地，標註 1「選擇頻道或對話」、2「加入所選頻道」、3「目的地名稱」、4「傳送測試訊息」
 {% endhint %}
 
 1. 先讓對話出現在清單中：
    * **Slack**：在頻道輸入 `/invite @Bot 名稱`，或私訊 Bot 一次。
    * **Teams、LINE**：在頻道或群組 @Bot 一次，或私訊 Bot 一次。
-2. 點擊該列的「編輯」。Bot 要先完成連線設定並啟用，才能挑選對話。
+2. 點擊該列的「編輯」。Bot 要先完成連線設定並啟用，才能挑選對話；還沒連線時，可以點擊「前往連線設定」。
 3. 選擇頻道或私訊，可以一次選多個，再點擊「加入所選頻道」。
 4. 視需要修改目的地的名稱，名稱不可重複。建立排程的人會看到這個名稱。
 5. 點擊「傳送測試訊息」，確認訊息送得到。
@@ -142,7 +155,7 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 ### 補上 Slack 權限
 
-Slack App 缺少權限時，「編輯」視窗會顯示警告並列出缺少的項目。點擊「查看權限清單」可查看所有權限的用途：
+Slack App 缺少權限時，「編輯」視窗的通知目的地上方會列出缺少的權限與處理步驟。各權限的用途如下：
 
 | 權限                  | 用途                        |
 | ------------------- | ------------------------- |
@@ -158,18 +171,17 @@ Slack App 缺少權限時，「編輯」視窗會顯示警告並列出缺少的�
 3. 到 **Install App**，重新安裝到 Workspace。
 4. 回到 AI Studio，重新開啟「編輯」視窗。
 
-缺少 `channels:read` 或 `groups:read`、暫時無法補上時，可以點擊「+」手動輸入頻道 ID（以 C 開頭）。
-
 ### 停用或刪除 Bot
 
-* **停用**：在「編輯」視窗關閉「啟用」，或在清單勾選後批次停用。停用後 Bot 不會回覆，設定會保留。
-* **刪除**：刪除後，傳給這個 App 的訊息不再回覆。Slack、Teams 或 LINE 上的 App 不會一起刪除，不再使用時請到平台另外處理。
+* **停用**：在「編輯」視窗關閉「啟用」，或在清單勾選多個 Bot 後批次停用。停用後 Bot 不會回覆，設定會保留。
+* **重新啟用**：在「編輯」視窗開啟「啟用」，或在清單勾選後批次啟用。還沒完成連線設定的 Bot 不能啟用。
+* **刪除**：點擊該列的「刪除」，或在清單勾選多個 Bot 後批次刪除。刪除後 Bot 不再回覆，用到它的排程推送也會停止，而且無法復原。Slack、Teams 或 LINE 上的 App 不會一起刪除，不再使用時請到平台另外處理。
 
-> 注意：同一個平台 App 同時只能有一個啟用中的 Bot 連線。
+> 注意：同一個平台 App 同時只能有一個啟用中的 Bot。
 
 ## Bot 發生錯誤時
 
-Bot 變成錯誤狀態時，建立者會收到標題為「Bot 串接發生錯誤：名稱」的系統通知。同一個 Bot 的同一種錯誤，24 小時內只通知一次。只影響單一頻道的錯誤不會通知，請查看清單的「最後錯誤」。
+Bot 發生錯誤時，清單的「最後錯誤」會顯示原因與處理方式，「啟用」圖示不會改變。建立者也會收到標題為「Bot 串接發生錯誤：名稱」的系統通知。同一個 Bot 的同一種錯誤，24 小時內只通知一次。只影響單一頻道的錯誤不會通知，請查看清單的「最後錯誤」。
 
 | 常見的最後錯誤          | 處理方式                      |
 | ---------------- | ------------------------- |
@@ -195,7 +207,7 @@ Bot 變成錯誤狀態時，建立者會收到標題為「Bot 串接發生錯誤
 
 <summary>在頻道裡發問，Bot 沒有回覆</summary>
 
-請依序確認：訊息有 @Bot、Bot 已加入這個頻道、清單上的狀態是啟用。都沒有問題時，點擊「檢查連線」，並查看「最後錯誤」。
+請依序確認：訊息有 @Bot、Bot 已加入這個頻道、Bot 已啟用。都沒有問題時，請查看清單的「最後活動」與「最後錯誤」。「最後活動」沒有更新，代表 Bot 沒有收到訊息，請依「連線設定」的步驟重新檢查平台設定。
 
 </details>
 
