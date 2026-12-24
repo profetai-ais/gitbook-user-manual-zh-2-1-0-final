@@ -121,9 +121,114 @@ Canvas 相關設定包含：
 
 ## Agent
 
-Agent 設定用於管理語音轉錄、輸入與輸出防護、指令優化、對話風險管理，以及風險控管等功能。
+Agent 設定用於管理風險控管、工具呼叫的執行方式、語音轉錄、輸入與輸出防護，以及指令優化等功能。
 
-![配置－Agent 分頁](../.gitbook/assets/v210-config-agent.jpg)
+![配置－Agent 分頁](<../.gitbook/assets/v210-config-agent (1).jpg>)
+
+### 風險控管 <a href="#feng-xian-kong-guan" id="feng-xian-kong-guan"></a>
+
+集中設定 Agent 的風險控管，分成三個分頁。前兩個分頁的名稱旁會顯示目前是「開」或「關」，可以分別開關：
+
+| 分頁    | 做什麼                                  |
+| ----- | ------------------------------------ |
+| 即時管控  | Agent 執行工具前先檢查，有風險時停止或送人工核准          |
+| 事後掃描  | 對話結束後，由 AI 檢查整段對話有沒有風險               |
+| 計分與通知 | 把前兩者的結果換算成風險分數，達到門檻時通知，並管理不需要檢查的例外名單 |
+
+#### 即時管控 <a href="#ji-shi-guan-kong" id="ji-shi-guan-kong"></a>
+
+控制 Agent 呼叫工具前要不要檢查。規則的建立方式與核准流程，詳見[風險控管](feng-xian-kong-guan.md)。
+
+<figure><img src="../.gitbook/assets/v210-risk-live.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>規則檢查</td><td>開啟後，Agent 執行工具前會先比對管控規則，符合時停止或送人工核准。關閉時規則不會作用，但仍可以新增與修改</td></tr><tr><td>2</td><td>管控規則</td><td>顯示目前的規則數與生效中的數量，點擊「管理」會開啟「風險控管」頁</td></tr><tr><td>3</td><td>比對名單</td><td>給規則條件引用的名單，例如公司網域、允許連線的主機。這裡顯示目前有幾份名單、共幾項，點擊「管理」可以調整，詳見下方「比對名單」</td></tr><tr><td>4</td><td>AI 判斷</td><td>沒有規則符合時，再由 AI 判斷這次呼叫的風險。高風險會送人工核准，並自動建立規則，下次直接命中，詳見<a href="feng-xian-kong-guan.md#ai-pan-duan">風險控管 - AI 判斷</a>。預設關閉，要先選擇判斷模型才能開啟。關閉後，已經建立的 AI 規則照常生效</td></tr><tr><td>5</td><td>判斷模型</td><td>用來判斷風險的模型，只能選擇判斷模型，建立方式詳見<a href="mo-xing.md#pan-duan-mo-xing">ModelHub - 判斷模型</a></td></tr></tbody></table>
+
+> 注意：
+>
+> * 開啟 AI 判斷後，沒有規則符合的工具呼叫都會多呼叫一次判斷模型，每次最多等 3 秒。
+> * 只開 AI 判斷、沒開規則檢查時，高風險的呼叫每次都會送人工核准；開啟規則檢查後，自動建立的規則才會直接命中。
+> * 人工核准固定等待 24 小時，沒有人回覆就視為拒絕；判斷紀錄固定保留 30 天。這兩項不能調整。
+
+#### 比對名單 <a href="#bi-dui-ming-dan" id="bi-dui-ming-dan"></a>
+
+在「即時管控」分頁的「比對名單」點擊 **管理**，可以維護給規則條件引用的名單。例如把公司的所有網域放進一份名單，多條規則就能一起使用，之後網域有變動也只要改一個地方。
+
+<figure><img src="../.gitbook/assets/v210-config-risk-match-lists.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>重新整理與篩選</td><td>重新載入名單，或依條件篩選</td></tr><tr><td>2</td><td>搜尋</td><td>輸入名單名稱或項目搜尋</td></tr><tr><td>3</td><td>新增</td><td>輸入名單名稱，再逐一加入項目。名稱只能用英文字母、數字、底線、連字號與句點，最多 64 字</td></tr><tr><td>4</td><td>名單</td><td>顯示名單名稱與項目數。將滑鼠移到該列可以編輯或刪除；標示「內建」的名單可以編輯項目，但不能改名或刪除</td></tr></tbody></table>
+
+> 注意：
+>
+> * 名單的新增、編輯與刪除會立即生效，不需要再按配置頁的「儲存」。
+> * 名單改名或刪除後，仍使用原本名稱的規則會把它當成空名單，判斷結果可能改變。刪除後無法復原。
+
+#### 事後掃描 <a href="#dui-hua-feng-xian-guan-li" id="dui-hua-feng-xian-guan-li"></a>
+
+對話結束後，請模型檢查整段對話有沒有越權存取、資料外洩、提示詞注入等安全風險，結果會顯示在對話監控與會話日誌的「風險」欄。操作方式詳見[對話監控 - 對話風險審核](../fen-xi-zhi-nan/dui-hua-jian-kong.md#dui-hua-feng-xian-shen-he)。
+
+<figure><img src="../.gitbook/assets/v210-risk-scan.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用事後掃描</td><td>預設開啟。關閉時，對話監控與會話日誌不會出現「風險審核」按鈕；已有的風險紀錄仍可查看</td></tr><tr><td>2</td><td>評審模型</td><td>用來評審風險的模型，只能選已啟用的對話模型。內容較長時會切成多段分別評審，最多 10 段，超過 10 段該筆評審失敗。點擊右側齒輪可以調整 Temperature（範圍 0～1，預設 0），數值越低，同一段對話重複檢查的結果越一致；支援思考的模型不受這個值影響</td></tr><tr><td>3</td><td>送審方式</td><td>「只在管理員手動送審時檢查」（預設）：在對話監控勾選對話後送審。「每則對話結束後自動檢查」：每則對話都會呼叫一次評審模型，會用掉模型額度</td></tr><tr><td>4</td><td>送審內容</td><td>勾選要給模型看的資料，至少選一項，否則無法儲存。預設勾選使用者提示詞、使用者檔案與追蹤段落：<br>• 使用者提示詞：本輪與先前各輪的提示詞，不含 Agent 回覆<br>• 使用者檔案：本輪附加檔案的名稱與文字內容<br>• 工具輸入輸出：本輪呼叫工具的名稱、輸入與回傳<br>• 追蹤段落：本輪資料庫、工具、MCP、A2A 等呼叫，可當佐證</td></tr><tr><td>5</td><td>判斷規則</td><td>每條規則是模型要檢查的一件事，可新增、編輯、刪除與排序；修改後會整份取代內建規則。沒有規則時直接儲存，會使用內建規則</td></tr></tbody></table>
+
+> 注意：勾選的送審內容會送到評審模型，每次評審都會產生費用。
+
+#### 計分與通知 <a href="#feng-xian-fen-shu-gui-ze" id="feng-xian-fen-shu-gui-ze"></a>
+
+設定風險分數怎麼計算、分數多高時通知。分數會顯示在[風險處置](../fen-xi-zhi-nan/feng-xian-chu-zhi.md)的當事人排行。
+
+<figure><img src="../.gitbook/assets/v210-risk-score-1.jpg" alt=""><figcaption></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/v210-risk-score-2.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>風險計分</td><td>高風險、中風險、低風險與無風險各算幾分，以及「計分期間」要累計最近幾天的紀錄</td></tr><tr><td>2</td><td>通知門檻</td><td>分數達到多少時標示「達通知門檻」，預設 5 分。開啟「達門檻時通知當事人」後，會以站內通知與 Email 通知當事人本人；Agent 與 API 金鑰則通知建立者</td></tr><tr><td>3</td><td>例外名單</td><td>顯示目前有幾個對象不會被即時攔截、也不計分，點擊「管理」可以調整，詳見下方「例外名單」</td></tr><tr><td>4</td><td>怎麼算分</td><td>列出各種情況算幾分，見下表</td></tr><tr><td>5</td><td>立即重算</td><td>規則變更後，分數在隔天 04:20 更新。想馬上更新時，先儲存變更，再點擊「立即重算」，並在確認視窗查看會影響哪些對象</td></tr></tbody></table>
+
+「高風險」「中風險」的分數，就是在「風險計分」設定的分數：
+
+| 情況                     | 算幾分              |
+| ---------------------- | ---------------- |
+| 事後掃描判定有風險              | 依風險等級的分數         |
+| 即時攔截：「停止」規則擋下          | 高風險的分數           |
+| 即時攔截：規則送人工核准，被拒絕       | 中風險的分數           |
+| 即時攔截：AI 判為高風險，人工核准被拒絕  | 高風險的分數           |
+| 即時攔截：AI 判為高風險，但無法送人工核准 | 高風險的分數           |
+| 即時攔截：AI 判為中風險          | 中風險的分數           |
+| 即時攔截：同類 AI 規則已停用       | 0 分              |
+| 即時攔截：核准通過、逾時或等待中       | 0 分              |
+| 同一則對話被同一條規則攔截多次        | 只算 1 次           |
+| 同一人同一天有多筆同類別高風險        | 只算 1 次           |
+| 管理員結案                  | 確認有問題 5 分，誤報 0 分 |
+
+> 注意：
+>
+> * 分數只用於排序與提醒，不會限制使用。
+> * 即時攔截會直接計分，不必等管理員結案。升級到這一版之前的即時攔截，仍要結案為「確認有問題」才計分。
+> * 儲存計分設定不會開啟自動檢查。要讓每則對話都計入分數，請在「事後掃描」分頁將送審方式改為「每則對話結束後自動檢查」。
+> * 開啟「達門檻時通知當事人」後立即重算，通知送出後無法收回。
+
+#### 例外名單 <a href="#li-wai-ming-dan" id="li-wai-ming-dan"></a>
+
+把不需要攔截、也不需要計分的對象加入例外名單，例如每天執行資料外洩測試題的 QA 測試帳號。
+
+{% hint style="warning" %}
+名單上的對象不會被即時攔截，連「停止」規則也會放行。請只加入確定安全的對象，並設定合適的到期日。
+{% endhint %}
+
+<figure><img src="../.gitbook/assets/v210-risk-exemption.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>新增</td><td>新增一個例外對象</td></tr><tr><td>2</td><td>搜尋</td><td>搜尋對象或理由</td></tr><tr><td>3</td><td>名單</td><td>顯示狀態（生效中、已到期、已刪除）、對象、理由與到期日。將滑鼠移到該列可以編輯或刪除；已到期的可以編輯到期日重新啟用，已刪除的只留紀錄</td></tr></tbody></table>
+
+1. 在「計分與通知」分頁的「例外名單」點擊 **管理**，再點擊右上角的新增按鈕。
+2. 選擇種類（使用者或 Agent）與對象。
+3. 填寫理由，並選擇到期日。到期日可選明天到一年後，當天（台北時間）仍有效。
+4. 點擊 **新增**。
+
+> 注意：
+>
+> * 新增、編輯與刪除後，約 10 秒內生效，不需要再按配置頁的「儲存」。
+> * 期限內事後掃描的紀錄照常保留，但不計分，也不進入風險處置的「待處理」；人工確認有問題的仍會計分。已經在待處理的案件不會移出。
+> * 刪除例外或到期後，會恢復即時攔截，之後的紀錄也會照常計分；之前已經放行或評審過的不會補算。
+> * 透過 Web App 或訊息頻道的對話，只看 Agent 有沒有在名單上，不看使用者。
+> * 同一個對象已在名單中時，請改用編輯。
 
 ### Agentic Loop
 
@@ -258,95 +363,6 @@ Agent 反覆呼叫工具，或執行時間快到上限時，系統會自動介�
 ### Guardrail Regex 生成
 
 設定產生防護規則運算式（Regex）時使用的模型與附加規則。
-
-### 對話風險管理 <a href="#dui-hua-feng-xian-guan-li" id="dui-hua-feng-xian-guan-li"></a>
-
-設定對話風險審核：請模型檢查對話有沒有越權存取、資料外洩、提示詞注入等安全風險，結果會顯示在對話監控與會話日誌的「風險」欄。操作方式詳見[對話監控 - 對話風險審核](../fen-xi-zhi-nan/dui-hua-jian-kong.md#dui-hua-feng-xian-shen-he)。
-
-設定分成「對話風險檢查」與「風險分數規則」兩個分頁。
-
-#### 對話風險檢查
-
-<figure><img src="../.gitbook/assets/v210-config-risk-check.jpg" alt=""><figcaption></figcaption></figure>
-
-先開啟「啟用風險檢查」，下方才會出現其他設定。
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用風險檢查</td><td>預設開啟。關閉時，對話監控與會話日誌不會出現「風險審核」按鈕；已有的風險紀錄仍可查看</td></tr><tr><td>2</td><td>評審模型</td><td>「評審設定」中用來評審風險的模型，只能選已啟用的對話模型。內容較長時會切成多段分別評審，最多 10 段，超過 10 段該筆評審失敗。點擊右側齒輪可以調整 Temperature（範圍 0～1，預設 0），數值越低，同一段對話重複檢查的結果越一致；支援思考的模型不受這個值影響</td></tr><tr><td>3</td><td>送審方式</td><td>「只在管理員手動送審時檢查」（預設）：在對話監控勾選對話後送審。「每則對話結束後自動檢查」：每則對話都會呼叫一次評審模型，會用掉模型額度</td></tr><tr><td>4</td><td>送審內容</td><td>勾選要給模型看的資料，至少選一項，否則無法儲存。預設勾選使用者提示詞、使用者檔案與追蹤段落：<br>• 使用者提示詞：本輪與先前各輪的提示詞，不含 Agent 回覆<br>• 使用者檔案：本輪附加檔案的名稱與文字內容<br>• 工具輸入輸出：本輪呼叫工具的名稱、輸入與回傳<br>• 追蹤段落：本輪資料庫、工具、MCP、A2A 等呼叫，可當佐證</td></tr><tr><td>5</td><td>判斷規則</td><td>每條規則是模型要檢查的一件事，可新增、編輯、刪除與排序；修改後會整份取代內建規則。沒有規則時直接儲存，會使用內建規則</td></tr></tbody></table>
-
-> 注意：勾選的送審內容會送到評審模型，每次評審都會產生費用。
-
-#### 風險分數規則 <a href="#feng-xian-fen-shu-gui-ze" id="feng-xian-fen-shu-gui-ze"></a>
-
-設定每位使用者的風險分數怎麼計算，分數會顯示在[風險處置](../fen-xi-zhi-nan/feng-xian-chu-zhi.md)的當事人排行。
-
-<figure><img src="../.gitbook/assets/v210-config-risk-score.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>風險計分</td><td>高風險、中風險、低風險與無風險各算幾分，以及「計分期間」要累計最近幾天的紀錄</td></tr><tr><td>2</td><td>通知門檻</td><td>分數達到多少時標示「達通知門檻」。開啟「達門檻時通知當事人」後，會以站內通知與 Email 通知當事人本人；Agent 與 API 金鑰則通知建立者</td></tr><tr><td>3</td><td>例外名單</td><td>顯示目前有幾個對象不計分，點擊「管理」可以調整，詳見下方「例外名單」</td></tr><tr><td>4</td><td>立即重算</td><td>規則變更後，分數在隔天 04:20 更新。想馬上更新時，先儲存變更，再點擊「立即重算」，並在確認視窗查看會影響哪些對象</td></tr></tbody></table>
-
-> 注意：
->
-> * 分數只用於排序與提醒，不會限制使用。
-> * 儲存計分設定不會開啟自動檢查。要讓每則對話都計入分數，請在「對話風險檢查」分頁將送審方式改為「每則對話結束後自動檢查」。
-> * 開啟「達門檻時通知當事人」後立即重算，通知送出後無法收回。
-
-#### 例外名單 <a href="#li-wai-ming-dan" id="li-wai-ming-dan"></a>
-
-把不需要計分的對象加入例外名單，例如每天執行資料外洩測試題的 QA 測試帳號。
-
-<figure><img src="../.gitbook/assets/v210-config-exemption-list.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>新增</td><td>新增一個例外對象</td></tr><tr><td>2</td><td>搜尋</td><td>搜尋對象或理由</td></tr><tr><td>3</td><td>名單</td><td>顯示狀態、對象、理由與到期日。將滑鼠移到該列可以編輯或刪除</td></tr></tbody></table>
-
-1. 在「風險分數規則」分頁的「例外名單」點擊 **管理**，再點擊右上角的新增按鈕。
-2. 選擇種類（使用者或 Agent）與對象。
-3. 填寫理由，並選擇到期日。到期日可選明天到一年後，當天（台北時間）仍有效。
-4. 點擊 **新增**。
-
-> 注意：
->
-> * 期限內評審的紀錄照常保留，但不計分，也不進入風險處置的「待處理」；人工確認有問題的仍會計分。已經在待處理的案件不會移出。
-> * 刪除例外或到期後，之後的紀錄會照常計分，之前已經評審過的不會補算。
-> * 同一個對象已在名單中時，請改用編輯。
-
-### 風險控管 <a href="#feng-xian-kong-guan" id="feng-xian-kong-guan"></a>
-
-控制 Agent 呼叫工具前是否要檢查規則。規則的建立方式與核准流程，詳見[風險控管](feng-xian-kong-guan.md)。
-
-<figure><img src="../.gitbook/assets/v210-config-risk-rule-check.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用風險控管</td><td>總開關。關閉時，規則與 AI 判斷都會停止，規則也不能新增或修改；既有的規則與紀錄會保留。開啟後，下方才會出現三個分頁</td></tr><tr><td>2</td><td>分頁</td><td>切換「規則檢查」「AI 判斷」「紀錄與核准」。前兩個分頁的名稱旁會顯示目前是「開」或「關」</td></tr><tr><td>3</td><td>規則檢查</td><td>開啟後，Agent 呼叫工具前會先比對風險控管的規則</td></tr><tr><td>4</td><td>比對名單</td><td>給規則條件引用的名單，例如公司網域、允許連線的主機。這裡顯示目前有幾份名單、共幾項，點擊「管理」可以調整，詳見下方「比對名單」</td></tr><tr><td>5</td><td>管控規則</td><td>顯示目前的規則數與生效中的數量，點擊「前往設定規則」會開啟「風險控管」頁</td></tr></tbody></table>
-
-#### 比對名單 <a href="#bi-dui-ming-dan" id="bi-dui-ming-dan"></a>
-
-在「規則檢查」分頁的「比對名單」點擊 **管理**，可以維護給規則條件引用的名單。例如把公司的所有網域放進一份名單，多條規則就能一起使用，之後網域有變動也只要改一個地方。
-
-<figure><img src="../.gitbook/assets/v210-config-risk-match-lists.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>重新整理與篩選</td><td>重新載入名單，或依條件篩選</td></tr><tr><td>2</td><td>搜尋</td><td>輸入名單名稱或項目搜尋</td></tr><tr><td>3</td><td>新增</td><td>輸入名單名稱，再逐一加入項目。名稱只能用英文字母、數字、底線、連字號與句點，最多 64 字</td></tr><tr><td>4</td><td>名單</td><td>顯示名單名稱與項目數。將滑鼠移到該列可以編輯或刪除；標示「內建」的名單可以編輯項目，但不能改名或刪除</td></tr></tbody></table>
-
-> 注意：
->
-> * 名單的新增、編輯與刪除會立即生效，不需要再按配置頁的「儲存」。
-> * 名單改名或刪除後，仍使用原本名稱的規則會把它當成空名單，判斷結果可能改變。刪除後無法復原。
-
-#### AI 判斷
-
-沒有規則符合時，由 AI 判斷這次呼叫的風險，並視結果自動建立規則，詳見[風險控管 - AI 判斷](feng-xian-kong-guan.md#ai-pan-duan)。
-
-<figure><img src="../.gitbook/assets/v210-config-risk-ai-judge.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>AI 判斷</td><td>預設關閉，要先選擇判斷模型才能開啟。關閉後，已經建立的 AI 規則照常生效</td></tr><tr><td>2</td><td>判斷模型</td><td>用來判斷風險的模型，只能選擇判斷模型，建立方式詳見<a href="mo-xing.md#pan-duan-mo-xing">ModelHub - 判斷模型</a></td></tr></tbody></table>
-
-> 注意：開啟 AI 判斷後，沒有規則符合的工具呼叫都會多呼叫一次判斷模型，每次最多等 3 秒。
-
-#### 紀錄與核准
-
-設定判斷紀錄保留多久，以及等待核准人回覆的時間。規則檢查或 AI 判斷開啟後，才會留下紀錄、送出核准。
-
-| 設定名稱    | 說明                                    |
-| ------- | ------------------------------------- |
-| 判斷紀錄保留  | 判斷紀錄保留的天數，預設 30 天，可設 1～3650 天         |
-| 站內通知等核准 | 等待核准人回覆的時間，預設 1 小時，可設 1～72 小時，超過就當作拒絕 |
 
 ## 知識庫
 
