@@ -48,11 +48,9 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ## 查看報告
 
-{% hint style="warning" %}
-**待補圖**：分析 → 報告 → 點擊一份自己的報告（含 KPI 圖卡），標註 1「編輯、分享、排程、複製按鈕」、2「資料範圍」、3「日期範圍」、4「圖卡右上角 ⋯」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-view.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>報告操作</td><td>編輯、分享、排程與複製。不是自己的報告只會顯示「複製」</td></tr><tr><td>2</td><td>資料範圍</td><td>說明目前看到的是全部資料，或只含你自己的資料</td></tr><tr><td>3</td><td>日期範圍</td><td>預設為「依各圖的設定」。選擇其他期間（例如最近 7 天）後，所有圖表會改用同一段期間查詢；只影響這次查看，不會改到報告</td></tr><tr><td>4</td><td>更多（圖卡）</td><td>自己的報告中，KPI 圖卡可以在這裡設定告警，詳見下方「設定告警」</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>報告操作</td><td>編輯、分享、排程與複製。不是自己的報告只會顯示「複製」</td></tr><tr><td>2</td><td>資料範圍</td><td>說明目前看到的是全部資料，或只含你自己的資料</td></tr><tr><td>3</td><td>日期範圍</td><td>預設為「依各圖的設定」。選擇其他期間（例如最近 7 天）後，所有圖表會改用同一段期間查詢；只影響這次查看，不會改到報告</td></tr><tr><td>4</td><td>更多（圖卡）</td><td>自己的報告中，「數字」圖卡可以在這裡設定告警，詳見下方「設定告警」</td></tr></tbody></table>
 
 圖卡下方會顯示查詢的期間、資料截至時間與時區。
 
@@ -80,9 +78,7 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ### 用對話產生圖表
 
-{% hint style="warning" %}
-**待補圖**：Report Agent Builder（已產生兩張以上的圖表），標註 1「範圍與調整範圍」、2「範例提問」、3「對話輸入框」、4「圖表預覽」、5「圖卡的編輯按鈕」、6「存成報告儀表板」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-builder.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在左側輸入想看的內容，或點擊「範例提問」直接送出。
 2. 等待回覆完成，右側會顯示產生的圖表。
@@ -101,18 +97,18 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ### 手動調整圖表
 
-{% hint style="warning" %}
-**待補圖**：Report Agent Builder → 圖卡的編輯按鈕（長條圖，已選一個指標與一個維度），標註 1「圖表類型」、2「指標與維度」、3「列、欄與值」、4「篩選」、5「日期範圍與比較」、6「前 N 名」、7「圖表標題」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-chart-edit-1.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>圖表類型</td><td>表格、KPI、長條圖、折線圖或圓餅圖，各類型的限制見下表</td></tr><tr><td>2</td><td>指標與維度</td><td>搜尋並勾選這張圖要用的指標與維度</td></tr><tr><td>3</td><td>列、欄與值</td><td>調整欄位的順序，或把欄位移到列或欄。日期可以選擇時間粒度，例如日、週、月</td></tr><tr><td>4</td><td>篩選</td><td>只看符合條件的資料。條件之間是「而且」；需要「或」時，點擊「新增『或』群組」</td></tr><tr><td>5</td><td>日期範圍與比較</td><td>選擇固定期間或自訂日期，也可以和上一期或前幾期比較</td></tr><tr><td>6</td><td>前 N 名</td><td>只顯示排序後的前幾名，可填 1～1000，留空代表全部。圖表要先有排序才能使用</td></tr><tr><td>7</td><td>圖表標題</td><td>顯示在圖卡上方的名稱</td></tr></tbody></table>
+<figure><img src="../.gitbook/assets/v210-report-chart-edit-2.jpg" alt=""><figcaption></figcaption></figure>
+
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>圖表類型</td><td>表格、長條圖、折線圖、圓餅圖或數字，各類型的限制見下表</td></tr><tr><td>2</td><td>指標與維度</td><td>搜尋並勾選這張圖要用的指標與維度</td></tr><tr><td>3</td><td>列、欄與值</td><td>調整欄位的順序，或把欄位移到列或欄。日期可以選擇時間粒度，例如日、週、月</td></tr><tr><td>4</td><td>篩選</td><td>只看符合條件的資料。條件之間是「而且」；需要「或」時，點擊「新增『或』群組」</td></tr><tr><td>5</td><td>日期範圍與比較</td><td>選擇固定期間或自訂日期，也可以和上一期或前幾期比較</td></tr><tr><td>6</td><td>前 N 名</td><td>只顯示排序後的前幾名，可填 1～1000，留空代表全部。圖表要先有排序才能使用</td></tr><tr><td>7</td><td>圖表標題</td><td>顯示在圖卡上方的名稱</td></tr></tbody></table>
 
 | 圖表類型    | 限制                              |
 | ------- | ------------------------------- |
 | 表格      | 可以切換「彙總」或「明細」；選「明細」時，要指定紀錄類型與欄位 |
-| KPI     | 1～10 個指標，不能選維度                  |
-| 圓餅圖     | 一個指標搭配一個維度                      |
 | 長條圖、折線圖 | 至少一個維度                          |
+| 圓餅圖     | 一個指標搭配一個維度                      |
+| 數字      | 1～10 個指標，不能選維度                  |
 
 點擊 **儲存** 只會更新草稿中的這張圖，報告還是要另外儲存。
 
@@ -125,9 +121,7 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ## 分享報告
 
-{% hint style="warning" %}
-**待補圖**：開啟自己的報告 → 分享（已有一位分享對象），標註 1「搜尋部門或使用者」、2「分享」、3「已分享對象」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-share.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 開啟自己的報告，點擊 **分享**；也可以在報告清單點擊該列的「⋮」，選擇 **分享**。
 2. 搜尋部門或使用者，選取要分享的對象。
@@ -143,9 +137,7 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ### 設定排程
 
-{% hint style="warning" %}
-**待補圖**：開啟自己的報告 → 排程（已啟用），標註 1「啟用排程更新」、2「每隔」、3「起始時間」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-schedule.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 開啟自己的報告，點擊 **排程**。
 2. 開啟「啟用排程更新」。
@@ -157,18 +149,16 @@ description: 報告用來查看平台的用量、成本、配額等使用資料�
 
 ### 設定告警 <a href="#she-ding-gao-jing" id="she-ding-gao-jing"></a>
 
-{% hint style="warning" %}
-**待補圖**：開啟自己的報告 → KPI 圖卡 ⋯ → 告警設定，標註 1「關鍵數字」、2「啟用告警」、3「條件」、4「門檻」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-report-alert.jpg" alt=""><figcaption></figcaption></figure>
 
-1. 在 KPI 圖卡點擊「⋯」，選擇 **告警設定**。
+1. 在「數字」圖卡點擊「⋯」，選擇 **告警設定**。
 2. 選擇要追蹤的「關鍵數字」，並開啟「啟用告警」。
 3. 選擇條件（大於、小於或變動超過 %），輸入門檻。「變動超過 %」是和上一輪檢查的數值比較，第一輪只會記錄數值。
 4. 點擊 **儲存**。
 
 > 注意：
 >
-> * 只有 KPI 圖表可以設定告警。
+> * 只有「數字」圖表可以設定告警。
 > * 通知只會寄給你本人，不能加其他收件人。同事也想收到時，請對方複製報告後自己設定。
 > * 報告沒有啟用排程時，告警不會檢查，視窗會提示你前往設定排程。
 
