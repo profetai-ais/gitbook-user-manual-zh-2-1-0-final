@@ -88,9 +88,11 @@ Agent 可以嵌入到網頁中以提供問答服務，如下所示：
 
 Agent API 是用於驗證身分的存取金鑰，讓系統在呼叫 Agent API 時，能辨識請求來源並套用對應的權限與使用配額。請妥善保管您的 Agent API，避免外流；若您懷疑金鑰已被洩漏，建議立即更換並更新所有已使用該金鑰的整合設定。
 
+想查看呼叫方式與範例時，點擊搜尋框旁的「文件」，會在新分頁開啟使用者手冊的「[Agent API 整合](agent-api-zheng-he.md)」頁面。系統沒有提供手冊時，不會顯示這個按鈕。
+
 ### 建立 Agent API
 
-<figure><img src="../.gitbook/assets/agent-api-create-1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/agent-api-create-2 (1).jpg" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/create-agent-api.png" alt=""><figcaption></figcaption></figure>
 

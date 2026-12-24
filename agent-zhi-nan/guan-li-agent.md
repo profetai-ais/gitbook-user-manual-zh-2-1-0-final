@@ -68,9 +68,9 @@ Agent 可以在其他 Agent 的「協作」中被加入，當作子 Agent 使用
 
 ### 刪除使用中的 Agent
 
-Agent 正被其他 Agent 當作子 Agent 使用時，仍然可以刪除。刪除前，系統會列出使用它的 Agent，並提示「此 Agent 目前被下列 Agent 當作 SubAgent 使用，刪除後這些 Agent 將無法再使用它。」，確認後才會刪除。
+Agent 正被其他 Agent 當作子 Agent 使用時，仍然可以刪除。刪除前，系統會列出使用它的 Agent，並提示「此 Agent 目前被下列 Agent 作為 SubAgent 使用，刪除後會自動從這些 Agent 的設定與 Workflow 中移除，並通知其擁有者。」，確認後才會刪除。
 
-刪除後，系統會自動把它從這些 Agent 的「協作」中移除，不需要先到各個 Agent 手動移除。
+刪除後，系統會自動把它從這些 Agent 的「協作」與工作流程中移除，並通知這些 Agent 的擁有者，不需要先到各個 Agent 手動移除。
 
 > 注意：同時勾選上層 Agent 與它的子 Agent 一起刪除時，一起被刪除的上層 Agent 不會列在受影響的清單中。
 

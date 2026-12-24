@@ -47,21 +47,23 @@ description: 錯誤追蹤統計一段時間內對話出錯的情形，協助管�
 
 ## 產生修改建議 <a href="#chan-sheng-xiu-gai-jian-yi" id="chan-sheng-xiu-gai-jian-yi"></a>
 
-請 AI 分析 Agent 在這段期間的錯誤，並建議要改提示詞、工具、技能還是其他設定。每個 Agent 會各產生一份建議，完成後通知該 Agent 的建立者。
+請 AI 分析 Agent 在這段期間的錯誤，並建議要改提示詞、工具、技能還是其他設定。每個 Agent 會各產生一份建議，有建議時通知該 Agent 的建立者。
 
 {% hint style="info" %}
 這個功能依環境開放。「出錯最多」旁沒有「產生修改建議」按鈕時，表示目前的環境還沒有開放。
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/error-trace-suggestion-dialog.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/error-trace-suggestion-dialog-2.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>時間區間</td><td>要分析的期間，沿用頁面上的日期篩選，最多 30 天</td></tr><tr><td>2</td><td>Agent 清單</td><td>這段期間出錯的 Agent，可以搜尋、全選或逐一勾選，一次最多 10 個</td></tr><tr><td>3</td><td>目前預覽</td><td>點擊清單中的 Agent，查看它能不能產生建議、出錯總筆數、可修的錯誤筆數與區間內最近執行。已經有建議時，可點擊「查看建議」</td></tr><tr><td>4</td><td>產生修改建議</td><td>送出勾選的 Agent，按鈕上的數字是目前勾選的數量</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>時間區間</td><td>要分析的期間，沿用頁面上的日期篩選，最多 30 天</td></tr><tr><td>2</td><td>Agent 清單</td><td>這段期間出錯的 Agent，可以搜尋、全選或逐一勾選，一次最多 10 個</td></tr><tr><td>3</td><td>目前預覽</td><td>點擊清單中的 Agent，查看它能不能產生建議，以及「錯誤分析摘要」中的出錯總筆數、可修的錯誤與區間內最近執行。已經產生過時，「最近建議」會顯示狀態與產生時間，可點擊「查看建議」</td></tr><tr><td>4</td><td>產生修改建議</td><td>送出勾選的 Agent，按鈕上的數字是目前勾選的數量</td></tr></tbody></table>
 
 1. 在頁面的篩選中設定日期，區間不要超過 30 天。
 2. 點擊「出錯最多」旁的 **產生修改建議**。
 3. 勾選要分析的 Agent。
-4. 點擊右下角的 **產生修改建議**。
-5. 系統在背景產生，完成後會以系統通知告知 Agent 的建立者，點擊通知即可開啟建議。
+4. 點擊右下角的 **產生修改建議**，視窗會切換到「修改建議」畫面。
+5. 在同一個視窗等待結果，產生完成後會自動顯示。一次產生多個 Agent 時，左側會列出每個 Agent 與目前的狀態，點擊即可切換查看。
+
+不需要停在視窗等待。關閉視窗後系統仍會在背景產生，有建議時會以系統通知告知 Agent 的建立者。點擊左下角的「上一步」，可以回到選擇 Agent 的畫面。
 
 > 注意：
 >
@@ -83,33 +85,32 @@ Agent 旁顯示「無人可通知」時，表示建立者的帳號已停用，�
 
 ### 哪些錯誤改設定就能修好
 
-建議只針對「改設定修得好」的錯誤，其他錯誤只說明原因：
+建議只針對「改設定修得好」的錯誤，其他錯誤不會列入建議：
 
 | 分類        | 錯誤                                                   |
 | --------- | ---------------------------------------------------- |
 | 可以改設定修好   | 工具呼叫失敗、回答未完成、工具呼叫達上限、Skill 載入失敗、知識庫處理失敗              |
 | 要看錯誤內容才知道 | 模型呼叫失敗、Skill 執行失敗                                    |
-| 只說明原因     | 模型限流、預算／額度不足、附件處理失敗、產物交付失敗、工作流程失敗、Skill 建置失敗、未分類執行失敗 |
+| 無法靠改設定修好  | 模型限流、預算／額度不足、附件處理失敗、產物交付失敗、工作流程失敗、Skill 建置失敗、未分類執行失敗 |
 
 各種錯誤的意思請參照[對話監控 - 異常事件](dui-hua-jian-kong.md#yi-chang-shi-jian)。
 
 ## 查看與處理修改建議 <a href="#cha-kan-yu-chu-li-xiu-gai-jian-yi" id="cha-kan-yu-chu-li-xiu-gai-jian-yi"></a>
 
-<figure><img src="../.gitbook/assets/error-trace-suggestion-detail.jpg" alt=""><figcaption></figcaption></figure>
+建議產生完成後，會直接顯示在「產生修改建議」的視窗中。之後要再查看時，點擊系統通知，或在視窗的目前預覽點擊「查看建議」。
 
-點擊系統通知，或在「產生修改建議」視窗的目前預覽點擊「查看建議」，即可開啟修改建議頁。
+<figure><img src="../.gitbook/assets/error-trace-suggestion-detail-2.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>狀態</td><td>這份建議目前的處理狀態，詳見下方表格</td></tr><tr><td>2</td><td>摘要</td><td>這段期間主要出了什麼問題</td></tr><tr><td>3</td><td>建議修改</td><td>每一項會列出原因、建議、影響筆數，以及要修改的位置：提示詞、工具、技能、知識庫、模型設定或其他</td></tr><tr><td>4</td><td>略過</td><td>不處理這份建議。略過後無法復原，但可以重新產生新的建議</td></tr><tr><td>5</td><td>交給 Agent Builder 修改</td><td>開啟一段新的 Agent Builder 對話，並送出這份建議</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>狀態</td><td>這份建議目前的處理狀態，詳見下方表格。同一區也會顯示時間區間、建立者、觸發者與產生時間</td></tr><tr><td>2</td><td>重點改善建議</td><td>最多列出 3 項，依影響的筆數由多到少排列。每一項會說明怎麼改、影響幾筆錯誤，以及要修改的位置：提示詞、工具、技能、知識庫、模型設定或其他</td></tr><tr><td>3</td><td>上一步</td><td>回到選擇 Agent 的畫面。從系統通知開啟時沒有這個按鈕</td></tr><tr><td>4</td><td>略過</td><td>不處理這份建議。略過後無法復原，但可以重新產生新的建議</td></tr><tr><td>5</td><td>交給 Agent Builder 修改</td><td>開啟一段新的 Agent Builder 對話，並送出這份建議</td></tr></tbody></table>
 
-往下還會列出「只解釋、不需改設定」與「看不到原因」的錯誤。這一頁只顯示診斷摘要，不含錯誤原文。
-
-| 狀態          | 說明                                      |
-| ----------- | --------------------------------------- |
-| 產生中         | AI 正在分析                                 |
-| 待處理         | 已產生完成，等待處理                              |
-| 產生失敗        | 沒有產生成功，頁面會顯示原因，例如額度不足。可點擊「重新產生」，費用算在按的人 |
-| 已交給 Builder | 已交給 Agent Builder 修改，可點擊「前往對話」查看        |
-| 已略過         | 已選擇不處理，可以重新產生                           |
+| 狀態          | 說明                                                                       |
+| ----------- | ------------------------------------------------------------------------ |
+| 產生中         | AI 正在分析，完成後畫面會自動更新                                                       |
+| 待處理         | 已產生完成，等待處理                                                               |
+| 沒有建議修改      | 已分析完成，但這段期間的錯誤都無法靠改設定修正，或看不出要改哪裡。這時不會發通知，也不需要處理，之後可以再次產生                 |
+| 產生失敗        | 沒有產生成功，畫面會顯示原因，例如模型回應錯誤、額度不足。可點擊「重新產生」，費用算在按的人。原因是「此區間沒有錯誤」時，請等有新的錯誤後再產生 |
+| 已交給 Builder | 已交給 Agent Builder 修改，交出去的人可點擊「前往對話」查看                                    |
+| 已略過         | 已選擇不處理。需要新的建議時，請回到「產生修改建議」視窗重新勾選                                         |
 
 ### 交給 Agent Builder 修改
 
@@ -118,11 +119,13 @@ Agent 旁顯示「無人可通知」時，表示建立者的帳號已停用，�
 3. 在對話中確認 Agent Builder 提出的修改，用法請參照 [Agent Builder](../agent-zhi-nan/agent-builder.md)。
 4. 修改後實際提問一次，確認問題已經改善。
 
+在「產生修改建議」視窗中點擊時，對話會開在瀏覽器的新分頁，原本的視窗會保留，可以繼續處理其他 Agent 的建議。從系統通知開啟時，則會直接前往對話。
+
 Agent Builder 不能使用時，按鈕會改為「前往設定頁」，請依建議自行修改。
 
 ### 誰看得到修改建議
 
-* 只有 Agent 的建立者、產生這份建議的人與 AIS 管理員看得到。
+* 只有 Agent 的建立者、產生這份建議的人與 AIS 管理員看得到內容。
 * 要交給 Agent Builder 修改，必須有這個 Agent 的修改權限。
 
 ## 常見問題
@@ -148,5 +151,13 @@ Agent Builder 不能使用時，按鈕會改為「前往設定頁」，請依建
 <summary>顯示「分析區間最多 30 天，請在頁面上縮短日期區間再產生。」</summary>
 
 頁面最多可以查 31 天，但修改建議最多只分析 30 天。請把頁面的日期篩選縮短後，再開啟視窗。
+
+</details>
+
+<details>
+
+<summary>顯示「瀏覽器擋下了新分頁，請允許彈出式視窗後再試一次」</summary>
+
+交給 Agent Builder 修改時會開啟新分頁，瀏覽器可能會擋下。請在瀏覽器允許 AI Studio 開啟彈出式視窗，再點擊一次「交給 Agent Builder 修改」。
 
 </details>

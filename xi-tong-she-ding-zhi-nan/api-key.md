@@ -41,7 +41,7 @@ gak_abc*******xyz
 
 > 注意：API 文件上方的「Servers」預設是這個環境對外開放的網址（結尾為 `/public/kits`）。在文件頁直接試打 API 時會送到這個網址，請帶入 API 金鑰；外部系統呼叫時也請使用這個網址。
 
-> 注意：部分 API 需要帶入知識庫識別碼（`kbId`）或資料集識別碼（`datasetId`）。這些識別碼可在對應項目的編輯視窗中查看與複製，詳見 [管理知識庫－查看與複製知識庫識別碼](../zhi-shi-ku-zhi-nan/guan-li-zhi-shi-ku.md#cha-kan-yu-fu-zhi-zhi-shi-ku-id)。
+> 注意：部分 API 需要帶入知識庫識別碼（`kbId`）或數據集識別碼（`datasetId`）。這些識別碼可在對應項目的編輯視窗中查看與複製，詳見 [管理知識庫－查看與複製知識庫識別碼](../zhi-shi-ku-zhi-nan/guan-li-zhi-shi-ku.md#cha-kan-yu-fu-zhi-zhi-shi-ku-id)。
 
 ## 使用紀錄
 
