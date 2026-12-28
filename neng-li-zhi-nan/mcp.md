@@ -93,9 +93,7 @@ MCP 伺服器清單的「來源」欄顯示伺服器是怎麼加進來的：來�
 
 有些 MCPHub 服務在執行動作前，會先請你本人確認，例如用 Gmail 寄信。這時回覆中會出現確認卡，你回答後，Agent 才會繼續。
 
-{% hint style="warning" %}
-**待補圖**：對話空間 → 請 Agent 用 Gmail 寄信 → 回覆中的確認卡（信件用範例資料），標註 1「期限」、2「服務的說明」、3「選項或欄位」、4「取消」、5「拒絕」、6「同意」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-mcp-confirm-card.jpg" alt=""><figcaption></figcaption></figure>
 
 | 項目 | 名稱    | 說明                                      |
 | -- | ----- | --------------------------------------- |

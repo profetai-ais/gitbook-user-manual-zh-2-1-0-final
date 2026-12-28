@@ -94,13 +94,9 @@ ChatGPT 的畫面可能改版，最新步驟請參照官方說明：[建立 Admi
 
 ### 在 AI Studio 建立金鑰 <a href="#jian-li-qi-ye-ban-jin-yao" id="jian-li-qi-ye-ban-jin-yao"></a>
 
-{% hint style="warning" %}
-**待補圖**（重拍下圖）：系統設定 → 金鑰 → 建立，類型選「Claude Compliance」，標註 1「類型」、2「API 金鑰」、4「匯入頻率」、5「回補天數」；3「Workspace ID」要另外選「ChatGPT Compliance」才看得到
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-key-chatgpt-compliance.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/create-key-chatgpt-compliance.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>類型</td><td>選擇「Claude Compliance」或「ChatGPT Compliance」</td></tr><tr><td>2</td><td>API 金鑰</td><td>貼上前面取得的企業版金鑰</td></tr><tr><td>3</td><td>Workspace ID</td><td>選擇「ChatGPT Compliance」才會出現，必填，填入 ChatGPT 企業版 workspace 的識別碼（UUID 格式）</td></tr><tr><td>4</td><td>匯入頻率</td><td>多久匯入一次，填寫數字並選擇單位。可設 5 分鐘～7 天，留空時每 10 分鐘匯入一次</td></tr><tr><td>5</td><td>回補天數</td><td>第一次匯入時，要往回匯入幾天內的對話。Claude 可設 1～90 天，預設 30 天，建立後無法修改；ChatGPT 固定為 30 天，因為 ChatGPT 的日誌只保留 30 天</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>類型</td><td>選擇「Claude Compliance」或「ChatGPT Compliance」</td></tr><tr><td>2</td><td>API 金鑰</td><td>貼上前面取得的企業版金鑰</td></tr><tr><td>3</td><td>Workspace ID</td><td>選擇「ChatGPT Compliance」才會出現，必填，填入 ChatGPT 企業版 workspace 的識別碼（UUID 格式）</td></tr><tr><td>4</td><td>回補天數</td><td>第一次匯入時，要往回匯入幾天內的對話。Claude 可設 1～90 天，預設 30 天，建立後無法修改；ChatGPT 固定為 30 天，因為 ChatGPT 的日誌只保留 30 天</td></tr><tr><td>5</td><td>匯入頻率</td><td>多久匯入一次，填寫數字並選擇單位。可設 5 分鐘～7 天，留空時每 10 分鐘匯入一次</td></tr></tbody></table>
 
 1. 點擊右上角 **建立**。
 2. 在「類型」選擇 **Claude Compliance** 或 **ChatGPT Compliance**。

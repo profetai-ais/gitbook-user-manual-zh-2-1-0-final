@@ -148,9 +148,7 @@ description: 風險控管用規則檢查 Agent 的每一次工具呼叫，遇到
 
 ## 核准請求 <a href="#he-zhun-qing-qiu" id="he-zhun-qing-qiu"></a>
 
-{% hint style="warning" %}
-**待補圖**：可拆兩張。（一）對話空間 → 觸發「人工核准」規則後的對話，標註 1「等待 ○○ 核准中」；（二）從站內通知或 Email 開啟的「核准請求」頁，標註 1「請求內容（發起人、要做的事、對象、規則、到期時間）」、2「核准」、3「拒絕」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-approval-waiting.jpg" alt=""><figcaption></figcaption></figure>
 
 **使用者看到的畫面**
 
@@ -166,6 +164,8 @@ Agent 的動作需要核准時，對話會顯示「等待 ○○ 核准中」與
 * API、排程等沒有人在場的執行不會等待，也不會通知核准人，這個動作直接當作沒有核准。
 
 **核准人的操作**
+
+<figure><img src="../.gitbook/assets/v210-approval-page.png" alt=""><figcaption></figcaption></figure>
 
 1. 從站內通知或 Email 開啟連結，登入 AI Studio。
 2. 在「核准請求」頁確認發起人、要做的事、對象與規則。

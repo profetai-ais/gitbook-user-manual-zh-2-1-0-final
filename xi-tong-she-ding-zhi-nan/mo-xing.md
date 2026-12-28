@@ -921,9 +921,7 @@ AI Studio 有多個地方需要設定模型，例如 Agent 使用的對話模型
 
 停用的模型仍會留在清單中，之後可以重新啟用。模型正被 Agent 或工作流程模板使用時，會出現「停用「模型名稱」時要替換模型嗎？」視窗，可以順便把這些項目改用其他模型，不需要逐一修改。
 
-{% hint style="warning" %}
-**待補圖**：ModelHub → 停用一個有 Agent 使用的模型後出現的視窗，標註 1「只停用，不替換」、2「替換為其他模型」、3「替換為」下拉選單、4 受影響的 Agent 與工作流程模板清單、5「替換並停用」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-model-disable-replace.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在清單、快速編輯或模型的詳細設定頁停用模型。
 2. 在視窗中確認有哪些 Agent 與工作流程模板受影響。

@@ -166,13 +166,9 @@ Agent 設定用於管理風險控管、工具呼叫的執行方式、語音轉�
 
 對話結束後，請模型檢查整段對話有沒有越權存取、資料外洩、提示詞注入等安全風險，結果會顯示在對話監控與會話日誌的「風險」欄。操作方式詳見[對話監控 - 對話風險審核](../fen-xi-zhi-nan/dui-hua-jian-kong.md#dui-hua-feng-xian-shen-he)。
 
-{% hint style="warning" %}
-**待補圖**（重拍下圖）：系統設定 → 配置 → Agent → 風險控管 → 對話掃描，標註 1「啟用對話掃描」、2「評審模型」、3「送審方式」、4「送審內容」、5「判斷規則」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-risk-scan-new.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/v210-risk-scan.jpg" alt=""><figcaption></figcaption></figure>
-
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用對話掃描</td><td>預設開啟。關閉時，對話監控與會話日誌不會出現「風險審核」按鈕；已有的風險紀錄仍可查看</td></tr><tr><td>2</td><td>評審模型</td><td>用來評審風險的模型，只能選已啟用的對話模型。內容較長時會切成多段分別評審，最多 10 段，超過 10 段該筆評審失敗。點擊右側齒輪可以調整 Temperature（範圍 0～1，預設 0），數值越低，同一段對話重複檢查的結果越一致；支援思考的模型不受這個值影響</td></tr><tr><td>3</td><td>送審方式</td><td>「只在管理員手動送審時檢查」（預設）：在對話監控勾選對話後送審。「每則對話結束後自動檢查」：每則對話都會呼叫一次評審模型，會用掉模型額度</td></tr><tr><td>4</td><td>送審內容</td><td>勾選要給模型看的資料，至少選一項，否則無法儲存。預設勾選使用者提示詞、使用者檔案與追蹤段落：<br>• 使用者提示詞：本輪與先前各輪的提示詞，不含 Agent 回覆<br>• 使用者檔案：本輪附加檔案的名稱與文字內容<br>• 工具輸入輸出：本輪呼叫工具的名稱、輸入與回傳<br>• 追蹤段落：本輪資料庫、工具、MCP、A2A 等呼叫，可當佐證</td></tr><tr><td>5</td><td>判斷規則</td><td>每條規則是模型要檢查的一件事，可新增、編輯、刪除與排序；修改後會整份取代內建規則。沒有規則時直接儲存，會使用內建規則</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>啟用對話掃描</td><td>預設開啟。關閉時，對話監控與會話日誌不會出現「風險審核」按鈕；已有的風險紀錄仍可查看</td></tr><tr><td>2</td><td>評審模型</td><td>用來評審風險的模型，只能選已啟用的對話模型。內容較長時會切成多段分別評審，最多 10 段，超過 10 段該筆評審失敗。點擊右側齒輪可以調整 Temperature（範圍 0～1，預設 0），數值越低，同一段對話重複檢查的結果越一致；支援思考的模型不受這個值影響</td></tr><tr><td>3</td><td>送審方式</td><td>「只在管理員手動送審時檢查」（預設）：在對話監控勾選對話後送審。「每則對話結束後自動檢查」：每則對話都會呼叫一次評審模型，會用掉模型額度。語音對話不會自動檢查</td></tr><tr><td>4</td><td>送審內容</td><td>勾選要給模型看的資料，至少選一項，否則無法儲存。預設勾選使用者提示詞、使用者檔案與追蹤段落：<br>• 使用者提示詞：本輪與先前各輪的提示詞，不含 Agent 回覆<br>• 使用者檔案：本輪附加檔案的名稱與文字內容<br>• 工具輸入輸出：本輪呼叫工具的名稱、輸入與回傳<br>• 追蹤段落：本輪資料庫、工具、MCP、A2A 等呼叫，可當佐證</td></tr><tr><td>5</td><td>判斷規則</td><td>每條規則是模型要檢查的一件事，可新增、編輯、刪除與排序；修改後會整份取代內建規則。沒有規則時直接儲存，會使用內建規則</td></tr></tbody></table>
 
 > 注意：勾選的送審內容會送到評審模型，每次評審都會產生費用。
 
@@ -180,13 +176,9 @@ Agent 設定用於管理風險控管、工具呼叫的執行方式、語音轉�
 
 設定風險分數怎麼計算、分數多高時通知。分數會顯示在[風險處置](../fen-xi-zhi-nan/feng-xian-chu-zhi.md)的當事人排行。
 
-{% hint style="warning" %}
-**待補圖**（重拍下方第 2 張）：系統設定 → 配置 → Agent → 風險控管 → 計分與通知，捲到下半段，標註 4「怎麼算分」、5「立即重算」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-risk-score-1-new.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/v210-risk-score-1.jpg" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../.gitbook/assets/v210-risk-score-2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-risk-score-2-new.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>風險計分</td><td>高風險、中風險、低風險與無風險各算幾分，以及「計分期間」要累計最近幾天的紀錄</td></tr><tr><td>2</td><td>通知門檻</td><td>分數達到多少時標示「達通知門檻」，預設 5 分。開啟「達門檻時通知當事人」後，會以站內通知與 Email 通知當事人本人；Agent 與 API 金鑰則通知建立者</td></tr><tr><td>3</td><td>例外名單</td><td>顯示目前有幾個對象不會被即時攔截、也不計分，點擊「管理」可以調整，詳見下方「例外名單」</td></tr><tr><td>4</td><td>怎麼算分</td><td>列出各種情況算幾分，見下表</td></tr><tr><td>5</td><td>立即重算</td><td>規則變更後，分數在隔天 04:20 更新。想馬上更新時，先儲存變更，再點擊「立即重算」，並在確認視窗查看會影響哪些對象</td></tr></tbody></table>
 

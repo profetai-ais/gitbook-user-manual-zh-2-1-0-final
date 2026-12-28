@@ -184,9 +184,9 @@ description: 聊天 Agent 可讓使用者直接與大型語言模型互動，適
 
 **只改寫選取的內容**
 
-{% hint style="warning" %}
-**待補圖**：指令編輯器中選取一段文字後，標註 1 浮出的「✨ 改寫」、2 改寫輸入框
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-rewrite-1.jpg" alt=""><figcaption></figcaption></figure>
+
+<figure><img src="../.gitbook/assets/v210-rewrite-2.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在編輯器中用滑鼠選取要改寫的文字，旁邊會浮出「✨ 改寫」。
 2. 點擊「✨ 改寫」，在輸入框描述想怎麼改寫（提示文字為「請描述想怎麼改寫選取的內容...」），也可以不填。
