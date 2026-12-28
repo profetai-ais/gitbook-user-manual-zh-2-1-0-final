@@ -358,14 +358,14 @@ Agent 需要開啟「檔案處理」才能上傳檔案，請參照[聊天 Agent 
 
 ## **聊天對話檔案**
 
-<figure><img src="../.gitbook/assets/image (548).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-panel.jpg" alt=""><figcaption></figcaption></figure>
 
 在與 Agent 進行對話時，會涉及兩種檔案。點擊「檔案」圖標內的檔案圖示可進行**檢視**，並依權限執行**下載**或**刪除**等操作：
 
 * **參考檔案**：使用者作為提示附件上傳的檔案。
 * **工作檔案**：Agent 在回應或輸出中產生的檔案。
 
-「對話檔案」圖示上的數字是工作檔案的總數，不包含參考檔案，每次 Agent 回覆完成後更新。沒有工作檔案時不會顯示數字，超過 99 個時顯示「99+」。這個數字不是未讀數，打開面板後不會歸零。
+兩種檔案列在同一份清單，以標籤區分。點擊檔案面板右上角的排序圖示，可以選擇依時間或依類型排列。「對話檔案」圖示上的數字是工作檔案的總數，不包含參考檔案，每次 Agent 回覆完成後更新。沒有工作檔案時不會顯示數字，超過 99 個時顯示「99+」。這個數字不是未讀數，打開面板後不會歸零。
 
 要一次查看所有對話中產生的檔案，請使用[檔案庫](dang-an-ku.md)。
 
@@ -396,7 +396,7 @@ Agent 產生的檔案會以卡片顯示在該則回覆的下方，一個檔案�
 
 檔案清單的每一列左側會以圖示顯示檔案狀態，右側只會出現該狀態可以使用的操作：
 
-<figure><img src="../.gitbook/assets/conversation-file-panel.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-status.jpg" alt=""><figcaption></figcaption></figure>
 
 | 狀態  | 左側圖示              | 可用的操作       |
 | --- | ----------------- | ----------- |
@@ -420,22 +420,21 @@ Agent 產生的檔案會以卡片顯示在該則回覆的下方，一個檔案�
 
 ### 在同個對話中使用已上傳的檔案
 
-使用者可在對話框「參考文件」清單中勾選歷史已上傳檔案，Agent 即可直接重複使用，無需再次上傳。
+使用者可在「對話檔案」清單中勾選歷史已上傳檔案，Agent 即可直接重複使用，無需再次上傳。
 
-<figure><img src="../.gitbook/assets/image (545).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-icon.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (546).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-check.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (547).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-attached.jpg" alt=""><figcaption></figcaption></figure>
 
 在同一個對話中，可重新選取先前上傳的文件作為參考資料。
 
 操作步驟：
 
 1. 點擊對話頁面右上角的「對話檔案」圖示。
-2. 在檔案面板中切換至「工作檔案」。
-3. 勾選要重複使用的文件。
-4. 文件會出現在對話輸入框中，輸入指令後即可再次引用。
+2. 勾選要重複使用的文件。
+3. 文件會出現在對話輸入框中，輸入指令後即可再次引用。
 
 若不需要使用某份文件，可點選文件標籤旁的「×」將其移除。
 
@@ -445,9 +444,9 @@ Agent 產生的檔案會以卡片顯示在該則回覆的下方，一個檔案�
 
 若要重新取得 Agent 曾經提供的檔案，開啟原本的對話紀錄，直接點擊 Agent 回覆下方檔案卡片的下載圖示，不需另外進入檔案清單。也可以從檔案清單下載：
 
-<figure><img src="../.gitbook/assets/image (549).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-icon (1).jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (550).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-files-download.jpg" alt=""><figcaption></figcaption></figure>
 
 操作步驟：
 
@@ -461,9 +460,8 @@ Agent 產生的工作檔案可以分享給其他人。分享後會產生一個�
 操作步驟：
 
 1. 點擊對話頁面右上角的「對話檔案」圖示。
-2. 在檔案面板中切換至「工作檔案」。
-3. 點擊要分享的檔案旁的分享圖示，開啟「可分享的公開連結」視窗。
-4. 設定存取權限與到期日後，點擊「發布」，再複製分享連結傳給要查看的人。
+2. 點擊要分享的檔案旁的分享圖示，開啟「可分享的公開連結」視窗。
+3. 設定存取權限與到期日後，點擊「發布」，再複製分享連結傳給要查看的人。
 
 存取權限與到期日的選項，以及發布後修改設定、取消發布的方式，都和分享對話相同，詳見[分享對話](ai-studio-gong-zuo-kong-jian-1.md#fen-xiang-dui-hua)。
 

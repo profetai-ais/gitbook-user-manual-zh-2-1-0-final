@@ -10,9 +10,9 @@ Agent 可以嵌入到網頁中以提供問答服務，如下所示：
 
 ### 建立 Web App
 
-<figure><img src="../.gitbook/assets/web-app-create-1.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webapp-create-1.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/create-web-app.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webapp-create-2.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在 Agent 功能選單中點擊「整合」。
 2. 選擇「Web App」分頁。
@@ -86,9 +86,9 @@ Agent 可以嵌入到網頁中以提供問答服務，如下所示：
 
 ### 管理 Web App
 
-<figure><img src="../.gitbook/assets/image (653).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webapp-list.png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (654).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webapp-embed.jpg" alt=""><figcaption></figcaption></figure>
 
 建立完成的 Web App 會顯示於清單中，可查看其啟用狀態、名稱、建立者、最後修改時間、到期日與描述。
 
@@ -130,7 +130,7 @@ Agent API 是用於驗證身分的存取金鑰，讓系統在呼叫 Agent API �
 
 ### 建立 Agent API
 
-<figure><img src="../.gitbook/assets/agent-api-create-2 (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/agent-api-create-2.jpg" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/create-agent-api.png" alt=""><figcaption></figcaption></figure>
 
@@ -176,7 +176,7 @@ API 金鑰可用來呼叫對應的 Agent，應視為敏感資訊妥善保管，�
 
 ### 管理 Agent API
 
-<figure><img src="../.gitbook/assets/agent-api-expired-key.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-agent-api-expired.png" alt=""><figcaption></figcaption></figure>
 
 建立完成的 Agent API 會顯示於清單中，可查看其啟用狀態、名稱、建立者、到期日、API 金鑰（僅顯示部分字元）與修改日期。
 
@@ -190,7 +190,7 @@ API 金鑰可用來呼叫對應的 Agent，應視為敏感資訊妥善保管，�
 
 Endpoint 是 Agent API 的服務入口位置（URL）。系統會將 API 請求送往此位置以執行對應的功能。請依使用情境選擇正確的 Endpoint（例如測試環境或正式環境），避免將請求送往錯誤環境或導致連線失敗。
 
-<figure><img src="../.gitbook/assets/image (199).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-agent-api-endpoint.jpg" alt=""><figcaption></figcaption></figure>
 
 Endpoint 的複製按鈕位於搜尋框旁邊，點擊複製按鈕即可複製 URL。請留意複製 URL 時所在的環境。
 
@@ -244,9 +244,9 @@ Webhook 會自動與建立時所在的 Agent 綁定，因此外部系統不需�
 
 ### 建立 Webhook
 
-<figure><img src="../.gitbook/assets/image (647).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webhook-list.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/image (648).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-webhook-create.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 選擇「整合 > Webhook」。
 2. 點擊右上角的「建立」。
@@ -603,11 +603,11 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 每個平台的詳細步驟、使用方式與問題排除，請參照「Bot 整合」：
 
-| 平台 | 需要準備 | 詳細步驟 |
-| --- | --- | --- |
-| Slack | 在 Workspace 建立與安裝 App 的權限 | [接到 Slack](bot-zheng-he.md#jie-dao-slack) |
+| 平台              | 需要準備                                          | 詳細步驟                                                |
+| --------------- | --------------------------------------------- | --------------------------------------------------- |
+| Slack           | 在 Workspace 建立與安裝 App 的權限                     | [接到 Slack](bot-zheng-he.md#jie-dao-slack)           |
 | Microsoft Teams | 在 Azure 建立資源，以及在 Teams 上傳自訂應用程式的權限，通常需要 IT 協助 | [接到 Microsoft Teams](bot-zheng-he.md#jie-dao-teams) |
-| LINE | LINE 官方帳號與它的管理權限 | [接到 LINE](bot-zheng-he.md#jie-dao-line) |
+| LINE            | LINE 官方帳號與它的管理權限                              | [接到 LINE](bot-zheng-he.md#jie-dao-line)             |
 
 還沒決定要用哪個平台時，可以先看[三個平台的比較](bot-zheng-he.md#xuan-ping-tai)。
 
@@ -672,13 +672,13 @@ Bot 每收到一則訊息、每推送一次通知，都會留下一筆紀錄。B
 
 「類型」欄會顯示這筆紀錄是怎麼來的：
 
-| 類型 | 什麼時候出現 |
-| --- | --- |
-| 收到訊息 | 有人問 Bot |
-| 排程推送 | 排程在「通知」的「Bot」選了頻道 |
+| 類型    | 什麼時候出現             |
+| ----- | ------------------ |
+| 收到訊息  | 有人問 Bot            |
+| 排程推送  | 排程在「通知」的「Bot」選了頻道  |
 | 依條件通知 | Agent 依指令或對話要求送出通知 |
-| 測試訊息 | 點擊「傳送測試訊息」 |
-| 連線檢查 | 系統檢查憑證是否有效 |
+| 測試訊息  | 點擊「傳送測試訊息」         |
+| 連線檢查  | 系統檢查憑證是否有效         |
 
 將滑鼠移到該列上，還可以使用：
 

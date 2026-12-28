@@ -461,7 +461,7 @@ Artifact 頁面是 Agent 依你的問題一次寫完的整頁分析。頁面上�
 
 <figure><img src="../.gitbook/assets/v210-genbi-source-1.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/v210-genbi-source-2b (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-genbi-source-2b.jpg" alt=""><figcaption></figcaption></figure>
 
 在儀表板內頁，綁定資料來源的內容可以從下列位置開啟面板（需管理權限）：
 
@@ -523,7 +523,7 @@ Artifact 頁面是 Agent 依你的問題一次寫完的整頁分析。頁面上�
 
 ### 匯出表格
 
-<figure><img src="../.gitbook/assets/genbi-table-actions (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/genbi-table-actions.jpg" alt=""><figcaption></figcaption></figure>
 
 將滑鼠移到表格上，點擊右上角的「匯出」圖示，再選擇「匯出 CSV」或「匯出 XLSX」。觸控裝置會一直顯示這些圖示。資料來源面板上也有「匯出 CSV」與「匯出 XLSX」按鈕。
 
@@ -694,7 +694,7 @@ AI 產生儀表板的 SQL 時會使用已確認的指標，讓不同儀表板的
 
 ### 開啟指標
 
-<figure><img src="../.gitbook/assets/genbi-semantic-model-entry (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/genbi-semantic-model-entry.jpg" alt=""><figcaption></figcaption></figure>
 
 在 GenBI 清單頁點擊右上角「更多」，選擇「語意模型」，開啟資料來源後切換到「指標」頁籤。也可以點擊儀表板格子或「資料來源」面板上的指標標籤，在新分頁直接開啟該指標。
 

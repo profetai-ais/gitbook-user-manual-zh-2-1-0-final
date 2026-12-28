@@ -185,7 +185,7 @@ Routing 把多個模型組成一個選項。使用者送出問題後，系統先
 
 ### 建立 Routing <a href="#jian-li-routing" id="jian-li-routing"></a>
 
-<figure><img src="../.gitbook/assets/v210-modelhub-create-routing (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-modelhub-create-routing.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱</td><td>必填，最多 60 個字。使用者選擇模型時會看到這個名稱</td></tr><tr><td>2</td><td>路由方式</td><td>目前提供「依難易度」</td></tr><tr><td>3</td><td>判斷模型</td><td>必填，用來判斷問題難易度的模型，可以選擇對話模型或判斷模型。點擊右側齒輪可以調整參數與「難易度提示詞」</td></tr><tr><td>4</td><td>任務執行中再判斷一次</td><td>預設關閉，每則問題只判斷一次，整個任務用同一級模型。開啟後，任務執行中會再評估一次難易度，必要時換級；回應稍慢，費用略增</td></tr><tr><td>5</td><td>分級模型</td><td>必填，分別選擇「簡單」「中等」「困難」要用的模型。只能選已啟用、且有權限的對話模型，三級可以選同一個。點擊各級右側齒輪可以調整該級的模型參數。選好後，下方會顯示該模型的輸入、輸出價格與最大 Token 數</td></tr></tbody></table>
 
@@ -293,7 +293,7 @@ ModelHub 清單會在有問題的 Routing 旁顯示「有等級異常」，將�
 
 ### 回應文字轉換
 
-<figure><img src="../.gitbook/assets/modelhub-text-conversion (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/modelhub-text-conversion.jpg" alt=""><figcaption></figcaption></figure>
 
 有些模型即使用繁體中文提問，回覆也會夾雜簡體字或其他地區的用詞。選擇轉換後，系統會把回覆轉成台灣繁體再顯示。只有對話模型有這個設定。
 

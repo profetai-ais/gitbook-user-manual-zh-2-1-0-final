@@ -325,9 +325,9 @@ Bundle 會列出這個技能被哪些地方使用，以及技能本身用到哪�
 
 技能被掃描出風險時，可以請 AI 依掃描結果修改檔案，不需要自己逐條對照修復建議。必須有這個技能的編輯權限才能使用。
 
-<figure><img src="../.gitbook/assets/skill-ai-repair-dialog (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/skill-ai-repair-dialog.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/skill-ai-repair-editor (1).jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/skill-ai-repair-editor.jpg" alt=""><figcaption></figcaption></figure>
 
 | 項目 | 名稱    | 說明                                        |
 | -- | ----- | ----------------------------------------- |

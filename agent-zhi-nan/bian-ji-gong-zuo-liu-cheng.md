@@ -104,7 +104,7 @@ Workflow Builder 是內建的 AI 助手，可以用對話請它建立新流程�
 
 ### 開啟 Workflow Builder
 
-![Workflow Builder 編輯介面](../.gitbook/assets/16-workflow-builder-editor.png)
+![Workflow Builder 編輯介面](../.gitbook/assets/workflow-builder.png)
 
 * **修改既有流程**：在工作流程編輯器的工具列點擊 Workflow Builder 按鈕，右側會開啟「Workflow Builder」面板。
 * **建立新流程**：在 [工作流程模板](../mu-ban-zhi-nan/gong-zuo-liu-cheng-mu-ban-guan-li.md) 列表點擊「新增」，選擇「透過 Agent」。系統會先建立一個空白流程，並自動開啟 Workflow Builder。若離開時流程仍是空白、也沒有和 Workflow Builder 對話過，這個空白流程會自動刪除。
