@@ -46,6 +46,10 @@
 * [權限](agent-zhi-nan/quan-xian.md)
 * [整合](agent-zhi-nan/zheng-he.md)
 * [Bot](agent-zhi-nan/bot.md)
+* [接到 Slack](agent-zhi-nan/slack-bot.md)
+* [接到 Microsoft Teams](agent-zhi-nan/teams-bot.md)
+* [接到 LINE](agent-zhi-nan/line-bot.md)
+* [通訊平台 Bot：設備維修助手](agent-zhi-nan/tong-xun-bot.md)
 * [Agent API 整合](agent-zhi-nan/agent-api-zheng-he.md)
 * [活動](agent-zhi-nan/activity.md)
 
