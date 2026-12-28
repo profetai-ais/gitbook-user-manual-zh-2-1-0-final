@@ -65,7 +65,7 @@ Schedule 可讓使用者建立排程任務，讓指定的 Agent 依照設定的�
     * Email 通知（圖中 2） : 系統會透過電子郵件通知指定收件人
       * 收件人可從使用者清單中挑選，也可直接輸入 Email 地址後按下 Enter 加入
     * Bot（圖中 3） : 把排程結果傳到 Slack、Microsoft Teams 或 LINE 的頻道或私訊，可以加入多個通知目的地
-      * 可選的目的地要先在這個 Agent 的「整合 → Bot」設定，詳見 [Bot - 設定通知目的地](../agent-zhi-nan/bot.md#she-ding-tong-zhi-mu-di-di)。還沒有任何目的地時，這裡會提示你先到 Bot 分頁新增
+      * 可選的目的地要先在這個 Agent 的「整合 → Bot」設定，詳見 [整合 - 設定通知目的地](../agent-zhi-nan/zheng-he.md#she-ding-tong-zhi-mu-di-di)。還沒有任何目的地時，這裡會提示你先到 Bot 分頁新增
     * Webhook（圖中 4） : 使用者可以設定外部 URL。排程執行完成後，系統可將結果以 POST 方式傳送至指定的外部服務
 
     此處設定的通知在每次執行結束後都會送出，執行完成與執行失敗皆會通知。新增排程時，系統通知與 Email 通知的收件人會預設帶入目前登入的使用者。若只希望在特定條件下才通知，請參考[條件式通知](pai-cheng.md#tiao-jian-shi-tong-zhi)。
@@ -320,7 +320,7 @@ Schedule 可讓使用者建立排程任務，讓指定的 Agent 依照設定的�
 
 <summary>排程顯示「已完成」，Slack、Teams 或 LINE 卻沒有收到結果？</summary>
 
-請到排程的**日誌**查看「通知」欄，點擊結果可看到每個目的地沒有送達的原因，例如 Bot 的憑證已失效，或 Bot 已不在該頻道。處理方式詳見 [Bot](../agent-zhi-nan/bot.md)。
+請到排程的**日誌**查看「通知」欄，點擊結果可看到每個目的地沒有送達的原因，例如 Bot 的憑證已失效，或 Bot 已不在該頻道。處理方式詳見[整合 - Bot 發生錯誤時](../agent-zhi-nan/zheng-he.md#bot-fa-sheng-cuo-wu-shi)。
 
 </details>
 

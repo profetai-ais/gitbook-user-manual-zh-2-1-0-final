@@ -23,7 +23,7 @@ Agent 已接上 Slack、Microsoft Teams 或 LINE 的 Bot 時，排程可以把�
 * **每次執行都送**：在排程「通知」的「Bot」選擇通知目的地。
 * **條件成立才送**：在指令寫明條件，並用 `@` 選擇通知目的地，例如良率低於 95% 才通知產線。
 
-選單只會列出已加入 Bot「通知目的地」的對話。設定步驟與可複製的指令，請參考[通訊平台 Bot - 每天自動檢查良率](tong-xun-bot.md#liang-lv-tong-zhi)。
+選單只會列出已加入 Bot「通知目的地」的對話。設定步驟與可複製的指令，請參考[Bot 整合 - 每天自動檢查良率](bot-zheng-he.md#liang-lv-tong-zhi)。
 
 {% hint style="info" %}
 排程的執行模式、週期設定、執行上限與通知等完整說明，請參考 [排程指南](../gong-zuo-zhi-nan/pai-cheng.md)。
