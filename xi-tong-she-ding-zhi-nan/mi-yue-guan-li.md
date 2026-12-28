@@ -94,15 +94,20 @@ ChatGPT 的畫面可能改版，最新步驟請參照官方說明：[建立 Admi
 
 ### 在 AI Studio 建立金鑰 <a href="#jian-li-qi-ye-ban-jin-yao" id="jian-li-qi-ye-ban-jin-yao"></a>
 
+{% hint style="warning" %}
+**待補圖**（重拍下圖）：系統設定 → 金鑰 → 建立，類型選「Claude Compliance」，標註 1「類型」、2「API 金鑰」、4「匯入頻率」、5「回補天數」；3「Workspace ID」要另外選「ChatGPT Compliance」才看得到
+{% endhint %}
+
 <figure><img src="../.gitbook/assets/create-key-chatgpt-compliance.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>類型</td><td>選擇「Claude Compliance」或「ChatGPT Compliance」</td></tr><tr><td>2</td><td>API 金鑰</td><td>貼上前面取得的企業版金鑰</td></tr><tr><td>3</td><td>Workspace ID</td><td>選擇「ChatGPT Compliance」才會出現，必填，填入 ChatGPT 企業版 workspace 的識別碼（UUID 格式）</td></tr><tr><td>4</td><td>匯入頻率</td><td>多久匯入一次，填寫數字並選擇單位。可設 5 分鐘～7 天，留空時每 10 分鐘匯入一次</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>類型</td><td>選擇「Claude Compliance」或「ChatGPT Compliance」</td></tr><tr><td>2</td><td>API 金鑰</td><td>貼上前面取得的企業版金鑰</td></tr><tr><td>3</td><td>Workspace ID</td><td>選擇「ChatGPT Compliance」才會出現，必填，填入 ChatGPT 企業版 workspace 的識別碼（UUID 格式）</td></tr><tr><td>4</td><td>匯入頻率</td><td>多久匯入一次，填寫數字並選擇單位。可設 5 分鐘～7 天，留空時每 10 分鐘匯入一次</td></tr><tr><td>5</td><td>回補天數</td><td>第一次匯入時，要往回匯入幾天內的對話。Claude 可設 1～90 天，預設 30 天，建立後無法修改；ChatGPT 固定為 30 天，因為 ChatGPT 的日誌只保留 30 天</td></tr></tbody></table>
 
 1. 點擊右上角 **建立**。
 2. 在「類型」選擇 **Claude Compliance** 或 **ChatGPT Compliance**。
 3. 輸入名稱與 API 金鑰；ChatGPT 另需填寫 Workspace ID。
-4. 視需要設定匯入頻率。
-5. 點擊 **建立**。大約 1 分鐘內會開始第一次匯入，匯入的對話可在對話監控查看，詳見[對話監控 - 雲端匯入的對話](../fen-xi-zhi-nan/dui-hua-jian-kong.md#yun-duan-hui-ru-de-dui-hua)。
+4. 類型是 Claude Compliance 時，視需要修改回補天數。
+5. 視需要設定匯入頻率。
+6. 點擊 **建立**。大約 1 分鐘內會開始第一次匯入，匯入的對話可在對話監控查看，詳見[對話監控 - 雲端匯入的對話](../fen-xi-zhi-nan/dui-hua-jian-kong.md#yun-duan-hui-ru-de-dui-hua)。
 
 > 注意：
 >
@@ -114,18 +119,18 @@ ChatGPT 的畫面可能改版，最新步驟請參照官方說明：[建立 Admi
 
 | 項目    | Claude 企業版                                  | ChatGPT 企業版                         |
 | ----- | ------------------------------------------- | ----------------------------------- |
-| 第一次匯入 | 最近 30 天內有更新的對話，包含對話中更早的訊息                   | 最近 30 天內開始的對話。更早開始的對話，即使最近還在使用也不會匯入 |
+| 第一次匯入 | 「回補天數」內有更新的對話，包含對話中更早的訊息                    | 最近 30 天內開始的對話。更早開始的對話，即使最近還在使用也不會匯入 |
 | 不會匯入  | Cowork、Claude Code 的工作階段，以及新版 Projects 裡的對話 | —                                   |
 | 無法取得  | 超過公司在 Claude 設定的保留期限，或匯入前已刪除的對話             | 匯入停止超過 30 天時，中間缺少的對話無法補回            |
 
 * **附件**：只匯入檔名，不包含檔案內容。
 * **匯入時間**：第一次匯入之後，會對齊固定的時刻，不是從建立金鑰的時間起算。例如匯入頻率設為 1 天時，會在每天早上 8 點（台灣時間）匯入。
-* **對話很多時**：每次匯入有時間上限，還沒匯完的部分會在下一次匯入時接著處理。建議匯入頻率留空，使用預設的 10 分鐘。
+* **對話很多時**：第一次匯入的對話很多時，系統會自動分批接續，直到匯完為止，不用等到下一次匯入時間。
 * **對應員工**：系統用 email 對應員工，Claude 或 ChatGPT 的 email 要和 Portal 使用者的 email 相同。對不到的對話仍會匯入，「建立者」顯示「-」，可以在對話監控的篩選器用「使用者身分」選擇「只看未知使用者」找出來。
 * **員工刪除對話**：已經匯入的對話會保留，畫面上不會標示已刪除。
 
-{% hint style="warning" %}
-對話風險審核的送審方式設為「每則對話結束後自動檢查」時，第一次匯入的舊對話也會全部送審，並消耗模型額度。不想檢查舊對話時，請先改成「只在管理員手動送審時檢查」，等舊對話都匯入後再改回來。設定方式詳見[配置 - 事後掃描](pei-zhi.md#dui-hua-feng-xian-guan-li)。
+{% hint style="info" %}
+對話風險審核的送審方式設為「每則對話結束後自動檢查」時，只會自動檢查開始匯入之後的新提問；開始匯入之前的舊對話不會自動送審，也不會消耗模型額度。需要檢查舊對話時，請到[對話監控](../fen-xi-zhi-nan/dui-hua-jian-kong.md#dui-hua-feng-xian-shen-he)手動送審。送審方式的設定詳見[配置 - 對話掃描](pei-zhi.md#dui-hua-feng-xian-guan-li)。
 {% endhint %}
 
 ### 更換金鑰 <a href="#geng-huan-qi-ye-ban-jin-yao" id="geng-huan-qi-ye-ban-jin-yao"></a>
@@ -138,7 +143,7 @@ ChatGPT 的畫面可能改版，最新步驟請參照官方說明：[建立 Admi
 
 > 注意：
 >
-> * 順序不能反過來。舊的金鑰還在時就建立新的，最近 30 天的對話會重複匯入。
+> * 順序不能反過來。舊的金鑰還在時就建立新的，回補天數內的對話會重複匯入。
 > * 同一種類型有多把金鑰要更換時，請刪除一把、建立一把，等開始匯入後再換下一把。
 > * 重新建立後，可能要等到下一次匯入時間才會開始，匯入頻率設得越長，等待時間可能越久。
 > * 金鑰刪除或到期後會停止匯入，已經匯入的對話會保留。

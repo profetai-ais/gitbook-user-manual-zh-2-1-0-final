@@ -257,15 +257,21 @@ SkillsMP API 會依據是否使用 API 金鑰，套用不同的請求限制：
 * 匯出的是技能的完整原始檔，只有技能管理者、技能編輯者，或有下載權限的人看得到「匯出」。只有使用權限的人無法匯出。
 * 為了保護技能內容，Agent 在對話中如果逐字貼出技能檔案的大段原文，該段會被換成「〔Skill 原文不在對話中提供〕」。需要技能檔案時，請由有權限的人從技能清單匯出。
 
-## 查看使用中的 Agent
+## 查看 Bundle <a href="#cha-kan-shi-yong-zhong-de-agent" id="cha-kan-shi-yong-zhong-de-agent"></a>
 
-<figure><img src="../.gitbook/assets/skill-agent-in-use-button.png" alt=""><figcaption></figcaption></figure>
+{% hint style="warning" %}
+**待補圖**：能力 → 技能，將滑鼠移到有 Agent 使用的技能上，點擊「Bundle」，標註 1「被使用」與「使用」分頁、2「名稱」、3「類型」、4「狀態」、5「建立者」、6「查看關聯」
+{% endhint %}
 
-將滑鼠移到技能清單的任一列，點擊「使用中的 Agent」按鈕，可查看目前有哪些 Agent 使用這個技能。視窗會列出每個 Agent 的發布狀態、名稱、建立者與使用的技能。
+Bundle 會列出這個技能被哪些地方使用，以及技能本身用到哪些項目。修改或刪除前先查看，就知道會影響哪些地方。
 
-<figure><img src="../.gitbook/assets/skill-agent-in-use-dialog.png" alt=""><figcaption></figcaption></figure>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>被使用、使用</td><td>「被使用」列出用到這個技能的項目，例如 Agent；「使用」列出這個技能用到的項目，例如工具</td></tr><tr><td>2</td><td>名稱</td><td>點擊名稱會在新分頁開啟詳細頁面，Bundle 視窗會保留。工具沒有詳細頁面，無法點擊</td></tr><tr><td>3</td><td>類型</td><td>例如 Agent、工具。可用上方的類型篩選與搜尋縮小範圍</td></tr><tr><td>4</td><td>狀態</td><td>這個項目目前的狀態</td></tr><tr><td>5</td><td>建立者</td><td>建立這個項目的人</td></tr><tr><td>6</td><td>查看關聯</td><td>在同一個視窗改看該項目的關聯。點擊標題下方的路徑可回到上一層</td></tr></tbody></table>
 
-> 注意：「使用中的 Agent」按鈕會依你對該技能的編輯或刪除權限顯示。
+1. 將滑鼠移到技能清單的任一列，點擊 **Bundle**。
+2. 在 **被使用** 或 **使用** 分頁查看相關項目。
+3. 需要繼續往下查時，點擊該列的 **查看關聯**。
+
+> 注意：「Bundle」按鈕會依你對該技能的編輯或刪除權限顯示。
 
 ### 停用、刪除或修改前的提醒
 

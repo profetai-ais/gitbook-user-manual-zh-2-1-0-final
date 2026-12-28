@@ -185,9 +185,13 @@ Routing 把多個模型組成一個選項。使用者送出問題後，系統先
 
 ### 建立 Routing <a href="#jian-li-routing" id="jian-li-routing"></a>
 
+{% hint style="warning" %}
+**待補圖**（重拍下圖）：系統設定 → ModelHub → 建立 → Routing，三級模型都先選好，讓下方的價格與 Token 數顯示出來，標註 1「名稱」、2「路由方式」、3「判斷模型」、4「任務執行中再判斷一次」、5「分級模型」
+{% endhint %}
+
 <figure><img src="../.gitbook/assets/create-routing.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱</td><td>必填，最多 60 個字。使用者選擇模型時會看到這個名稱</td></tr><tr><td>2</td><td>路由方式</td><td>目前提供「依難易度」</td></tr><tr><td>3</td><td>判斷模型</td><td>必填，用來判斷問題難易度的模型，可以選擇對話模型或判斷模型。點擊右側齒輪可以調整參數與「難易度提示詞」</td></tr><tr><td>4</td><td>任務執行中再判斷一次</td><td>預設關閉，每則問題只判斷一次，整個任務用同一級模型。開啟後，任務執行中會再評估一次難易度，必要時換級；回應稍慢，費用略增</td></tr><tr><td>5</td><td>分級模型</td><td>必填，分別選擇「簡單」「中等」「困難」要用的模型。只能選已啟用、且有權限的對話模型，三級可以選同一個。點擊各級右側齒輪可以調整該級的模型參數</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱</td><td>必填，最多 60 個字。使用者選擇模型時會看到這個名稱</td></tr><tr><td>2</td><td>路由方式</td><td>目前提供「依難易度」</td></tr><tr><td>3</td><td>判斷模型</td><td>必填，用來判斷問題難易度的模型，可以選擇對話模型或判斷模型。點擊右側齒輪可以調整參數與「難易度提示詞」</td></tr><tr><td>4</td><td>任務執行中再判斷一次</td><td>預設關閉，每則問題只判斷一次，整個任務用同一級模型。開啟後，任務執行中會再評估一次難易度，必要時換級；回應稍慢，費用略增</td></tr><tr><td>5</td><td>分級模型</td><td>必填，分別選擇「簡單」「中等」「困難」要用的模型。只能選已啟用、且有權限的對話模型，三級可以選同一個。點擊各級右側齒輪可以調整該級的模型參數。選好後，下方會顯示該模型的輸入、輸出價格與最大 Token 數</td></tr></tbody></table>
 
 1. 點擊右上角 **建立**，選擇 **Routing**。
 2. 輸入名稱。

@@ -18,13 +18,13 @@ Agent 設定頁的「活動」分頁會列出這個 Agent 的變更紀錄，包�
 
 <figure><img src="../.gitbook/assets/b1-activity-menu.jpg" alt=""><figcaption></figcaption></figure>
 
-從 Agent 清單點進 Agent，點擊左側選單的 **活動**。聊天 Agent、工作流程 Agent 與 Claw Agent 都有這個分頁。
+從 Agent 清單點進 Agent，點擊左側選單的 **活動**。聊天 Agent 與工作流程 Agent 有這個分頁，Claw Agent 沒有。
 
 ## 頁面說明
 
 <figure><img src="../.gitbook/assets/b2-activity-list.jpg" alt=""><figcaption></figcaption></figure>
 
-<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>分類</td><td>紀錄的類別，詳見下方「記錄哪些變更」</td></tr><tr><td>2</td><td>操作名稱</td><td>這次變更的對象，例如設定面板的名稱、記憶名稱、排程名稱或成員名稱。點擊可以開啟詳情。對象之後被刪除或被合併時，名稱後面會標示「已刪除」，仍可點擊查看詳情</td></tr><tr><td>3</td><td>動作</td><td>這次變更做了什麼，例如建立、刪除、發布、取消發布、啟用、停用、合併、修正、輪替密鑰、轉成 Skill、轉移擁有者</td></tr><tr><td>4</td><td>操作人</td><td>做這次變更的人，顯示頭像與名稱。AI 自動整理記憶所做的修改，操作人顯示「AI Auto Memory」</td></tr><tr><td>5</td><td>建立日期</td><td>變更的時間，依瀏覽器的時區顯示</td></tr><tr><td>6</td><td>工具列</td><td>欄位設定、重新整理、篩選（分類、動作、操作人、建立日期）、搜尋操作名稱，以及「我的清單」</td></tr><tr><td>7</td><td>匯出</td><td>匯出目前篩選條件下的紀錄，詳見下方「匯出紀錄」</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>分類</td><td>紀錄的類別，詳見下方「記錄哪些變更」</td></tr><tr><td>2</td><td>操作名稱</td><td>這次變更的對象，例如設定面板的名稱、記憶名稱、排程名稱或成員名稱。點擊可以開啟詳情。對象之後被刪除或被合併時，名稱後面會標示「已刪除」，仍可點擊查看詳情</td></tr><tr><td>3</td><td>動作</td><td>這次變更做了什麼，例如建立、刪除、發布、取消發布、啟用、停用、合併、修正、輪替密鑰、轉成 Skill、轉移擁有者</td></tr><tr><td>4</td><td>操作人</td><td>做這次變更的人，顯示頭像與名稱。AI 自動整理記憶所做的修改，操作人顯示「AI Auto Memory」</td></tr><tr><td>5</td><td>建立日期</td><td>變更的時間，依你在「偏好設定」選擇的時區顯示</td></tr><tr><td>6</td><td>工具列</td><td>欄位設定、重新整理、篩選（分類、動作、操作人、建立日期）、搜尋操作名稱，以及「我的清單」</td></tr><tr><td>7</td><td>匯出</td><td>匯出目前篩選條件下的紀錄，詳見下方「匯出紀錄」</td></tr></tbody></table>
 
 * 紀錄依建立日期由新到舊排列，每頁 50 筆。
 * 「操作人」篩選的第一項固定是「AI Auto Memory」，其餘只列出在這個 Agent 的紀錄中出現過的人。

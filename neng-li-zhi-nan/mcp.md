@@ -16,7 +16,7 @@
 
 > 注意：MCP 伺服器清單中的工具數量顯示為「啟用中／總數」，可快速確認每個伺服器有多少工具已啟用。
 
-將滑鼠移到工具清單的任一列，右側會依序出現「使用中的 Agent」「測試」「編輯」與「⋮」按鈕；「工具參數設定」「重新安裝」與「刪除」收在「⋮」裡。「工具參數設定」只在有參數、而且你有編輯權限的工具出現，「刪除」只在已失效的工具出現。
+將滑鼠移到工具清單的任一列，右側會依序出現「Bundle」「測試」「編輯」與「⋮」按鈕；「工具參數設定」「重新安裝」與「刪除」收在「⋮」裡。「工具參數設定」只在有參數、而且你有編輯權限的工具出現，「刪除」只在已失效的工具出現。
 
 ### 進入伺服器內頁
 
@@ -210,15 +210,21 @@ MCP 工具一次回傳的資料太大時（預設超過 32KB），不會整份�
 > * 工具執行超過 500 秒（預設）沒有回應時會逾時。
 > * 這兩個上限是部署時的系統設定，無法在畫面上修改，需要調整時請洽系統管理員。
 
-## 查看使用中的 Agent
+## 查看 Bundle <a href="#cha-kan-shi-yong-zhong-de-agent" id="cha-kan-shi-yong-zhong-de-agent"></a>
 
-<figure><img src="../.gitbook/assets/mcp-agent-in-use-button.png" alt=""><figcaption></figcaption></figure>
+{% hint style="warning" %}
+**待補圖**：能力 → MCP，將滑鼠移到有 Agent 使用的 MCP 伺服器上，點擊「Bundle」，標註 1「名稱」、2「類型」、3「狀態」、4「用到的工具」、5「建立者」、6「查看關聯」
+{% endhint %}
 
-MCP 伺服器清單與工具清單的每一列，都可以點擊「使用中的 Agent」按鈕，查看目前有哪些 Agent 使用這個伺服器的工具或這個工具。視窗會列出每個 Agent 的發布狀態、名稱、建立者與使用的 MCP 伺服器。
+Bundle 會列出這個 MCP 伺服器或工具目前被哪些地方使用，例如 Agent 或技能。修改或刪除前先查看，就知道會影響哪些項目。
 
-<figure><img src="../.gitbook/assets/mcp-agent-in-use-dialog.png" alt=""><figcaption></figcaption></figure>
+<table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱</td><td>點擊名稱會在新分頁開啟詳細頁面，Bundle 視窗會保留</td></tr><tr><td>2</td><td>類型</td><td>例如 Agent、技能。可用上方的類型篩選與搜尋縮小範圍</td></tr><tr><td>3</td><td>狀態</td><td>這個項目目前的狀態</td></tr><tr><td>4</td><td>用到的工具</td><td>用到這個 MCP 伺服器的哪些工具，有資料時才會顯示</td></tr><tr><td>5</td><td>建立者</td><td>建立這個項目的人</td></tr><tr><td>6</td><td>查看關聯</td><td>在同一個視窗改看該項目的關聯。點擊標題下方的路徑可回到上一層</td></tr></tbody></table>
 
-> 注意：「使用中的 Agent」按鈕會依你的編輯或刪除權限顯示。
+1. 將滑鼠移到 MCP 伺服器清單或工具清單的任一列，點擊 **Bundle**。
+2. 在視窗中查看用到它的項目。
+3. 需要繼續往下查時，點擊該列的 **查看關聯**。
+
+> 注意：「Bundle」按鈕會依你的編輯或刪除權限顯示。
 
 ### 停用、刪除或修改前的提醒
 
