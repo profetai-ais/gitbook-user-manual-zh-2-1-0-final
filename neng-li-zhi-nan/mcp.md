@@ -212,9 +212,7 @@ MCP 工具一次回傳的資料太大時（預設超過 32KB），不會整份�
 
 ## 查看 Bundle <a href="#cha-kan-shi-yong-zhong-de-agent" id="cha-kan-shi-yong-zhong-de-agent"></a>
 
-{% hint style="warning" %}
-**待補圖**：能力 → MCP，將滑鼠移到有 Agent 使用的 MCP 伺服器上，點擊「Bundle」，標註 1「名稱」、2「類型」、3「狀態」、4「用到的工具」、5「建立者」、6「查看關聯」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-mcp-bundle.jpg" alt=""><figcaption></figcaption></figure>
 
 Bundle 會列出這個 MCP 伺服器或工具目前被哪些地方使用，例如 Agent 或技能。修改或刪除前先查看，就知道會影響哪些項目。
 

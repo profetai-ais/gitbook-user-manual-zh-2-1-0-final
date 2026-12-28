@@ -259,9 +259,7 @@ SkillsMP API 會依據是否使用 API 金鑰，套用不同的請求限制：
 
 ## 查看 Bundle <a href="#cha-kan-shi-yong-zhong-de-agent" id="cha-kan-shi-yong-zhong-de-agent"></a>
 
-{% hint style="warning" %}
-**待補圖**：能力 → 技能，將滑鼠移到有 Agent 使用的技能上，點擊「Bundle」，標註 1「被使用」與「使用」分頁、2「名稱」、3「類型」、4「狀態」、5「建立者」、6「查看關聯」
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-skill-bundle.jpg" alt=""><figcaption></figcaption></figure>
 
 Bundle 會列出這個技能被哪些地方使用，以及技能本身用到哪些項目。修改或刪除前先查看，就知道會影響哪些地方。
 

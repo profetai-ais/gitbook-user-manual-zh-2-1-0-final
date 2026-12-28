@@ -727,9 +727,7 @@ Mermaid 語法寫錯時，「預覽」分頁會提示「Mermaid 語法有誤，�
 
 Canvas 裡的文件、程式碼（含 HTML）與流程圖可以加入檔案庫，之後不必回到這段對話，就能在檔案庫找到，也能帶到新的對話繼續使用。例如把寫好的會議紀錄加入檔案庫，下週再交給另一個 Agent 整理待辦事項。
 
-{% hint style="warning" %}
-**待補圖**：對話空間 → 開啟一份文件 Canvas，標註 1 上方的「加入檔案庫」按鈕
-{% endhint %}
+<figure><img src="../.gitbook/assets/v210-canvas-add-library.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 在 Canvas 上方點擊 **加入檔案庫**。
 2. 有未儲存的修改時，在確認視窗點擊 **儲存並加入**。檔案庫只收已儲存的內容。

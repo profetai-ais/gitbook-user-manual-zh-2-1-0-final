@@ -31,7 +31,7 @@ description: 管理員可建立配額方案、設定預設方案、將方案指�
 
 此分頁用於建立及管理可指派給使用者的配額方案。
 
-<figure><img src="../.gitbook/assets/image (773).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-quota-plan-list.jpg" alt=""><figcaption></figcaption></figure>
 
 ### 欄位說明
 
@@ -54,6 +54,8 @@ description: 管理員可建立配額方案、設定預設方案、將方案指�
 
 ### 建立配額方案
 
+<figure><img src="../.gitbook/assets/v210-quota-create-plan.jpg" alt=""><figcaption></figcaption></figure>
+
 1. 按下「建立」。
 2. 輸入方案名稱。
 3. 視需要填寫方案說明。
@@ -61,12 +63,6 @@ description: 管理員可建立配額方案、設定預設方案、將方案指�
 5. 視需要輸入成本上限（美元）。留空代表不限，填 0 代表停用，詳見下方「停用方案的模型使用」。
 6. 選擇使用量重設週期。
 7. 按下「確定」完成建立；若不儲存，按下「取消」。
-
-{% hint style="warning" %}
-**待補圖**（重拍下圖）：系統設定 → 配額 → 配額方案 → 建立，視窗要看得到「Token 上限」與「成本上限」
-{% endhint %}
-
-![建立配額方案](../.gitbook/assets/02-create-quota-plan-full.webp)
 
 可選擇的重設週期如下：
 

@@ -530,7 +530,7 @@ API Key 放在 `Authorization: Bearer` 時，只認 AI Studio 產生、以 `ais_
 
 ## Bot
 
-把 Agent 接到 Slack、Microsoft Teams 或 LINE，同事在平常使用的通訊軟體裡私訊 Bot 或 @Bot，就能向 Agent 發問。排程的執行結果也可以透過 Bot 傳到指定的頻道。建立方式、管理與常見錯誤請參照 [Bot](bot.md)；各平台的設定步驟請參照[接到 Slack](slack-bot.md)、[接到 Microsoft Teams](teams-bot.md) 或[接到 LINE](line-bot.md)。想看完整案例，請參照[通訊平台 Bot：設備維修助手](tong-xun-bot.md)。
+把 Agent 接到 Slack、Microsoft Teams 或 LINE，同事在平常使用的通訊軟體裡私訊 Bot 或 @Bot，就能向 Agent 發問。排程的執行結果也可以透過 Bot 傳到指定的頻道。建立方式、各平台的設定步驟與常見錯誤請參照 [Bot](bot.md)。
 
 ## Token 計量歸屬
 
