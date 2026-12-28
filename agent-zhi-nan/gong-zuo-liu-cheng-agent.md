@@ -41,17 +41,29 @@ description: 工作流程 Agent 讓使用者以建立流程的方式，設計 Ag
 
 ### **操作選單**
 
-<figure><img src="../.gitbook/assets/image (689).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-chat-panel-action-menu.jpg" alt=""><figcaption></figcaption></figure>
 
 #### **檔案處理**
 
 開啟後，使用者可以在對話輸入框上傳檔案。檔案上傳後，**Agent 會根據檔案類型和使用者的問題，自動判斷怎麼處理**，例如直接讀取檔案內容，或呼叫合適的工具。
+
+#### **用預設工具解析 Excel**
+
+開啟後，Agent 會用系統預設的工具解析對話中的 Excel 與 CSV 附件。預設為開啟。
+
+關閉後，Agent 會改用「執行 Python 程式碼」工具、技能或檔案轉出的文字來處理這些附件；PDF 等其他類型的附件不受影響。想讓 Agent 用程式處理較複雜的表格時可以關閉。
 
 #### **Canvas**
 
 啟用後，在對話輸入選單中顯示 Canvas 選項。
 
 建立 Agent 時，Canvas 開關會預設為開啟。
+
+#### **GenBI**
+
+開啟後，使用者可以在對話中選擇根據工具回傳的原始資料產生 GenBI 儀表板。工作流程 Agent 預設為關閉；開啟後，還要在流程的 LLM 節點開啟「GenBI」，詳見[工作流程節點設定](gong-zuo-liu-cheng-jie-dian-she-ding.md)。
+
+> 注意：管理員在[配置](../xi-tong-she-ding-zhi-nan/pei-zhi.md)中關閉「允許在對話中產生 GenBI 儀表板」時，不會出現這個開關。
 
 ### **對話顯示**
 
