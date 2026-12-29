@@ -1,6 +1,7 @@
 ---
 description: >-
-  把 Agent 接到 Slack、Microsoft Teams 或 LINE 的完整步驟，並用「設備維修助手」案例說明怎麼讓同事提問，以及在良率過低時自動通知。
+  把 Agent 接到 Slack、Microsoft Teams 或 LINE
+  的完整步驟，並用「設備維修助手」案例說明怎麼讓同事提問，以及在良率過低時自動通知。
 ---
 
 # Bot 整合
@@ -24,28 +25,28 @@ description: >-
 
 需要的權限：
 
-| 要做的事 | 需要的權限 |
-| --- | --- |
-| 建立、改名、啟用、停用、刪除 Bot，查看呼叫紀錄 | 這個 Agent 的編輯權限 |
-| 更換憑證、修改通知目的地 | Bot 建立者或 Agent 管理員 |
-| 在平台上建立 App 或官方帳號 | 依平台而定，請看各平台的「事前準備」 |
+| 要做的事                      | 需要的權限              |
+| ------------------------- | ------------------ |
+| 建立、改名、啟用、停用、刪除 Bot，查看呼叫紀錄 | 這個 Agent 的編輯權限     |
+| 更換憑證、修改通知目的地              | Bot 建立者或 Agent 管理員 |
+| 在平台上建立 App 或官方帳號          | 依平台而定，請看各平台的「事前準備」 |
 
 ## 選擇平台 <a href="#xuan-ping-tai" id="xuan-ping-tai"></a>
 
-|  | Slack | Microsoft Teams | LINE |
-| --- | --- | --- | --- |
-| 適合 | 辦公室同事 | 辦公室同事 | 現場人員 |
-| 誰能使用 | 同一個 Workspace 的人 | 同一個組織（租用戶）的人 | **任何加好友的人** |
-| 在頻道或群組提問 | 要 @Bot | 要 @Bot | 要 @Bot（@All 不會回） |
-| 一段對話的範圍 | 私訊一段；頻道中每個討論串一段 | 私訊、群組聊天各一段；頻道中每則貼文一段 | 1 對 1 一段；整個群組共用一段 |
-| 處理中的提示 | 有 | 私訊與群組有，頻道沒有 | 1 對 1 有（手機上看得到），群組沒有 |
-| 回答格式 | 保留粗體、清單等格式 | 保留粗體、清單等格式 | 純文字 |
-| 平台費用 | — | — | 較慢的回答與主動通知會扣每月訊息額度 |
-| 需要誰協助 | 可能需要 Slack 管理員核准 App | 通常需要 IT 協助 Azure 與 Teams 權限 | 官方帳號的擁有者 |
+|          | Slack                | Microsoft Teams             | LINE                 |
+| -------- | -------------------- | --------------------------- | -------------------- |
+| 適合       | 辦公室同事                | 辦公室同事                       | 現場人員                 |
+| 誰能使用     | 同一個 Workspace 的人     | 同一個組織（租用戶）的人                | **任何加好友的人**          |
+| 在頻道或群組提問 | 要 @Bot               | 要 @Bot                      | 要 @Bot（@All 不會回）     |
+| 一段對話的範圍  | 私訊一段；頻道中每個討論串一段      | 私訊、群組聊天各一段；頻道中每則貼文一段        | 1 對 1 一段；整個群組共用一段    |
+| 處理中的提示   | 有                    | 私訊與群組有，頻道沒有                 | 1 對 1 有（手機上看得到），群組沒有 |
+| 回答格式     | 保留粗體、清單等格式           | 保留粗體、清單等格式                  | 純文字                  |
+| 平台費用     | —                    | —                           | 較慢的回答與主動通知會扣每月訊息額度   |
+| 需要誰協助    | 可能需要 Slack 管理員核准 App | 通常需要 IT 協助 Azure 與 Teams 權限 | 官方帳號的擁有者             |
 
 同一個 Agent 可以接多個 Bot。選通知對象的選單只顯示 Bot 名稱，不顯示平台，所以接多個平台時，請在 Bot 名稱帶上平台名，例如：
 
-```text
+```
 Equipment Assistant (Slack)
 Equipment Assistant (Teams)
 Equipment Assistant (LINE)
@@ -57,11 +58,11 @@ Equipment Assistant (LINE)
 
 ### Slack 事前準備
 
-| 需要什麼 | 找誰 |
-| --- | --- |
-| 這個 Agent 的編輯權限 | Agent 管理員 |
+| 需要什麼                            | 找誰                           |
+| ------------------------------- | ---------------------------- |
+| 這個 Agent 的編輯權限                  | Agent 管理員                    |
 | 在 Slack Workspace 建立與安裝 App 的權限 | Slack 管理員。公司若限制安裝 App，要先申請核准 |
-| AI Studio 能從網際網路連到 | AI Studio 系統管理員 |
+| AI Studio 能從網際網路連到              | AI Studio 系統管理員              |
 
 > 注意：同一個 Workspace 的人都能使用這個 Bot，並以你的權限取得回答。請先看[開始前要知道的事](bot-zheng-he.md#quan-xian-yu-zi-liao)。
 
@@ -94,37 +95,34 @@ Equipment Assistant (LINE)
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Bot User OAuth Token</td><td>Bot 的存取權杖</td></tr><tr><td>2</td><td>Signing Secret</td><td>用來確認訊息真的來自 Slack</td></tr><tr><td>3</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
 1. 回到 AI Studio 的「連線設定」，前往「填入憑證」。
-2. 從 Slack App 的設定頁複製兩個值，貼到對應欄位：
+2.  從 Slack App 的設定頁複製兩個值，貼到對應欄位：
 
-   | 欄位 | 在 Slack App 設定頁的位置 |
-   | --- | --- |
-   | Bot User OAuth Token | OAuth & Permissions → Bot User OAuth Token，以 `xoxb-` 開頭 |
-   | Signing Secret | Basic Information → App Credentials → Signing Secret |
-
+    | 欄位                   | 在 Slack App 設定頁的位置                                      |
+    | -------------------- | ------------------------------------------------------- |
+    | Bot User OAuth Token | OAuth & Permissions → Bot User OAuth Token，以 `xoxb-` 開頭 |
+    | Signing Secret       | Basic Information → App Credentials → Signing Secret    |
 3. 點擊「儲存」。你會看到「Bot 已啟用」，清單上的狀態變成綠色。
 
 > 注意：這兩個值等同密碼，請不要貼到對話、文件或截圖中。儲存後 AI Studio 不會再顯示原文。
 
 ### Slack 步驟 4：邀請 Bot 進頻道
 
-1. 在要使用的頻道輸入下面的指令，把名稱換成你的 Bot：
+1.  在要使用的頻道輸入下面的指令，把名稱換成你的 Bot：
 
-   ```text
-   /invite @Equipment Assistant
-   ```
+    ```
+    /invite @Equipment Assistant
+    ```
 
-   這裡用的是 Slack 上看到的 App 名稱，示範是 `Equipment Assistant`；沒改過的話，會跟建立 Bot 時填的名稱一樣。
+    這裡用的是 Slack 上看到的 App 名稱，示範是 `Equipment Assistant`；沒改過的話，會跟建立 Bot 時填的名稱一樣。
 
-   你會看到 Bot 已加入頻道的訊息。
+    你會看到 Bot 已加入頻道的訊息。
+2.  @Bot 問一個問題：
 
-2. @Bot 問一個問題：
+    ```
+    Line 3 出現 E-204，要怎麼處理？
+    ```
 
-   ```text
-   Line 3 出現 E-204，要怎麼處理？
-   ```
-
-   你會看到處理中的提示，接著 Bot 回在這則訊息的討論串。
-
+    你會看到處理中的提示，接著 Bot 回在這則訊息的討論串。
 3. 其他要使用 Bot 的頻道，也各做一次邀請。
 
 連線完成了。想用案例試一次，請接著看[案例步驟 3：技術員提問](bot-zheng-he.md#ti-wen)。
@@ -165,13 +163,13 @@ Equipment Assistant (LINE)
 
 Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
-| 需要什麼 | 用在哪裡 | 找誰 |
-| --- | --- | --- |
-| 這個 Agent 的編輯權限 | 步驟 1 | Agent 管理員 |
-| 在 Azure 訂用帳戶建立資源的權限，以及可用的資源群組 | 步驟 2 | IT 或 Azure 管理員 |
-| 為應用程式新增用戶端密碼的權限 | 步驟 4 | IT 或 Azure 管理員 |
-| 在 Teams 上傳自訂應用程式的權限 | 步驟 5、6 | IT 或 Teams 管理員 |
-| AI Studio 能從網際網路連到 | 步驟 3 | AI Studio 系統管理員 |
+| 需要什麼                          | 用在哪裡   | 找誰              |
+| ----------------------------- | ------ | --------------- |
+| 這個 Agent 的編輯權限                | 步驟 1   | Agent 管理員       |
+| 在 Azure 訂用帳戶建立資源的權限，以及可用的資源群組 | 步驟 2   | IT 或 Azure 管理員  |
+| 為應用程式新增用戶端密碼的權限               | 步驟 4   | IT 或 Azure 管理員  |
+| 在 Teams 上傳自訂應用程式的權限           | 步驟 5、6 | IT 或 Teams 管理員  |
+| AI Studio 能從網際網路連到            | 步驟 3   | AI Studio 系統管理員 |
 
 > 注意：同一個組織的人都可能使用這個 Bot，並以你的權限取得回答。請先看[開始前要知道的事](bot-zheng-he.md#quan-xian-yu-zi-liao)。
 
@@ -188,14 +186,13 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 1. 在「連線設定」點擊「開啟 Azure Portal」。你會看到 Create an Azure Bot 頁面。
 2. 填寫 Bot handle，並選擇訂用帳戶與資源群組。
-3. 確認下列設定：
+3.  確認下列設定：
 
-   | 欄位 | 選擇 |
-   | --- | --- |
-   | Pricing tier | 依需求選擇。預設是 Standard，示範改成 Free |
-   | Type of App | Single Tenant |
-   | Creation type | Create new Microsoft App ID |
-
+    | 欄位            | 選擇                           |
+    | ------------- | ---------------------------- |
+    | Pricing tier  | 依需求選擇。預設是 Standard，示範改成 Free |
+    | Type of App   | Single Tenant                |
+    | Creation type | Create new Microsoft App ID  |
 4. 前往「檢閱 + 建立」，確認內容後點擊「建立」。你會看到部署成功的通知。
 5. 點擊「前往資源」，開啟剛建立的 Azure Bot。
 
@@ -214,19 +211,18 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 ### Teams 步驟 4：貼上憑證
 
-<figure><img src="../.gitbook/assets/bot-credentials-teams.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-credentials-teams-2.png" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>應用程式（用戶端）ID</td><td>貼上 Microsoft App ID</td></tr><tr><td>2</td><td>用戶端密碼</td><td>貼上用戶端密碼的「值」</td></tr><tr><td>3</td><td>目錄（租用戶）ID</td><td>貼上應用程式租用戶識別碼</td></tr><tr><td>4</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
 1. 在 AI Studio 的「連線設定」前往「填入憑證」。
-2. 從 Azure Bot 的「組態」頁取得三個值：
+2.  從 Azure Bot 的「組態」頁取得三個值：
 
-   | 欄位 | 位置 |
-   | --- | --- |
-   | 應用程式（用戶端）ID | 組態 → Microsoft App ID |
-   | 用戶端密碼 | Microsoft App ID 旁的「管理密碼」→ 新增用戶端密碼 |
-   | 目錄（租用戶）ID | 組態 → 應用程式租用戶識別碼 |
-
+    | 欄位          | 位置                                 |
+    | ----------- | ---------------------------------- |
+    | 應用程式（用戶端）ID | 組態 → Microsoft App ID              |
+    | 用戶端密碼       | Microsoft App ID 旁的「管理密碼」→ 新增用戶端密碼 |
+    | 目錄（租用戶）ID   | 組態 → 應用程式租用戶識別碼                    |
 3. 用戶端密碼請複製「值」，不是「祕密識別碼」。「值」只會出現一次，離開 Azure 頁面前先貼到 AI Studio。
 4. 點擊「儲存」。你會看到憑證驗證成功，Bot 變成啟用。
 
@@ -242,13 +238,13 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 2. 開啟 Teams，點擊左側的「應用程式」，再點擊「管理您的應用程式」。
 3. 點擊「上傳應用程式」，選擇「上傳自訂應用程式」，再選剛才的 zip 檔。不要選「將應用程式提交給您的組織」，那是送交 IT 審核的流程。
 4. 你會看到 App 的介紹視窗，點擊「新增」。
-5. 看到「成功新增!」後，點擊「開啟」，私訊 Bot：
+5.  看到「成功新增!」後，點擊「開啟」，私訊 Bot：
 
-   ```text
-   E-204 警報要怎麼處理？
-   ```
+    ```
+    E-204 警報要怎麼處理？
+    ```
 
-   你會看到輸入中的提示，接著收到回答。
+    你會看到輸入中的提示，接著收到回答。
 
 沒有「上傳自訂應用程式」時，代表組織關閉了這項功能，請洽 Teams 管理員。
 
@@ -310,12 +306,12 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 ### LINE 事前準備
 
-| 需要什麼 | 找誰 |
-| --- | --- |
-| 這個 Agent 的編輯權限 | Agent 管理員 |
-| LINE 官方帳號與它的管理權限。還沒有時先建立一個 | 官方帳號的擁有者，通常是行銷或 IT |
-| 決定要用哪個服務提供者（Provider），選定後不能改 | 官方帳號的擁有者 |
-| AI Studio 能從網際網路以 HTTPS 連到，且不能用自簽憑證 | AI Studio 系統管理員 |
+| 需要什麼                                | 找誰                 |
+| ----------------------------------- | ------------------ |
+| 這個 Agent 的編輯權限                      | Agent 管理員          |
+| LINE 官方帳號與它的管理權限。還沒有時先建立一個          | 官方帳號的擁有者，通常是行銷或 IT |
+| 決定要用哪個服務提供者（Provider），選定後不能改        | 官方帳號的擁有者           |
+| AI Studio 能從網際網路以 HTTPS 連到，且不能用自簽憑證 | AI Studio 系統管理員    |
 
 第一次使用官方帳號後台時，會出現兩頁同意畫面：「同意我們使用您的資訊」與「LINE官方帳號使用條款更新啟事」。請由帳號擁有者自己閱讀並確認。
 
@@ -335,25 +331,24 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 ### LINE 步驟 3：貼上憑證
 
-<figure><img src="../.gitbook/assets/bot-credentials-line.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-credentials-line-2.png" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Channel secret</td><td>用來確認訊息真的來自 LINE</td></tr><tr><td>2</td><td>Channel access token</td><td>Bot 送出訊息用的權杖</td></tr><tr><td>3</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
 1. 在 AI Studio 的「連線設定」點擊「下一步」，前往「填入憑證」。
-2. 取得兩個值，貼到對應欄位：
+2.  取得兩個值，貼到對應欄位：
 
-   | 欄位 | 位置 |
-   | --- | --- |
-   | Channel secret | 官方帳號後台 → 設定 → Messaging API → Channel secret |
-   | Channel access token | LINE Developers → Messaging API → Channel access token (long-lived) → Issue |
-
+    | 欄位                   | 位置                                                                          |
+    | -------------------- | --------------------------------------------------------------------------- |
+    | Channel secret       | 官方帳號後台 → 設定 → Messaging API → Channel secret                                |
+    | Channel access token | LINE Developers → Messaging API → Channel access token (long-lived) → Issue |
 3. 點擊「儲存」。你會看到憑證驗證成功，Bot 變成啟用。
 
 > 注意：Channel secret 只檢查格式。貼成別的 32 碼值也存得進去，但會收不到訊息，所以一定要做下一步的 Verify。
 
 ### LINE 步驟 4：設定 Webhook <a href="#she-ding-webhook" id="she-ding-webhook"></a>
 
-<figure><img src="../.gitbook/assets/bot-line-verify-success.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-line-verify-success-2.png" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Webhook URL</td><td>貼上 AI Studio 的「訊息端點」</td></tr><tr><td>2</td><td>Verify</td><td>測試 LINE 能不能連到 AI Studio</td></tr><tr><td>3</td><td>Use webhook</td><td>要開啟，Bot 才收得到訊息</td></tr><tr><td>4</td><td>Success</td><td>出現這個訊息代表連線成功</td></tr></tbody></table>
 
@@ -381,13 +376,13 @@ Verify 要在憑證儲存後才會成功。沒有出現 Success 時，請先確�
 ### LINE 步驟 6：傳第一則訊息
 
 1. 用 LINE 掃描 LINE Developers 的 Messaging API 頁面上的 QR code，把官方帳號加為好友。
-2. 在 1 對 1 聊天輸入問題，不用 @：
+2.  在 1 對 1 聊天輸入問題，不用 @：
 
-   ```text
-   PK-300 出現 E-204，要怎麼處理？
-   ```
+    ```
+    PK-300 出現 E-204，要怎麼處理？
+    ```
 
-   你會看到三個彩色圓點的載入動畫，表示 Bot 正在處理，接著收到純文字的回答。載入動畫只有在手機上看得到。
+    你會看到三個彩色圓點的載入動畫，表示 Bot 正在處理，接著收到純文字的回答。載入動畫只有在手機上看得到。
 
 ### LINE 步驟 7：邀請 Bot 進群組 <a href="#yao-qing-jin-qun-zu" id="yao-qing-jin-qun-zu"></a>
 
@@ -416,11 +411,11 @@ Verify 要在憑證儲存後才會成功。沒有出現 Success 時，請先確�
 
 LINE 官方帳號每月可主動送出的訊息數量，依帳號的方案而定。下列訊息會扣額度：
 
-| 訊息 | 是否扣額度 |
-| --- | --- |
-| 50 秒內送出的回答 | 不扣。回答太長而分成多則時，第二則起會扣 |
-| 超過 50 秒才送出的回答 | 扣 |
-| 排程結果、依條件通知、對話中要求的通知、測試訊息 | 扣 |
+| 訊息                       | 是否扣額度                |
+| ------------------------ | -------------------- |
+| 50 秒內送出的回答               | 不扣。回答太長而分成多則時，第二則起會扣 |
+| 超過 50 秒才送出的回答            | 扣                    |
+| 排程結果、依條件通知、對話中要求的通知、測試訊息 | 扣                    |
 
 節省額度的方法：
 
@@ -471,56 +466,54 @@ LINE 官方帳號每月可主動送出的訊息數量，依帳號的方案而定
 
 已經有現成的 Agent 時，可以直接跳到[案例步驟 2](bot-zheng-he.md#jie-dao-ping-tai)。
 
-1. 把下面兩段內容各存成一個檔案，檔名為 `equipment-sop.md` 與 `production-daily-report.md`。
+1.  把下面兩段內容各存成一個檔案，檔名為 `equipment-sop.md` 與 `production-daily-report.md`。
 
-   ```markdown
-   # PK-300 包裝機 SOP（虛構，僅供示範）
+    ```markdown
+    # PK-300 包裝機 SOP（虛構，僅供示範）
 
-   ## 安全事項
-   - 打開任何護罩前，先按緊急停止並切斷電源上鎖。
-   - 只有受過訓練的技術員可以打開封口單元。
-   - 有煙、焦味或人員受傷時，立即停工並通知班長。
+    ## 安全事項
+    - 打開任何護罩前，先按緊急停止並切斷電源上鎖。
+    - 只有受過訓練的技術員可以打開封口單元。
+    - 有煙、焦味或人員受傷時，立即停工並通知班長。
 
-   ## E-204：封口溫度過低
-   意義：封口條低於 165 °C 超過 30 秒。正常範圍是 170 °C 到 185 °C。
-   1. 停線，等目前的包裝離開。
-   2. 在控制面板確認封口溫度設定為 178 °C。
-   3. 等 5 分鐘讓封口條升溫。
-   4. 溫度沒有上升時，切斷電源上鎖，檢查加熱器線材是否受損。
-   5. 線材正常時，更換加熱棒（料號 HC-178）。
-   6. 試包 10 包並檢查封口，再恢復生產。
-   預估時間：設定問題 10 分鐘，更換加熱棒 40 分鐘。
-   往上通報：同一班內警報出現兩次時，聯絡維修組長。
+    ## E-204：封口溫度過低
+    意義：封口條低於 165 °C 超過 30 秒。正常範圍是 170 °C 到 185 °C。
+    1. 停線，等目前的包裝離開。
+    2. 在控制面板確認封口溫度設定為 178 °C。
+    3. 等 5 分鐘讓封口條升溫。
+    4. 溫度沒有上升時，切斷電源上鎖，檢查加熱器線材是否受損。
+    5. 線材正常時，更換加熱棒（料號 HC-178）。
+    6. 試包 10 包並檢查封口，再恢復生產。
+    預估時間：設定問題 10 分鐘，更換加熱棒 40 分鐘。
+    往上通報：同一班內警報出現兩次時，聯絡維修組長。
 
-   ## 備品
-   - 加熱棒，料號 HC-178，B 櫃第 2 層
-   ```
+    ## 備品
+    - 加熱棒，料號 HC-178，B 櫃第 2 層
+    ```
 
-   ```markdown
-   # 生產日報：最近一個完整生產日（虛構，僅供示範）
-   每條產線的良率目標都是 95%。
+    ```markdown
+    # 生產日報：最近一個完整生產日（虛構，僅供示範）
+    每條產線的良率目標都是 95%。
 
-   | 產線 | 產量（包） | 不良（包） | 良率 | 主要不良 |
-   |---|---|---|---|---|
-   | Line 1 | 12,000 | 348 | 97.1% | 標籤歪斜 |
-   | Line 2 | 11,500 | 414 | 96.4% | 標籤歪斜 |
-   | Line 3 | 10,800 | 734 | 93.2% | 封口不牢 |
+    | 產線 | 產量（包） | 不良（包） | 良率 | 主要不良 |
+    |---|---|---|---|---|
+    | Line 1 | 12,000 | 348 | 97.1% | 標籤歪斜 |
+    | Line 2 | 11,500 | 414 | 96.4% | 標籤歪斜 |
+    | Line 3 | 10,800 | 734 | 93.2% | 封口不牢 |
 
-   備註：Line 3 夜班出現兩次 E-204 警報（封口溫度過低）。
-   ```
-
+    備註：Line 3 夜班出現兩次 E-204 警報（封口溫度過低）。
+    ```
 2. 建立知識庫並匯入這兩個檔案，做法請參照[管理知識庫](../zhi-shi-ku-zhi-nan/guan-li-zhi-shi-ku.md)與[管理知識](../zhi-shi-ku-zhi-nan/guan-li-zhi-shi.md)。
 3. 建立一個聊天 Agent，名稱填 `Equipment Assistant`，做法請參照[管理 Agent](guan-li-agent.md)。
 4. 在 Agent 的[知識庫設定](liao-tian-agent.md#zhi-shi-ku)加入剛才的知識庫。
-5. 在 Agent 的[推論參數](liao-tian-agent.md#tui-lun-can-shu)切換到「指令」分頁，貼上這段指令後儲存：
+5.  在 Agent 的[推理參數](liao-tian-agent.md#tui-li-can-shu)切換到「指令」分頁，貼上這段指令後儲存：
 
-   ```text
-   你是設備維修助手，協助產線技術員處理機台警報。
-   - 只依知識庫的內容回答。查不到時直接說查不到，不要猜測步驟、料號或數字。
-   - 回答警報時，依序說明：意義、安全事項、處理步驟、需要的備品與位置、何時要往上通報。
-   - 句子簡短，用編號列出步驟。
-   ```
-
+    ```
+    你是設備維修助手，協助產線技術員處理機台警報。
+    - 只依知識庫的內容回答。查不到時直接說查不到，不要猜測步驟、料號或數字。
+    - 回答警報時，依序說明：意義、安全事項、處理步驟、需要的備品與位置、何時要往上通報。
+    - 句子簡短，用編號列出步驟。
+    ```
 6. 在「調試預覽」輸入「Line 3 出現 E-204，要怎麼處理？」你會看到 Bot 之後會給的回答，請先確認內容正確。
 
 > 注意：示範把良率放在文件裡，內容不會自動更新。實際使用時，請改接自己的資料來源，例如資料庫或報表工具。
@@ -535,9 +528,9 @@ LINE 官方帳號每月可主動送出的訊息數量，依帳號的方案而定
 
 這個案例用到兩個頻道或群組，請先建好並把 Bot 加進去：
 
-| 用途 | 示範名稱 |
-| --- | --- |
-| 技術員提問 | `line-support` |
+| 用途     | 示範名稱                |
+| ------ | ------------------- |
+| 技術員提問  | `line-support`      |
 | 接收良率通知 | `production-alerts` |
 
 完成後，「整合」的「Bot」分頁會列出這個 Bot，狀態為綠色。
@@ -550,31 +543,29 @@ LINE 官方帳號每月可主動送出的訊息數量，依帳號的方案而定
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="260">畫面內容</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td><code>Which part do I need and where is it?</code></td><td>追問：需要哪個零件？放在哪裡？</td></tr><tr><td>2</td><td><code>Heater cartridge — part no. HC-178</code></td><td>加熱棒，料號 HC-178。Bot 記得前面談的是 E-204</td></tr><tr><td>3</td><td><code>!reset</code></td><td>清掉上下文，Bot 不會回覆這則訊息</td></tr><tr><td>4</td><td><code>I don't have any earlier messages from you in this conversation</code></td><td>Bot 表示這段對話沒有更早的訊息</td></tr></tbody></table>
 
-1. 在 `line-support` 輸入 `@`，選擇 Bot，再輸入問題：
+1.  在 `line-support` 輸入 `@`，選擇 Bot，再輸入問題：
 
-   ```text
-   Line 3 出現 E-204，要怎麼處理？
-   ```
+    ```
+    Line 3 出現 E-204，要怎麼處理？
+    ```
 
-   你會看到 Bot 回覆 E-204 的意義與處理步驟。通常要等數十秒。
+    你會看到 Bot 回覆 E-204 的意義與處理步驟。通常要等數十秒。
+2.  接著追問，一樣要 @Bot。Slack 與 Teams 頻道請在同一個討論串或貼文底下追問：
 
-2. 接著追問，一樣要 @Bot。Slack 與 Teams 頻道請在同一個討論串或貼文底下追問：
+    ```
+    要換哪個零件？放在哪裡？
+    ```
 
-   ```text
-   要換哪個零件？放在哪裡？
-   ```
+    你會看到 Bot 記得剛才談的是 E-204，回答加熱棒 `HC-178` 在 B 櫃第 2 層。
+3.  要換題目時，先送出下列任一個指令，清掉前面的上下文：
 
-   你會看到 Bot 記得剛才談的是 E-204，回答加熱棒 `HC-178` 在 B 櫃第 2 層。
+    ```
+    重新開始
+    ```
 
-3. 要換題目時，先送出下列任一個指令，清掉前面的上下文：
+    `新對話`、`!reset`、`!new` 的效果相同。整則訊息只能有指令本身；在頻道或群組要先 @Bot。
 
-   ```text
-   重新開始
-   ```
-
-   `新對話`、`!reset`、`!new` 的效果相同。整則訊息只能有指令本身；在頻道或群組要先 @Bot。
-
-   **Bot 不會回覆確認**，也不會留下呼叫紀錄。直接問下一題即可。
+    **Bot 不會回覆確認**，也不會留下呼叫紀錄。直接問下一題即可。
 
 私訊 Bot（LINE 為 1 對 1 聊天）時不用 @，直接輸入問題。
 
@@ -596,12 +587,11 @@ Bot 只能把通知送到事先加入的「通知目的地」。
 
 1. 前往「工作 > 排程」，新增一個排程，Agent 選 `Equipment Assistant`，名稱填「良率警示」。各欄位的說明請參照[排程](../gong-zuo-zhi-nan/pai-cheng.md#cong-pai-cheng-guan-li-ye-mian-jian-li)。
 2. 執行模式選「獨立模式」。
-3. 在指令欄貼上：
+3.  在指令欄貼上：
 
-   ```text
-   查看生產日報中 Line 3 的良率。低於 95% 時，把產線、良率和主要不良原因通知 #production-alerts；否則不要通知任何人。
-   ```
-
+    ```
+    查看生產日報中 Line 3 的良率。低於 95% 時，把產線、良率和主要不良原因通知 #production-alerts；否則不要通知任何人。
+    ```
 4. 刪掉指令中的 `#production-alerts`，在同一個位置輸入 `@`，從選單選擇 `production-alerts`。你會看到它變成標籤，這樣不會因為同名而送錯。
 5. 週期選「自訂」，在「AI輔助生成」輸入「每天早上 8 點」。你會在「預覽」看到接下來的執行時間。
 6. 設定執行上限，至少要啟用一項。
@@ -618,32 +608,31 @@ Bot 只能把通知送到事先加入的「通知目的地」。
 
 想每天固定收到日報摘要，不看條件，就另外建立一個排程：在「通知」的「Bot」點擊「+」，從「選擇通知目的地」選單選擇頻道。選單的格式是「Bot 名稱 › 目的地」。
 
-```text
+```
 整理生產日報，每條產線一行，列出良率、產量與主要不良，並標出低於 95% 的產線。
 ```
 
 兩種方式的差別：
 
-|  | 指令中用 `@` 選頻道 | 「通知」的「Bot」選頻道 |
-| --- | --- | --- |
-| 何時送出 | Agent 判斷條件成立時 | 每次執行結束後 |
-| 訊息內容 | Agent 撰寫的通知 | 排程名稱、執行時間與 Agent 的回答 |
-| 適合 | 異常警示 | 日報、週報 |
+|      | 指令中用 `@` 選頻道  | 「通知」的「Bot」選頻道        |
+| ---- | ------------- | -------------------- |
+| 何時送出 | Agent 判斷條件成立時 | 每次執行結束後              |
+| 訊息內容 | Agent 撰寫的通知   | 排程名稱、執行時間與 Agent 的回答 |
+| 適合   | 異常警示          | 日報、週報                |
 
 ### 案例步驟 5：把結論通知同事 <a href="#dui-hua-tong-zhi" id="dui-hua-tong-zhi"></a>
 
 處理完問題後，可以在 AI Studio 的對話裡請 Agent 把結論送到頻道，不用切換到通訊軟體。
 
-<figure><img src="../.gitbook/assets/bot-mention-picker.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-mention-picker-2.png" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>頻道</td><td>已加入「通知目的地」的頻道，會列在 Bot 名稱底下</td></tr><tr><td>2</td><td>私訊</td><td>送給私訊過 Bot 的人</td></tr></tbody></table>
 
-1. 在 Agent 的「調試預覽」輸入下面這段，最後輸入 `@`，從選單的「Bot · Bot 名稱」底下選擇 `line-support`：
+1.  在 Agent 的「調試預覽」輸入下面這段，最後輸入 `@`，從選單的「Bot · Bot 名稱」底下選擇 `line-support`：
 
-   ```text
-   把「Line 3 的 E-204 已排除，更換加熱棒 HC-178，試包 10 包正常」通知
-   ```
-
+    ```
+    把「Line 3 的 E-204 已排除，更換加熱棒 HC-178，試包 10 包正常」通知
+    ```
 2. 送出訊息。你會看到頻道收到一則通知。
 
 Agent 發布後，在工作空間與它對話時也可以這樣做。通知送出後無法從 AI Studio 收回，請先確認內容與頻道。
@@ -654,18 +643,18 @@ Agent 發布後，在工作空間與它對話時也可以這樣做。通知送�
 
 開啟排程的「日誌」，看「通知」欄。執行成功不代表通知有送到，兩者要分開看。
 
-<figure><img src="../.gitbook/assets/bot-schedule-log.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-schedule-log-2.png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/bot-delivery-results.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/bot-delivery-results-2.png" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>通知</td><td>點擊可開啟「推送結果」</td></tr><tr><td>2</td><td>結果</td><td>這個目的地有沒有送到</td></tr><tr><td>3</td><td>原因</td><td>沒送到的原因，下方附錯誤碼</td></tr></tbody></table>
 
-| 顯示 | 意思 |
-| --- | --- |
-| 已送達 | 所有目的地都收到 |
+| 顯示   | 意思                       |
+| ---- | ------------------------ |
+| 已送達  | 所有目的地都收到                 |
 | 部分失敗 | 有些目的地沒收到，後面的數字是「已送達數／總數」 |
-| 送達失敗 | 全部沒收到 |
-| - | 這次沒有送通知，例如條件不成立 |
+| 送達失敗 | 全部沒收到                    |
+| -    | 這次沒有送通知，例如條件不成立          |
 
 點擊「送達失敗」或「部分失敗」，會開啟「推送結果」，列出每個目的地的結果與原因。條件式排程顯示「-」時，點擊標題可以看 Agent 為什麼判斷不用通知。
 
@@ -677,15 +666,15 @@ Agent 發布後，在工作空間與它對話時也可以這樣做。通知送�
 
 流程相同，只要換掉下面幾個地方：
 
-| 情境 | 知識庫或資料來源 | 同事會問 | 通知條件 | 通知對象 |
-| --- | --- | --- | --- | --- |
-| 品保異常 | 檢驗規範、不良處理流程 | 這種外觀不良可以放行嗎？ | 不良率超過標準 | 品保頻道 |
-| 庫存不足 | 料件清單、庫存資料 | 這個料號還有多少？ | 庫存低於安全存量 | 採購頻道 |
-| IT 服務台 | 常見問題、申請流程 | VPN 連不上怎麼辦？ | 未結案件超過期限 | IT 值班頻道 |
+| 情境     | 知識庫或資料來源    | 同事會問         | 通知條件     | 通知對象    |
+| ------ | ----------- | ------------ | -------- | ------- |
+| 品保異常   | 檢驗規範、不良處理流程 | 這種外觀不良可以放行嗎？ | 不良率超過標準  | 品保頻道    |
+| 庫存不足   | 料件清單、庫存資料   | 這個料號還有多少？    | 庫存低於安全存量 | 採購頻道    |
+| IT 服務台 | 常見問題、申請流程   | VPN 連不上怎麼辦？  | 未結案件超過期限 | IT 值班頻道 |
 
 條件請寫成可以量化的句子，並寫明不成立時不要通知。以庫存為例：
 
-```text
+```
 查詢所有料件的庫存。低於安全存量時，把料號、目前庫存和安全存量通知採購頻道；都正常時不要通知任何人。
 ```
 

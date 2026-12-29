@@ -132,12 +132,6 @@ description: 把 Agent 的設定存成評測快照並進行評測，查看每一
 
 例如把目前上線的設定當作對照組，再篩選出「退步」的題目，就能知道新設定在哪些問題上變差。
 
-### 產生分析
-
-點擊 **產生分析**，系統會開啟新的對話，由 Eval Insight Agent 根據目前比較的資料整理結論。結論旁的引用可以點開，查看對應的評測與案例。
-
-使用前，管理員需要先啟用 Eval Insight Agent，並開放使用權限給你。
-
 ## 將設定寫回來源 Agent <a href="#jiang-she-ding-xie-hui-lai-yuan-agent" id="jiang-she-ding-xie-hui-lai-yuan-agent"></a>
 
 找到表現最好的設定後，可以直接寫回 Agent，不需要手動重設一次。只支援聊天 Agent，而且需要有該 Agent 的編輯權限。

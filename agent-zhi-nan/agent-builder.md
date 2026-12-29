@@ -20,7 +20,7 @@ ProfetAI Agent Builder 是 AI Studio 內建的 Agent，可以用描述需求的�
 
 ## 開始和 Agent Builder 對話
 
-<figure><img src="../.gitbook/assets/c1-add-with-agent.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/c1-add-with-agent-2.jpg" alt=""><figcaption></figcaption></figure>
 
 有兩種方式可以使用 Agent Builder：
 

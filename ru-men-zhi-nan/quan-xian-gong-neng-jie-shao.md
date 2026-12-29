@@ -12,17 +12,17 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 <figure><img src="../.gitbook/assets/image (594).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>Agent 清單管理者</th><th>Agent 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 Agent 清單與 Agent 全部功能的角色</td><td>可建立與編輯屬於自己的 Agent 的角色</td></tr><tr><td><strong>建立 Agent</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 Agent 清單成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有 Agent</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有 Agent</strong></td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>Agent 清單管理員</th><th>Agent 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 Agent 清單與 Agent 全部功能的角色</td><td>可建立與編輯屬於自己的 Agent 的角色</td></tr><tr><td><strong>建立 Agent</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 Agent 清單成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有 Agent</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有 Agent</strong></td><td>O</td><td>X</td></tr></tbody></table>
 
 ### Agent
 
-以下表格描述的是「Agent」層級可以做的事情。這一層通常由「Agent 管理者」或「Agent 編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「Agent」層級可以做的事情。這一層通常由「Agent 管理員」或「Agent 編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (595).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>Agent 管理者</th><th>Agent 編輯者</th><th>Agent 使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的 Agent 控制權</td><td>可協助管理 Agent 的使用與內容調整</td><td>僅能在工作空間使用 Agent 的角色</td></tr><tr><td><strong>在工作空間使用 Agent</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在 Agent 清單檢視 Agent</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>管理 Agent 成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯 Agent</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除 Agent</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>Agent 管理員</th><th>Agent 編輯者</th><th>Agent 使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的 Agent 控制權</td><td>可協助管理 Agent 的使用與內容調整</td><td>僅能在工作空間使用 Agent 的角色</td></tr><tr><td><strong>在工作空間使用 Agent</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在 Agent 清單檢視 Agent</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>管理 Agent 成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯 Agent</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除 Agent</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
 
-> 注意：Agent 管理者和 Agent 編輯者即使沒有某個知識庫、工具、技能、子 Agent 或提示詞模板的使用權限，仍可以在 Agent 設定中將該項目移除。
+> 注意：Agent 管理員和 Agent 編輯者即使沒有某個知識庫、工具、技能、子 Agent 或提示詞模板的使用權限，仍可以在 Agent 設定中將該項目移除。
 
 ## **知識庫模組權限**
 
@@ -32,15 +32,15 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 <figure><img src="../.gitbook/assets/image (596).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>知識庫清單管理者</th><th>知識庫清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作知識庫與知識全部功能的角色</td><td>可建立與編輯屬於自己的知識的角色</td></tr><tr><td><strong>建立知識</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理知識庫成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有知識</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有知識</strong></td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>知識庫清單管理員</th><th>知識庫清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作知識庫與知識全部功能的角色</td><td>可建立與編輯屬於自己的知識的角色</td></tr><tr><td><strong>建立知識</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理知識庫成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有知識</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有知識</strong></td><td>O</td><td>X</td></tr></tbody></table>
 
 ### 知識
 
-以下表格描述的是「知識」層級可以做的事情。這一層通常由「知識管理者」或「知識編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「知識」層級可以做的事情。這一層通常由「知識管理員」或「知識編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (597).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>知識管理者</th><th>知識編輯者</th><th>知識使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的知識控制權</td><td>可協助管理知識的內容調整</td><td>僅能讀取知識的角色</td></tr><tr><td><strong>可在 Agent 新增知識</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在知識庫清單檢視知識</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>管理知識成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯知識</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除知識</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>知識管理員</th><th>知識編輯者</th><th>知識使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的知識控制權</td><td>可協助管理知識的內容調整</td><td>僅能讀取知識的角色</td></tr><tr><td><strong>可在 Agent 新增知識</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在知識庫清單檢視知識</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>管理知識成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯知識</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除知識</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
 
 ### **數據集**
 
@@ -58,15 +58,15 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 <figure><img src="../.gitbook/assets/image (599).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>技能清單管理者</th><th>技能清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作技能清單與技能全部功能的角色</td><td>可建立與編輯屬於自己的技能的角色</td></tr><tr><td><strong>建立技能</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理技能成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有技能</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有技能</strong></td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>技能清單管理員</th><th>技能清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作技能清單與技能全部功能的角色</td><td>可建立與編輯屬於自己的技能的角色</td></tr><tr><td><strong>建立技能</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理技能成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有技能</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有技能</strong></td><td>O</td><td>X</td></tr></tbody></table>
 
 ### **技能**
 
-以下表格描述的是「技能」層級可以做的事情。這一層通常由「技能管理者」或「技能編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「技能」層級可以做的事情。這一層通常由「技能管理員」或「技能編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (600).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>技能管理者</th><th>技能編輯者</th><th>技能使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的技能控制權</td><td>可協助管理技能的內容調整</td><td>僅能讀取技能的角色</td></tr><tr><td><strong>可在 Agent 新增技能</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在技能清單檢視技能</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定技能成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯技能</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除技能</strong></td><td>O</td><td>X</td><td>X</td></tr><tr><td><strong>匯出技能</strong></td><td>O</td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>技能管理員</th><th>技能編輯者</th><th>技能使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的技能控制權</td><td>可協助管理技能的內容調整</td><td>僅能讀取技能的角色</td></tr><tr><td><strong>可在 Agent 新增技能</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在技能清單檢視技能</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定技能成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯技能</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除技能</strong></td><td>O</td><td>X</td><td>X</td></tr><tr><td><strong>匯出技能</strong></td><td>O</td><td>O</td><td>X</td></tr></tbody></table>
 
 ## **MCP 模組權限**
 
@@ -76,15 +76,15 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 <figure><img src="../.gitbook/assets/image (601).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>MCP 清單管理者</th><th>MCP 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 MCP 清單與 MCP 全部功能的角色</td><td>可建立與編輯屬於自己的 MCP 的角色</td></tr><tr><td><strong>建立 MCP</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 MCP 成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有 MCP</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有 MCP</strong></td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>MCP 清單管理員</th><th>MCP 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 MCP 清單與 MCP 全部功能的角色</td><td>可建立與編輯屬於自己的 MCP 的角色</td></tr><tr><td><strong>建立 MCP</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 MCP 成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有 MCP</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有 MCP</strong></td><td>O</td><td>X</td></tr></tbody></table>
 
 ### **MCP**
 
-以下表格描述的是「MCP」層級可以做的事情。這一層通常由「MCP 管理者」或「MCP 編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「MCP」層級可以做的事情。這一層通常由「MCP 管理員」或「MCP 編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (602).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>MCP 管理者</th><th>MCP 編輯者</th><th>MCP 使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的 MCP 控制權</td><td>可協助管理 MCP 的內容調整</td><td>僅能讀取 MCP 的角色</td></tr><tr><td><strong>可在 Agent 新增 MCP</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在 MCP 清單檢視 MCP</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定 MCP 成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯 MCP</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除 MCP</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>MCP 管理員</th><th>MCP 編輯者</th><th>MCP 使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的 MCP 控制權</td><td>可協助管理 MCP 的內容調整</td><td>僅能讀取 MCP 的角色</td></tr><tr><td><strong>可在 Agent 新增 MCP</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在 MCP 清單檢視 MCP</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定 MCP 成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯 MCP</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除 MCP</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
 
 ### MCP 工具
 
@@ -102,7 +102,7 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 <figure><img src="../.gitbook/assets/image (99).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>A2A 清單管理者</th><th>A2A 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 A2A 清單與所有外部 Agent 的角色</td><td>可新增與編輯屬於自己的外部 Agent 的角色</td></tr><tr><td><strong>新增外部 Agent</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 A2A 清單成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有外部 Agent</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有外部 Agent</strong></td><td>O</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>A2A 清單管理員</th><th>A2A 清單使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>可操作 A2A 清單與所有外部 Agent 的角色</td><td>可新增與編輯屬於自己的外部 Agent 的角色</td></tr><tr><td><strong>新增外部 Agent</strong></td><td>O</td><td>O</td></tr><tr><td><strong>管理 A2A 清單成員</strong></td><td>O</td><td>X</td></tr><tr><td><strong>檢視所有外部 Agent</strong></td><td>O</td><td>X</td></tr><tr><td><strong>編輯所有外部 Agent</strong></td><td>O</td><td>X</td></tr></tbody></table>
 
 ### **A2A**
 
@@ -115,7 +115,7 @@ description: 本頁面將介紹各個模組的權限功能說明。
 > 注意：
 >
 > * 對話時，Agent 能不能把問題委派給外部 Agent，是依「提問的人」有沒有這筆外部 Agent 的使用權限判斷。
-> * 只有擁有者或 A2A 清單管理者可以把擁有者轉移給其他成員。
+> * 只有擁有者或 A2A 清單管理員可以把擁有者轉移給其他成員。
 
 外部 Agent 的新增與管理方式，請參照 [A2A - 權限](../neng-li-zhi-nan/a2a.md#quan-xian)。
 
@@ -131,11 +131,11 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 ### 工作流程模板
 
-以下表格描述的是「工作流程模板」層級可以做的事情。這一層通常由「工作流程模板管理者」或「工作流程模板編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「工作流程模板」層級可以做的事情。這一層通常由「工作流程模板管理員」或「工作流程模板編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (605).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>工作流程模板管理者</th><th>工作流程模板編輯者</th><th>工作流程模板使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的工作流程模板控制權</td><td>可協助管理工作流程模板的內容調整</td><td>僅能讀取工作流程模板的角色</td></tr><tr><td><strong>可在工作空間使用工作流程模板</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在工作流程模板清單檢視工作流程模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定工作流程模板成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯工作流程模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除工作流程模板</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>工作流程模板管理員</th><th>工作流程模板編輯者</th><th>工作流程模板使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的工作流程模板控制權</td><td>可協助管理工作流程模板的內容調整</td><td>僅能讀取工作流程模板的角色</td></tr><tr><td><strong>可在工作空間使用工作流程模板</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在工作流程模板清單檢視工作流程模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定工作流程模板成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯工作流程模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除工作流程模板</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
 
 ## **提示詞模板模組權限**
 
@@ -149,11 +149,11 @@ description: 本頁面將介紹各個模組的權限功能說明。
 
 ### 提示詞模板
 
-以下表格描述的是「提示詞模板」層級可以做的事情。這一層通常由「提示詞模板管理者」或「提示詞模板編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
+以下表格描述的是「提示詞模板」層級可以做的事情。這一層通常由「提示詞模板管理員」或「提示詞模板編輯者」負責管理成員，將適合的權限分配給編輯者或使用者。
 
 <figure><img src="../.gitbook/assets/image (607).png" alt=""><figcaption></figcaption></figure>
 
-<table data-full-width="true"><thead><tr><th>角色</th><th>提示詞模板管理者</th><th>提示詞模板編輯者</th><th>提示詞模板使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的提示詞模板控制權</td><td>可協助管理提示詞模板的內容調整</td><td>僅能讀取提示詞模板的角色</td></tr><tr><td><strong>可在工作空間使用提示詞模板</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在提示詞模板清單檢視提示詞模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定提示詞模板成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯提示詞模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除提示詞模板</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
+<table data-full-width="true"><thead><tr><th>角色</th><th>提示詞模板管理員</th><th>提示詞模板編輯者</th><th>提示詞模板使用者</th></tr></thead><tbody><tr><td><strong>說明</strong></td><td>擁有完整的提示詞模板控制權</td><td>可協助管理提示詞模板的內容調整</td><td>僅能讀取提示詞模板的角色</td></tr><tr><td><strong>可在工作空間使用提示詞模板</strong></td><td>O</td><td>O</td><td>O</td></tr><tr><td><strong>在提示詞模板清單檢視提示詞模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>設定提示詞模板成員</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>編輯提示詞模板</strong></td><td>O</td><td>O</td><td>X</td></tr><tr><td><strong>刪除提示詞模板</strong></td><td>O</td><td>X</td><td>X</td></tr></tbody></table>
 
 ## **模型模組權限**
 

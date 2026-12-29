@@ -19,7 +19,7 @@ description: 工作管理用於集中管理與追蹤 Agent 執行中的各項工
 
 ## 篩選工作
 
-<figure><img src="../.gitbook/assets/job-filter.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/job-filter-2.jpg" alt=""><figcaption></figcaption></figure>
 
 工作很多時，可以用篩選縮小範圍，例如只看今天失敗的工作，或找出執行超過 10 分鐘的工作。
 

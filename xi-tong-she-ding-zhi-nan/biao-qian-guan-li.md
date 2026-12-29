@@ -4,7 +4,7 @@
 
 標籤功能可協助使用者透過標籤分類與管理系統中的項目。使用者可為每個項目加上不同標籤，方便在清單中快速辨識、篩選與查找目標項目。使用者可在此集中查看、建立、編輯、停用或刪除標籤，用群組整理標籤，並確認每個標籤所屬的功能模組。
 
-<figure><img src="../.gitbook/assets/v210-tag-list.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-tag-list-2.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>篩選</td><td>依狀態、群組、名稱、建立者或修改日期縮小清單範圍</td></tr><tr><td>2</td><td>群組管理</td><td>建立、重新命名或刪除群組，請參閱<a href="biao-qian-guan-li.md#yong-qun-zu-zheng-li-biao-qian">用群組整理標籤</a></td></tr><tr><td>3</td><td>狀態</td><td>標籤目前是「啟用」或「停用」，請參閱<a href="biao-qian-guan-li.md#qi-yong-yu-ting-yong-biao-qian">啟用與停用標籤</a></td></tr><tr><td>4</td><td>群組</td><td>標籤所屬的群組，沒有歸類的標籤顯示「無」</td></tr></tbody></table>
 
@@ -40,7 +40,7 @@
 
 不想再讓大家使用某個標籤，但又想保留已經貼上的紀錄時，可以停用標籤，不需要刪除。
 
-<figure><img src="../.gitbook/assets/v210-tag-edit.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-tag-edit-2.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>群組</td><td>選擇標籤要歸到哪個群組，不歸類時選擇「無」</td></tr><tr><td>2</td><td>啟用</td><td>關閉後，這個標籤不會出現在選擇標籤與標籤篩選的清單裡；已貼上的資源不受影響</td></tr></tbody></table>
 
@@ -65,7 +65,7 @@
 
 標籤數量很多時，可以把標籤歸到不同群組，例如把部門名稱的標籤放在「部門」群組，再用篩選只看這一組。群組只用來整理「標籤」頁，不影響標籤能不能被選用。每個模組的群組各自獨立。
 
-<figure><img src="../.gitbook/assets/v210-tag-group-dialog.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-tag-group-dialog-2.jpg" alt=""><figcaption></figcaption></figure>
 
 1. 選擇模組後，點擊清單上方的「群組管理」。
 2. 在「名稱」輸入群組名稱，點擊「建立」。

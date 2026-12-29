@@ -2,11 +2,11 @@
 
 ## 簡介
 
-活動用於記錄系統內重要資源的操作紀錄，協助管理者追蹤使用者在平台中的新增、編輯、刪除，以及下載、匯出等行為。透過活動，使用者可以查看操作時間、操作人、資源類型、資源名稱與異動內容，方便進行系統管理、問題追蹤與資料稽核。
+活動用於記錄系統內重要資源的操作紀錄，協助管理員追蹤使用者在平台中的新增、編輯、刪除，以及下載、匯出等行為。透過活動，使用者可以查看操作時間、操作人、資源類型、資源名稱與異動內容，方便進行系統管理、問題追蹤與資料稽核。
 
 > 此頁面原本的名稱是「稽核日誌」，從 2.1.0 起改名為「活動」。
 
-<figure><img src="../.gitbook/assets/activity-list.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity-list-3.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>工具列</td><td>由左到右為欄位設定、重新整理、篩選與我的清單</td></tr><tr><td>2</td><td>搜尋</td><td>輸入資源名稱搜尋</td></tr><tr><td>3</td><td>匯出</td><td>匯出活動紀錄，詳見下方「匯出活動」</td></tr><tr><td>4</td><td>資源名稱</td><td>點擊名稱，查看這筆操作的詳細內容</td></tr></tbody></table>
 
@@ -34,7 +34,7 @@ Agent 刪除後，原本在 Agent 裡的修改紀錄會改在這裡顯示，仍�
 
 ## 查看活動內容
 
-<figure><img src="../.gitbook/assets/activity-preview.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity-preview-2.jpg" alt=""><figcaption></figcaption></figure>
 
 使用者可以點選清單中的資源名稱開啟「活動預覽」視窗，查看該筆操作的詳細內容。
 
@@ -60,7 +60,7 @@ Agent 刪除後，原本在 Agent 裡的修改紀錄會改在這裡顯示，仍�
 
 點選資源名稱，預覽視窗會顯示這次下載或匯出的內容：
 
-<figure><img src="../.gitbook/assets/activity-download-preview.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity-download-preview-2.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>操作資訊</td><td>誰在什麼時候下載或匯出，以及下方說明的功能、數量、資料期間與結果</td></tr><tr><td>2</td><td>清單</td><td>這次帶走的項目</td></tr></tbody></table>
 
@@ -77,7 +77,7 @@ Agent 刪除後，原本在 Agent 裡的修改紀錄會改在這裡顯示，仍�
 
 ## 搜尋與篩選
 
-<figure><img src="../.gitbook/assets/activity-filter.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity-filter-3.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>搜尋</td><td>輸入資源名稱，快速查找特定資源的操作紀錄</td></tr><tr><td>2</td><td>篩選</td><td>依資源類型、資源名稱、動作、操作人或建立日期縮小查詢範圍，可以同時設定多個條件</td></tr></tbody></table>
 
@@ -85,7 +85,7 @@ Agent 刪除後，原本在 Agent 裡的修改紀錄會改在這裡顯示，仍�
 
 ## 匯出活動
 
-<figure><img src="../.gitbook/assets/activity-export.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/activity-export-2.jpg" alt=""><figcaption></figcaption></figure>
 
 若需要保存或進一步分析活動紀錄，使用者可以點選右上角的**匯出**按鈕開啟「匯出活動」視窗。
 

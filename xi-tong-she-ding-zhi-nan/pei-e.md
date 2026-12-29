@@ -31,7 +31,7 @@ description: 管理員可建立配額方案、設定預設方案、將方案指�
 
 此分頁用於建立及管理可指派給使用者的配額方案。
 
-<figure><img src="../.gitbook/assets/v210-quota-plan-list.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-quota-plan-list-2.jpg" alt=""><figcaption></figcaption></figure>
 
 ### 欄位說明
 
