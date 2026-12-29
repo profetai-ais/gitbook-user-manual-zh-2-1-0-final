@@ -67,7 +67,7 @@ Authorization: Bearer <api_key_plain>
 
 ### 支援的 API
 
-<table data-search="false"><thead><tr><th>功能</th><th>Method</th><th>Endpoint</th></tr></thead><tbody><tr><td>檢查 Agent 使用權限</td><td>GET</td><td><code>/api/public/assistant/permissions/check</code></td></tr><tr><td>檢查 Agent 的設定</td><td>GET</td><td><code>/v1/models/{model}/health</code></td></tr><tr><td>呼叫 Agent</td><td>POST</td><td><code>/v1/chat/completions</code></td></tr><tr><td>查詢對話清單</td><td>GET</td><td><code>/v1/threads</code></td></tr><tr><td>查詢對話訊息</td><td>GET</td><td><code>/v1/threads/{thread_id}/messages</code></td></tr><tr><td>刪除對話</td><td>DELETE</td><td><code>/v1/threads/{thread_id}</code></td></tr><tr><td>上傳檔案</td><td>POST</td><td><code>/v1/files</code></td></tr><tr><td>查詢檔案清單</td><td>GET</td><td><code>/v1/files</code></td></tr><tr><td>查詢單一檔案</td><td>GET</td><td><code>/v1/files/{file_id}</code></td></tr><tr><td>刪除檔案</td><td>DELETE</td><td><code>/v1/files/{file_id}</code></td></tr></tbody></table>
+<table data-search="false"><thead><tr><th>功能</th><th>Method</th><th>Endpoint</th></tr></thead><tbody><tr><td>檢查 Agent 使用權限</td><td>GET</td><td><code>/api/public/assistant/permissions/check</code></td></tr><tr><td>檢查 Agent 的設定</td><td>GET</td><td><code>/v1/models/{model}/health</code></td></tr><tr><td>呼叫 Agent</td><td>POST</td><td><code>/v1/chat/completions</code></td></tr><tr><td>查詢對話清單</td><td>GET</td><td><code>/v1/threads</code></td></tr><tr><td>查詢對話訊息</td><td>GET</td><td><code>/v1/threads/{thread_id}/messages</code></td></tr><tr><td>查詢對話的每次呼叫</td><td>GET</td><td><code>/v1/threads/{thread_id}/runs</code></td></tr><tr><td>查詢單次呼叫的 Token 用量</td><td>GET</td><td><code>/v1/threads/{thread_id}/runs/{run_id}</code></td></tr><tr><td>刪除對話</td><td>DELETE</td><td><code>/v1/threads/{thread_id}</code></td></tr><tr><td>上傳檔案</td><td>POST</td><td><code>/v1/files</code></td></tr><tr><td>查詢檔案清單</td><td>GET</td><td><code>/v1/files</code></td></tr><tr><td>查詢單一檔案</td><td>GET</td><td><code>/v1/files/{file_id}</code></td></tr><tr><td>刪除檔案</td><td>DELETE</td><td><code>/v1/files/{file_id}</code></td></tr></tbody></table>
 
 ## 快速開始：完成第一次 Agent 對話
 
@@ -633,6 +633,50 @@ Query Parameters：
 }
 ```
 
+### 查詢單次呼叫的 Token 用量
+
+查詢某一次呼叫用了多少 Token。請用建立這段對話的同一把 API Key 查詢，`run_id` 填當次回應的 `id`（`chatcmpl-...`）：
+
+```http
+GET /v1/threads/{thread_id}/runs/{run_id}
+```
+
+回應範例：
+
+```json
+{
+  "id": "run-xxx",
+  "object": "thread.run",
+  "created_at": 1735280000,
+  "thread_id": "thread-<sessionId>",
+  "assistant_id": "xxx",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 123,
+    "completion_tokens": 45,
+    "total_tokens": 168,
+    "settle_state": "FINAL"
+  }
+}
+```
+
+`settle_state` 是用量的結算狀態：
+
+| `settle_state` | 代表什麼          | 怎麼處理                                     |
+| -------------- | ------------- | ---------------------------------------- |
+| `RUNNING`      | 還在執行，或在等待真人回覆 | 稍後再查；`status` 是 `requires_action` 時請停止查詢 |
+| `SETTLING`     | 已經結束，還有用量沒算完  | 稍後再查                                     |
+| `VERIFYING`    | 已經有數字，可能還會校正  | 稍後再查                                     |
+| `FINAL`        | 已經確定          | 直接採用                                     |
+
+* 用量是這次呼叫中這個 Agent 所有模型呼叫的合計，不包含子 Agent 的用量，以及回答後整理個人記憶的用量。
+* 出現 `"incomplete": true` 時，代表有部分用量查不到，實際用量會比顯示的多。
+* `usage` 是 `null` 時，代表暫時讀不到，請稍後再查。
+* 建議第一次隔 10 秒再查，之後每 30 秒查一次，約 6 分鐘後停止。查詢有每分鐘的次數上限，收到 429 時請依 `Retry-After` 等待。
+* 執行失敗或取消時，建議結束 1 分鐘後再查，數字比較準確。
+* 要一次看整段對話的每次呼叫，請使用 `GET /v1/threads/{thread_id}/runs`，每一筆都會附上用量。非串流呼叫失敗時，錯誤回應不含 `id`，也可以用這個方式查。
+* 找不到這次呼叫時，會回傳 404 `run_not_found`。
+
 ### 刪除對話
 
 ```http
@@ -677,6 +721,38 @@ data: [DONE]
 * 串流期間，系統每秒會送出一行 `:ping` 保持連線。這是 SSE 的註解行，不是回答內容，解析時略過即可。
 * 串流中發生錯誤時，錯誤內容也會以 SSE 傳送，並同樣以 `data: [DONE]` 結尾。
 * 串流暫時無法使用時，會回傳 503 `streaming_unavailable`，可改用 `"stream": false`。
+
+### 取得串流的 Token 用量
+
+串流回應預設不帶 Token 用量。需要時，在 Request Body 加上 `stream_options`：
+
+```json
+{
+  "model": "xxx",
+  "messages": [
+    {
+      "role": "user",
+      "content": "你好"
+    }
+  ],
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  }
+}
+```
+
+正常完成時，`data: [DONE]` 之前會多送一筆用量，它的 `choices` 是空陣列：
+
+```
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1710000000,"model":"xxx","thread_id":"thread-abc123","choices":[],"usage":{"prompt_tokens":123,"completion_tokens":45,"total_tokens":168,"settle_state":"SETTLING"}}
+
+data: [DONE]
+```
+
+* 程式如果直接讀取 `choices[0]`，請先確認 `choices` 不是空的，避免在這一筆出錯。
+* 執行失敗、逾時或取消時，不會送出這一筆。請保存回應中的 `thread_id` 與 `id`，事後再查詢。
+* `settle_state` 不是 `FINAL` 時，數字還可能改變。查詢方式與狀態說明詳見上方「查詢單次呼叫的 Token 用量」。
 
 ### 等待上限
 
@@ -839,20 +915,21 @@ Agent 執行失敗時，會回傳 500 `workflow_failed`。錯誤內容中的 `re
 
 ### Chat Completions Request Body
 
-| 欄位                            | 型別      | 必填  | 說明                                              |
-| ----------------------------- | ------- | --- | ----------------------------------------------- |
-| `model`                       | string  | 是   | Agent ID，支援 `assistant:` 前綴                     |
-| `messages`                    | array   | 是   | 本次傳送的訊息                                         |
-| `thread_id`                   | string  | 否   | 對話或 session ID，支援 `thread-` 前綴                  |
-| `stream`                      | boolean | 否   | 是否以 SSE 串流回傳，預設 `false`                         |
-| `tools`                       | array   | 否   | 目前僅保留相容，不建議作為正式能力依賴                             |
-| `metadata.permission_user_id` | string  | 視設定 | 以指定使用者的權限執行；API Key 的「權限歸屬」為「依使用者」時必填           |
-| `metadata.usage_user_id`      | string  | 視設定 | Token 用量算在指定使用者；API Key 的「Token 用量歸屬」為「依使用者」時必填 |
-| `metadata.user_id`            | string  | 否   | 舊欄位，只有升級前建立的 API Key 可使用                        |
+| 欄位                             | 型別      | 必填  | 說明                                              |
+| ------------------------------ | ------- | --- | ----------------------------------------------- |
+| `model`                        | string  | 是   | Agent ID，支援 `assistant:` 前綴                     |
+| `messages`                     | array   | 是   | 本次傳送的訊息                                         |
+| `thread_id`                    | string  | 否   | 對話或 session ID，支援 `thread-` 前綴                  |
+| `stream`                       | boolean | 否   | 是否以 SSE 串流回傳，預設 `false`                         |
+| `stream_options.include_usage` | boolean | 否   | 串流時是否在最後多送一筆 Token 用量，預設不送                      |
+| `tools`                        | array   | 否   | 目前僅保留相容，不建議作為正式能力依賴                             |
+| `metadata.permission_user_id`  | string  | 視設定 | 以指定使用者的權限執行；API Key 的「權限歸屬」為「依使用者」時必填           |
+| `metadata.usage_user_id`       | string  | 視設定 | Token 用量算在指定使用者；API Key 的「Token 用量歸屬」為「依使用者」時必填 |
+| `metadata.user_id`             | string  | 否   | 舊欄位，只有升級前建立的 API Key 可使用                        |
 
 ### Chat Completions Response
 
-<table data-search="false"><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>id</code></td><td>string</td><td>回應 ID，格式為 <code>chatcmpl-...</code></td></tr><tr><td><code>object</code></td><td>string</td><td>固定為 <code>chat.completion</code></td></tr><tr><td><code>created</code></td><td>number</td><td>建立時間，格式為 epoch seconds</td></tr><tr><td><code>model</code></td><td>string</td><td>原樣回傳 Request 中的 <code>model</code></td></tr><tr><td><code>thread_id</code></td><td>string</td><td>本次對話 ID，格式為 <code>thread-...</code></td></tr><tr><td><code>choices</code></td><td>array</td><td>回應結果，目前固定為 1 筆 choice</td></tr><tr><td><code>usage</code></td><td>object</td><td>Token 統計；系統可取得時回傳</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th>欄位</th><th>型別</th><th>說明</th></tr></thead><tbody><tr><td><code>id</code></td><td>string</td><td>回應 ID，格式為 <code>chatcmpl-...</code></td></tr><tr><td><code>object</code></td><td>string</td><td>固定為 <code>chat.completion</code></td></tr><tr><td><code>created</code></td><td>number</td><td>建立時間，格式為 epoch seconds</td></tr><tr><td><code>model</code></td><td>string</td><td>原樣回傳 Request 中的 <code>model</code></td></tr><tr><td><code>thread_id</code></td><td>string</td><td>本次對話 ID，格式為 <code>thread-...</code></td></tr><tr><td><code>choices</code></td><td>array</td><td>回應結果，目前固定為 1 筆 choice</td></tr><tr><td><code>usage</code></td><td>object</td><td>Token 統計；系統可取得時回傳。內含結算狀態 settle_state，不是 FINAL 時數字還可能改變</td></tr></tbody></table>
 
 `choices[0]` 欄位：
 

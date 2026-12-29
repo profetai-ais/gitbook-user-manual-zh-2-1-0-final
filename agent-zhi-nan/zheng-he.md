@@ -453,7 +453,7 @@ GET /v1/agent-webhooks/{webhookId}/events/{eventId}
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">欄位</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱、描述</td><td>對方看到的名稱與介紹，會寫進 Agent Card。描述要寫清楚這個 Agent 能做什麼、不能做什麼，對方的 Agent 會依這段內容判斷要不要找它幫忙。點擊右側地球按鈕可設定多國語言</td></tr><tr><td>2</td><td>技能範例</td><td>左邊是技能代號，右邊是範例提問，最多 5 筆</td></tr><tr><td>3</td><td>驗證方式</td><td>對方呼叫時要帶的憑證，詳見下方「驗證方式」</td></tr><tr><td>4</td><td>自動生成</td><td>讓 AI 依這個 Agent 的工具、知識庫與技能填寫項目 1、2，約需等待 20～30 秒，產生後仍可手動修改</td></tr><tr><td>5</td><td>建立</td><td>建立的同時就會發布，對外立即生效</td></tr></tbody></table>
 
-「自動生成」需要系統管理員先在「系統設定 → 配置」開啟「A2A Agent Card 建議」。未開啟時，視窗上方會顯示「請管理員先到系統設定 → A2A Agent Card 建議開啟此功能。」，開啟後再點擊一次即可。
+「自動生成」需要系統管理員先在「系統設定 → 配置」開啟「A2A Agent Card 建議」。未開啟時，視窗上方會顯示「需要先在『系統設定 → A2A Agent Card 建議』開啟此功能。」，開啟後再點擊一次即可。
 
 ### 驗證方式
 
@@ -557,7 +557,7 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 ### 開啟 Bot 分頁
 
-<figure><img src="../.gitbook/assets/bot-list-active.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-list (1).jpg" alt=""><figcaption></figcaption></figure>
 
 在 Agent 設定頁點擊左側的「整合」，再選擇「Bot」分頁。
 
@@ -573,7 +573,7 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 建立 Bot 分成兩個階段：先在 AI Studio 建立 Bot，再依「連線設定」視窗的步驟到平台完成設定，並把平台提供的憑證填回 AI Studio。
 
-<figure><img src="../.gitbook/assets/bot-create-slack.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-create.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>名稱</td><td>Bot 在 AI Studio 裡的名稱。接到多個平台時，建議帶上平台名，例如 <code>Equipment Assistant (Slack)</code></td></tr><tr><td>2</td><td>平台</td><td>選擇要接到哪個平台</td></tr><tr><td>3</td><td>建立</td><td>建立 Bot，接著開啟「連線設定」視窗</td></tr></tbody></table>
 
@@ -586,7 +586,7 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 #### 使用連線設定視窗
 
-<figure><img src="../.gitbook/assets/bot-setup-wizard-v2.jpg" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-setup-step1.jpg" alt=""><figcaption></figcaption></figure>
 
 「連線設定」視窗一次顯示一個步驟，各平台的步驟不同，操作方式相同。上圖以 Slack 為例。
 
@@ -623,7 +623,7 @@ Bot 讓 Agent 出現在你們平常使用的通訊軟體裡。例如把「設備
 
 通知目的地是 Bot 可以主動推送訊息的頻道或私訊。設定好之後，排程就能把執行結果傳到這些地方，例如每天早上把良率摘要傳到「生產會報」頻道；也可以在對話中請 Agent 傳送，詳見下方「請 Agent 通知頻道」。每個 Bot 最多可以設定 20 個。
 
-<figure><img src="../.gitbook/assets/bot-edit-destinations.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-edit-destinations.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>選擇頻道或私訊</td><td>Slack 顯示「從 Slack 選擇頻道或私訊（可多選）」，Teams 與 LINE 顯示「選擇頻道或對話（可複選）」</td></tr><tr><td>2</td><td>加入所選頻道</td><td>把選好的頻道或私訊加到下方清單</td></tr><tr><td>3</td><td>目的地名稱</td><td>建立排程的人會看到這個名稱，同一個 Bot 內不可重複</td></tr><tr><td>4</td><td>傳送測試訊息</td><td>紙飛機圖示，確認訊息送得到</td></tr><tr><td>5</td><td>最近推送</td><td>最近一次推送的結果與時間</td></tr></tbody></table>
 
@@ -666,7 +666,7 @@ Bot 每收到一則訊息、每推送一次通知，都會留下一筆紀錄。B
 * **只看一個 Bot**：將滑鼠移到該列上，點擊「呼叫紀錄」。
 * **看這個 Agent 的所有 Bot**：點擊清單右上角的「⋮」，選擇「呼叫紀錄」。已刪除的 Bot 只能從這裡查。
 
-<figure><img src="../.gitbook/assets/bot-call-logs.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-call-logs.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>狀態</td><td>處理中、已完成、失敗或未送出</td></tr><tr><td>2</td><td>請求時間</td><td>收到或送出訊息的時間</td></tr><tr><td>3</td><td>對象</td><td>訊息所在的頻道或私訊</td></tr><tr><td>4</td><td>原因</td><td>失敗或未送出的原因與處理方式</td></tr></tbody></table>
 
@@ -738,12 +738,12 @@ Bot 發生錯誤時，請到「呼叫紀錄」查看原因與處理方式，清�
 
 在平台上發問的人，遇到問題時會收到以下訊息：
 
-| 使用者收到的訊息                     | 原因與處理                         |
-| ---------------------------- | ----------------------------- |
-| 目前使用量已達上限，請聯絡此服務的管理者         | Bot 建立者的配額已用完，請洽系統管理員         |
-| 此服務目前無法使用這個 Agent，請聯絡此服務的管理者 | Bot 建立者沒有這個 Agent 的使用權限       |
-| 這則訊息處理時間過長，請稍後再試             | Agent 執行太久或排隊太久，請稍後再問一次       |
-| 目前無法處理這則訊息，請稍後再試             | 其他錯誤。一直出現時，請 Bot 的管理員查看「呼叫紀錄」 |
+| 使用者收到的訊息             | 原因與處理                         |
+| -------------------- | ----------------------------- |
+| 目前使用量已達上限，暫時無法處理這則訊息 | Bot 建立者的配額已用完，請洽系統管理員         |
+| 此服務目前無法使用這個 Agent    | Bot 建立者沒有這個 Agent 的使用權限       |
+| 這則訊息處理時間過長，請稍後再試     | Agent 執行太久或排隊太久，請稍後再問一次       |
+| 目前無法處理這則訊息，請稍後再試     | 其他錯誤。一直出現時，請 Bot 的管理員查看「呼叫紀錄」 |
 
 ### Bot 常見問題
 

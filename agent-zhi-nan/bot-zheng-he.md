@@ -75,7 +75,7 @@ Equipment Assistant (LINE)
 
 需要的設定 AI Studio 都已填好，不用自己設定權限與事件。
 
-<figure><img src="../.gitbook/assets/bot-slack-create-button.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-slack-create-app.jpg" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../.gitbook/assets/bot-slack-new-app.png" alt=""><figcaption></figcaption></figure>
 
@@ -90,7 +90,7 @@ Equipment Assistant (LINE)
 
 ### Slack 步驟 3：貼上憑證
 
-<figure><img src="../.gitbook/assets/bot-credentials-slack.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-credentials-slack.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Bot User OAuth Token</td><td>Bot 的存取權杖</td></tr><tr><td>2</td><td>Signing Secret</td><td>用來確認訊息真的來自 Slack</td></tr><tr><td>3</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
@@ -211,7 +211,7 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 ### Teams 步驟 4：貼上憑證
 
-<figure><img src="../.gitbook/assets/bot-credentials-teams-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-credentials-teams.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>應用程式（用戶端）ID</td><td>貼上 Microsoft App ID</td></tr><tr><td>2</td><td>用戶端密碼</td><td>貼上用戶端密碼的「值」</td></tr><tr><td>3</td><td>目錄（租用戶）ID</td><td>貼上應用程式租用戶識別碼</td></tr><tr><td>4</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
@@ -331,7 +331,7 @@ Teams 的設定橫跨 Azure 與 Teams，建議先把這張表交給 IT 確認。
 
 ### LINE 步驟 3：貼上憑證
 
-<figure><img src="../.gitbook/assets/bot-credentials-line-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-credentials-line.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>Channel secret</td><td>用來確認訊息真的來自 LINE</td></tr><tr><td>2</td><td>Channel access token</td><td>Bot 送出訊息用的權杖</td></tr><tr><td>3</td><td>儲存</td><td>驗證並儲存憑證，成功後 Bot 就會啟用</td></tr></tbody></table>
 
@@ -581,7 +581,7 @@ Bot 只能把通知送到事先加入的「通知目的地」。
 
 #### 建立排程
 
-<figure><img src="../.gitbook/assets/bot-schedule-instruction.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-schedule-instruction.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>指令</td><td>寫明條件、要通知的內容，以及條件不成立時不要通知</td></tr><tr><td>2</td><td>通知目的地</td><td>用 <code>@</code> 選取的頻道，會變成標籤</td></tr></tbody></table>
 
@@ -624,7 +624,7 @@ Bot 只能把通知送到事先加入的「通知目的地」。
 
 處理完問題後，可以在 AI Studio 的對話裡請 Agent 把結論送到頻道，不用切換到通訊軟體。
 
-<figure><img src="../.gitbook/assets/bot-mention-picker-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-mention-picker.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>頻道</td><td>已加入「通知目的地」的頻道，會列在 Bot 名稱底下</td></tr><tr><td>2</td><td>私訊</td><td>送給私訊過 Bot 的人</td></tr></tbody></table>
 
@@ -643,9 +643,9 @@ Agent 發布後，在工作空間與它對話時也可以這樣做。通知送�
 
 開啟排程的「日誌」，看「通知」欄。執行成功不代表通知有送到，兩者要分開看。
 
-<figure><img src="../.gitbook/assets/bot-schedule-log-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-schedule-log.jpg" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../.gitbook/assets/bot-delivery-results-2.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/v210-bot-delivery-results.jpg" alt=""><figcaption></figcaption></figure>
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="157">操作名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>通知</td><td>點擊可開啟「推送結果」</td></tr><tr><td>2</td><td>結果</td><td>這個目的地有沒有送到</td></tr><tr><td>3</td><td>原因</td><td>沒送到的原因，下方附錯誤碼</td></tr></tbody></table>
 
