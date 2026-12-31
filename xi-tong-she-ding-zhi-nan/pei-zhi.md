@@ -519,7 +519,7 @@ Skill 產出多個檔案時，決定逐一提供下載連結，或打包成一�
 
 <figure><img src="../.gitbook/assets/C01-public-url-hosts.png" alt=""><figcaption></figcaption></figure>
 
-使用 A2A 前，系統管理員需先設定以下兩項。一般使用者操作 A2A 時若看到「請聯絡管理員」的提示，多半是這裡尚未設定。
+使用 A2A 前，系統管理員需先設定以下兩項。一般使用者操作 A2A 時若看到「系統尚未設定對外網址」或「不在 A2A 允許連線的主機清單內」的提示，多半是這裡尚未設定。
 
 <table data-search="false"><thead><tr><th width="90">項目</th><th width="190">設定名稱</th><th>說明</th></tr></thead><tbody><tr><td>1</td><td>A2A 對外網址</td><td>外部夥伴連到這台 AI Studio 的網址，例如 <code>https://ais-a2a.example.com</code>。未填寫時無法公開 Agent。修改後，已公開的 Agent 需要再儲存（重新發布）一次，才會換成新網址</td></tr><tr><td>2</td><td>A2A 允許連線的主機</td><td>AI Studio 只會連線到此處列出的主機。多個主機以逗號分隔，可寫「主機」或「主機:port」，例如 <code>partner.example.com</code>、<code>partner.example.com:8443</code>。未寫 port 時只放行 80／443；留空代表全部不放行</td></tr></tbody></table>
 

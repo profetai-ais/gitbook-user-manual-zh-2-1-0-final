@@ -18,7 +18,7 @@ AI Studio 的 A2A 分為兩個方向：
 | 公開自己的 Agent | 把 AI Studio 的 Agent 開放給外部系統呼叫。例如把「設備異常診斷」Agent 開放給合作廠的系統，對方帶著金鑰就能直接發問                     | Agent 設定頁 → 整合 → A2A，詳見[整合 - A2A](../agent-zhi-nan/zheng-he.md#a2a) |
 
 {% hint style="info" %}
-使用 A2A 前，系統管理員需先在「系統設定 → 配置 → 能力」設定 A2A 允許連線的主機與對外網址，詳見[配置 - A2A 對外網址與允許連線的主機](../xi-tong-she-ding-zhi-nan/pei-zhi.md#a2a-dui-wai-wang-zhi-yu-yun-xu-lian-xian-de-zhu-ji)。操作時若看到「請聯絡管理員」的提示，多半是這裡尚未設定。
+使用 A2A 前，系統管理員需先在「系統設定 → 配置 → 能力」設定 A2A 允許連線的主機與對外網址，詳見[配置 - A2A 對外網址與允許連線的主機](../xi-tong-she-ding-zhi-nan/pei-zhi.md#a2a-dui-wai-wang-zhi-yu-yun-xu-lian-xian-de-zhu-ji)。操作時若看到「系統尚未設定對外網址」或「不在 A2A 允許連線的主機清單內」的提示，多半是這裡尚未設定。
 {% endhint %}
 
 ## 進入 A2A 頁面
@@ -173,7 +173,7 @@ Agent 把問題委派給外部 Agent 時，可以查看雙方實際說了什麼�
 
 <summary>新增外部 Agent 時出現「主機 ○○ 不在 A2A 允許連線的主機清單內」</summary>
 
-完整訊息為「主機 ○○ 不在 A2A 允許連線的主機清單內，請管理員到『系統設定 → 能力 → A2A 允許連線的主機』加入 ○○。」，○○ 是對方的主機，代表它不在允許連線的清單中。請管理員到「系統設定 → 配置」，在「A2A 允許連線的主機」加入對方的主機，例如 `partner.example.com` 或 `partner.example.com:8443`，儲存後立即生效。
+完整訊息為「主機 ○○ 不在 A2A 允許連線的主機清單內，請到『系統設定 → 能力 → A2A 允許連線的主機』加入 ○○。」，○○ 是對方的主機，代表它不在允許連線的清單中。請管理員到「系統設定 → 配置」，在「A2A 允許連線的主機」加入對方的主機，例如 `partner.example.com` 或 `partner.example.com:8443`，儲存後立即生效。
 
 </details>
 
